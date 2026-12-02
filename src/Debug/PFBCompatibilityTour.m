@@ -1891,28 +1891,194 @@ static void tourNoteSpacesBar(NSString* step) {
                      owner ? NSStringFromClass([owner class]) : @"no one", decision);
 }
 
-// What the first rows of a list show, briefly: each row's kind and the start of its words.
-static NSString* tourRowsGlimpse(UITableView* list, NSUInteger count) {
-    NSArray<UITableViewCell*>* cells = [list.visibleCells sortedArrayUsingComparator:^NSComparisonResult(UITableViewCell* a, UITableViewCell* b) {
-      return [[list indexPathForCell:a] compare:[list indexPathForCell:b]];
+// Words on one line, cut to a glimpse.
+static NSString* tourGlimpse(NSString* words, NSUInteger most) {
+    words = [[words componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet] componentsJoinedByString:@" "];
+    if (words.length <= most) {
+        return words;
+    }
+    NSRange start = [words rangeOfComposedCharacterSequencesForRange:NSMakeRange(0, most)];
+    return [[words substringWithRange:start] stringByAppendingString:@"\u2026"];
+}
+
+// Every view under a root that matches, within tourFindView's bound.
+static NSArray<UIView*>* tourFindViews(UIView* root, BOOL (^match)(UIView* view)) {
+    NSMutableArray<UIView*>* found = [NSMutableArray array];
+    tourFindView(root, ^BOOL(UIView* view) {
+      if (match(view)) {
+          [found addObject:view];
+      }
+      return NO;
+    });
+    return found;
+}
+
+// The words a reader meets on screen under a root, top to bottom.
+static NSString* tourWordsOnScreen(UIView* root, NSUInteger count) {
+    CGRect screen = root.window.bounds;
+    NSArray<UIView*>* labels = tourFindViews(root, ^BOOL(UIView* view) {
+      return [view isKindOfClass:[UILabel class]] && ((UILabel*)view).text.length && tourOnScreen(view) &&
+             CGRectIntersectsRect([view convertRect:view.bounds toView:nil], screen);
+    });
+    labels = [labels sortedArrayUsingComparator:^NSComparisonResult(UIView* a, UIView* b) {
+      CGPoint first = [a convertPoint:CGPointZero toView:nil];
+      CGPoint second = [b convertPoint:CGPointZero toView:nil];
+      if (fabs(first.y - second.y) > 1.0) {
+          return first.y < second.y ? NSOrderedAscending : NSOrderedDescending;
+      }
+      return first.x < second.x ? NSOrderedAscending : first.x > second.x ? NSOrderedDescending : NSOrderedSame;
     }];
-    NSMutableArray<NSString*>* seen = [NSMutableArray array];
-    for (UITableViewCell* cell in cells) {
-        if (seen.count == count) {
+    NSMutableArray<NSString*>* words = [NSMutableArray array];
+    for (UILabel* label in labels) {
+        if (words.count == count) {
             break;
         }
-        UILabel* label = (UILabel*)tourFindView(cell, ^BOOL(UIView* view) {
-          return [view isKindOfClass:[UILabel class]] && ((UILabel*)view).text.length > 0;
-        });
-        NSString* words = cell.accessibilityLabel.length ? cell.accessibilityLabel : (label.text ?: @"");
-        words = [[words componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet] componentsJoinedByString:@" "];
-        if (words.length > 60) {
-            NSRange start = [words rangeOfComposedCharacterSequencesForRange:NSMakeRange(0, 60)];
-            words = [[words substringWithRange:start] stringByAppendingString:@"\u2026"];
-        }
-        [seen addObject:[NSString stringWithFormat:@"%@ \"%@\"", NSStringFromClass([cell class]), words]];
+        [words addObject:[NSString stringWithFormat:@"\"%@\"", tourGlimpse(label.text, 40)]];
     }
-    return seen.count ? [seen componentsJoinedByString:@"; "] : @"no row";
+    return words.count ? [words componentsJoinedByString:@", "] : @"no words";
+}
+
+static NSString* tourRowWords(UITableViewCell* cell) {
+    if (!cell) {
+        return @"no cell";
+    }
+    if (cell.accessibilityLabel.length) {
+        return [NSString stringWithFormat:@"\"%@\"", tourGlimpse(cell.accessibilityLabel, 60)];
+    }
+    return tourWordsOnScreen(cell, 3);
+}
+
+// Each list on screen: its kind, how many rows it holds, how many show and their kinds.
+static NSString* tourListsOnScreen(void) {
+    NSArray<UIView*>* lists = tourFindViews(tourWindow(), ^BOOL(UIView* view) {
+      return ([view isKindOfClass:[UITableView class]] || [view isKindOfClass:[UICollectionView class]]) &&
+             tourOnScreen(view);
+    });
+    NSMutableArray<NSString*>* lines = [NSMutableArray array];
+    for (UIView* list in lists) {
+        if (lines.count == 6) {
+            break;
+        }
+        NSInteger rows = 0;
+        NSArray<UIView*>* cells = nil;
+        if ([list isKindOfClass:[UITableView class]]) {
+            rows = tourRowCount((UITableView*)list);
+            cells = ((UITableView*)list).visibleCells;
+        } else {
+            UICollectionView* grid = (UICollectionView*)list;
+            for (NSInteger section = 0; section < grid.numberOfSections; section++) {
+                rows += [grid numberOfItemsInSection:section];
+            }
+            cells = grid.visibleCells;
+        }
+        NSMutableOrderedSet<NSString*>* kinds = [NSMutableOrderedSet orderedSet];
+        for (UIView* cell in cells) {
+            if (kinds.count == 4) {
+                break;
+            }
+            [kinds addObject:NSStringFromClass([cell class])];
+        }
+        [lines addObject:[NSString stringWithFormat:@"%@ %ld rows, %lu shown (%@)", NSStringFromClass([list class]),
+                                                    (long)rows, (unsigned long)cells.count,
+                                                    kinds.count ? [kinds.array componentsJoinedByString:@", "] : @"none"]];
+    }
+    return lines.count ? [lines componentsJoinedByString:@"; "] : @"no list";
+}
+
+// What the screen in front shows: its controller, the views under its middle, its first
+// words and its lists.
+static void tourNoteScreen(NSString* step, NSString* moment) {
+    NSMutableArray<NSString*>* chain = [NSMutableArray array];
+    for (UIView* view = tourFrontView(); view && chain.count < 5; view = view.superview) {
+        [chain addObject:NSStringFromClass([view class])];
+    }
+    PFBCompatTourLog(@"[tour] %@: %@, screen %@, middle %@", step, moment, tourScreenName(tourScreen()),
+                     chain.count ? [chain componentsJoinedByString:@" < "] : @"nothing");
+    PFBCompatTourLog(@"[tour] %@: %@, words %@", step, moment, tourWordsOnScreen(tourWindow(), 12));
+    PFBCompatTourLog(@"[tour] %@: %@, lists %@", step, moment, tourListsOnScreen());
+}
+
+// The controller that feeds a list its rows, up the list's responder chain.
+static id tourListFeeder(UIScrollView* list) {
+    SEL item = NSSelectorFromString(@"itemAtIndexPath:");
+    for (UIResponder* responder = list.nextResponder; responder; responder = responder.nextResponder) {
+        if ([responder isKindOfClass:[UIViewController class]] && [responder respondsToSelector:item]) {
+            return responder;
+        }
+    }
+    return nil;
+}
+
+// A row's kind, named as the ad filter names it.
+static NSString* tourRowKind(id feeder, NSIndexPath* path) {
+    id item = ((id (*)(id, SEL, NSIndexPath*))objc_msgSend)(feeder, NSSelectorFromString(@"itemAtIndexPath:"), path);
+    return item ? NSStringFromClass([PFBUnwrapDataViewItem(item) classForCoder]) : @"none";
+}
+
+// The rows a list's controller holds, by kind, and the place Twitter says it shows them: what
+// the trending videos filter reads. The carousel rows are returned for a closer look.
+static NSArray<NSIndexPath*>* tourNoteRowKinds(NSString* step, NSString* moment, UITableView* list) {
+    id feeder = tourListFeeder(list);
+    SEL count = NSSelectorFromString(@"numberOfItemsInSection:");
+    NSInteger sections = tourIntegerGetter(feeder, @"numberOfSections");
+    if (![feeder respondsToSelector:count] || sections == NSNotFound) {
+        PFBCompatTourLog(@"[tour] %@: %@, no controller holding the rows", step, moment);
+        return @[];
+    }
+    NSCountedSet<NSString*>* kinds = [NSCountedSet set];
+    NSMutableArray<NSIndexPath*>* carousels = [NSMutableArray array];
+    for (NSInteger section = 0; section < sections; section++) {
+        NSInteger rows = ((NSInteger (*)(id, SEL, NSInteger))objc_msgSend)(feeder, count, section);
+        for (NSInteger row = 0; row < rows && row < 500; row++) {
+            NSIndexPath* path = [NSIndexPath indexPathForRow:row inSection:section];
+            NSString* kind = tourRowKind(feeder, path);
+            [kinds addObject:kind];
+            if ([kind containsString:@"Carousel"]) {
+                [carousels addObject:path];
+            }
+        }
+    }
+    NSArray<NSString*>* order = [kinds.allObjects sortedArrayUsingComparator:^NSComparisonResult(NSString* a, NSString* b) {
+      return [@([kinds countForObject:b]) compare:@([kinds countForObject:a])];
+    }];
+    NSMutableArray<NSString*>* parts = [NSMutableArray array];
+    for (NSString* kind in order) {
+        [parts addObject:[NSString stringWithFormat:@"%lu %@", (unsigned long)[kinds countForObject:kind], kind]];
+    }
+    id place = tourGetter(feeder, @"adDisplayLocation");
+    PFBCompatTourLog(@"[tour] %@: %@, %@ at %@: %@", step, moment, NSStringFromClass([feeder class]), place ?: @"no place",
+                     parts.count ? [parts componentsJoinedByString:@", "] : @"no row");
+    return carousels;
+}
+
+// Each carousel row brought on screen: its words, its cell and the strip inside, and the row
+// above it, where a title sits.
+static void tourNoteCarousels(NSString* step, NSString* moment, UITableView* list, NSArray<NSIndexPath*>* carousels) {
+    id feeder = tourListFeeder(list);
+    for (NSIndexPath* path in [carousels subarrayWithRange:NSMakeRange(0, MIN(carousels.count, 3))]) {
+        if (path.section >= list.numberOfSections || path.row >= [list numberOfRowsInSection:path.section]) {
+            continue;
+        }
+        [list scrollToRowAtIndexPath:path atScrollPosition:UITableViewScrollPositionMiddle animated:NO];
+        [list layoutIfNeeded];
+        UITableViewCell* cell = [list cellForRowAtIndexPath:path];
+        UIView* strip = tourFindView(cell, ^BOOL(UIView* view) {
+          return view != cell && ([view isKindOfClass:[UICollectionView class]] ||
+                                  [NSStringFromClass([view class]) containsString:@"Carousel"]);
+        });
+        NSString* above = @"none";
+        if (path.row > 0) {
+            NSIndexPath* up = [NSIndexPath indexPathForRow:path.row - 1 inSection:path.section];
+            above = [NSString stringWithFormat:@"%@ %@", tourRowKind(feeder, up), tourRowWords([list cellForRowAtIndexPath:up])];
+        }
+        PFBCompatTourLog(@"[tour] %@: %@, carousel at row %ld: %@, strip %@, words %@; row above: %@", step, moment,
+                         (long)path.row, cell ? NSStringFromClass([cell class]) : @"no cell",
+                         strip ? NSStringFromClass([strip class]) : @"none", tourRowWords(cell), above);
+    }
+}
+
+static NSString* tourOnOff(NSString* key) {
+    return [NSString stringWithFormat:@"%@ %@", key, [PFBSettings boolForKey:key] ? @"on" : @"off"];
 }
 
 // One round of a long read down Home: the rows holding an inline media player are noted, then
@@ -2020,6 +2186,8 @@ static void tourVisitExploreTabs(NSString* step, NSArray<NSNumber*>* items, NSSe
               tourPickSegment(bar, first);
           }
         });
+        PFBCompatTourLog(@"[tour] %@: trending videos %@ this launch", step,
+                         PFBCompatNeedsObservation(PFBCompat_hide_trend_videos) ? @"not seen" : @"seen");
         done();
         return;
     }
@@ -2049,14 +2217,9 @@ static void tourVisitExploreTabs(NSString* step, NSArray<NSNumber*>* items, NSSe
                      }
                      tourAttempt(step, @"reading a tab", ^{
                        UITableView* list = tourFrontList();
-                       NSInteger carousels = 0;
-                       for (UITableViewCell* cell in list.visibleCells) {
-                           carousels += tourFindView(cell, ^BOOL(UIView* view) {
-                             return [NSStringFromClass([view class]) containsString:@"Carousel"];
-                           }) != nil;
-                       }
-                       PFBCompatTourLog(@"[tour] %@: %@%@, %@, %ld on screen with a carousel", step, title ?: @"?",
-                                        hiddenTab ? @" (hidden by Tabs)" : @"", tourRowsText(list), (long)carousels);
+                       NSString* tab = [NSString stringWithFormat:@"%@%@", title ?: @"?", hiddenTab ? @" (hidden by Tabs)" : @""];
+                       PFBCompatTourLog(@"[tour] %@: %@, %@", step, tab, tourRowsText(list));
+                       tourNoteCarousels(step, tab, list, tourNoteRowKinds(step, tab, list));
                      });
                      tourVisitExploreTabs(step, items, hidden, index + 1, first, done);
                    });
@@ -2070,6 +2233,9 @@ static void tourReadExploreTabs(NSString* step, dispatch_block_t done) {
       if (generation != gPFBTourGeneration || ![gPFBTourStepLive isEqualToString:step]) {
           return;
       }
+      PFBCompatTourLog(@"[tour] %@: %@, %@, %@, timeline prompts %@ this launch", step, tourOnOff(@"hide_trend_videos"),
+                       tourOnOff(@"hide_promoted"), tourOnOff(@"hide_timeline_prompts"),
+                       PFBCompatNeedsObservation(PFBCompat_hide_timeline_prompts) ? @"not seen" : @"seen");
       UICollectionView* bar = tourSegmentBar();
       if (!bar) {
           PFBCompatTourLog(@"[tour] %@: no tab bar in Explore", step);
@@ -2122,7 +2288,9 @@ static void tourReadPollSearch(NSString* step, dispatch_block_t done) {
       }
       tourAttempt(step, @"reading Top", ^{
         UITableView* list = tourFrontList();
-        PFBCompatTourLog(@"[tour] %@: Top, %@: %@", step, tourRowsText(list), tourRowsGlimpse(list, 3));
+        PFBCompatTourLog(@"[tour] %@: Top, %@", step, tourRowsText(list));
+        tourNoteScreen(step, @"Top");
+        tourNoteRowKinds(step, @"Top", list);
         UICollectionView* bar = tourSegmentBar();
         if (!bar || !bar.numberOfSections || [bar numberOfItemsInSection:0] < 2) {
             PFBCompatTourLog(@"[tour] %@: no tab bar in the results", step);
@@ -2139,7 +2307,11 @@ static void tourReadPollSearch(NSString* step, dispatch_block_t done) {
       }
       tourAttempt(step, @"reading Latest", ^{
         UITableView* list = tourFrontList();
-        PFBCompatTourLog(@"[tour] %@: %@, %@: %@", step, latest, tourRowsText(list), tourRowsGlimpse(list, 3));
+        PFBCompatTourLog(@"[tour] %@: %@, %@", step, latest, tourRowsText(list));
+        tourNoteScreen(step, latest);
+        tourNoteRowKinds(step, latest, list);
+        PFBCompatTourLog(@"[tour] %@: %@, poll %@ this launch", step, tourOnOff(@"show_poll_results"),
+                         PFBCompatNeedsObservation(PFBCompat_show_poll_results) ? @"not seen" : @"seen");
       });
       done();
     });
