@@ -1895,63 +1895,6 @@ static void tourNoteSpacesBar(NSString* step) {
                      owner ? NSStringFromClass([owner class]) : @"no one", decision);
 }
 
-// Words on one line, cut to a glimpse.
-static NSString* tourGlimpse(NSString* words, NSUInteger most) {
-    words = [[words componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet] componentsJoinedByString:@" "];
-    if (words.length <= most) {
-        return words;
-    }
-    NSRange start = [words rangeOfComposedCharacterSequencesForRange:NSMakeRange(0, most)];
-    return [[words substringWithRange:start] stringByAppendingString:@"\u2026"];
-}
-
-// Every view under a root that matches, within tourFindView's bound.
-static NSArray<UIView*>* tourFindViews(UIView* root, BOOL (^match)(UIView* view)) {
-    NSMutableArray<UIView*>* found = [NSMutableArray array];
-    tourFindView(root, ^BOOL(UIView* view) {
-      if (match(view)) {
-          [found addObject:view];
-      }
-      return NO;
-    });
-    return found;
-}
-
-// The words a reader meets on screen under a root, top to bottom.
-static NSString* tourWordsOnScreen(UIView* root, NSUInteger count) {
-    CGRect screen = tourWindow().bounds;
-    NSArray<UIView*>* labels = tourFindViews(root, ^BOOL(UIView* view) {
-      return [view isKindOfClass:[UILabel class]] && ((UILabel*)view).text.length && tourOnScreen(view) &&
-             CGRectIntersectsRect([view convertRect:view.bounds toView:nil], screen);
-    });
-    labels = [labels sortedArrayUsingComparator:^NSComparisonResult(UIView* a, UIView* b) {
-      CGPoint first = [a convertPoint:CGPointZero toView:nil];
-      CGPoint second = [b convertPoint:CGPointZero toView:nil];
-      if (fabs(first.y - second.y) > 1.0) {
-          return first.y < second.y ? NSOrderedAscending : NSOrderedDescending;
-      }
-      return first.x < second.x ? NSOrderedAscending : first.x > second.x ? NSOrderedDescending : NSOrderedSame;
-    }];
-    NSMutableArray<NSString*>* words = [NSMutableArray array];
-    for (UILabel* label in labels) {
-        if (words.count == count) {
-            break;
-        }
-        [words addObject:[NSString stringWithFormat:@"\"%@\"", tourGlimpse(label.text, 40)]];
-    }
-    return words.count ? [words componentsJoinedByString:@", "] : @"no words";
-}
-
-static NSString* tourRowWords(UITableViewCell* cell) {
-    if (!cell) {
-        return @"no cell";
-    }
-    if (cell.accessibilityLabel.length) {
-        return [NSString stringWithFormat:@"\"%@\"", tourGlimpse(cell.accessibilityLabel, 60)];
-    }
-    return tourWordsOnScreen(cell, 3);
-}
-
 // The controller that feeds a list its rows, up the list's responder chain.
 static id tourListFeeder(UIScrollView* list) {
     SEL item = NSSelectorFromString(@"itemAtIndexPath:");
@@ -2009,50 +1952,6 @@ static NSString* tourKindsText(NSCountedSet<NSString*>* kinds) {
         [parts addObject:[NSString stringWithFormat:@"%lu %@", (unsigned long)[kinds countForObject:kind], kind]];
     }
     return parts.count ? [parts componentsJoinedByString:@", "] : @"no row";
-}
-
-// The kinds of views a row is built from, Twitter's own, in the order met.
-static NSString* tourInsideKinds(UIView* cell) {
-    NSMutableOrderedSet<NSString*>* kinds = [NSMutableOrderedSet orderedSet];
-    for (UIView* view in tourFindViews(cell, ^BOOL(UIView* view) {
-           return view != cell;
-         })) {
-        NSString* name = NSStringFromClass([view class]);
-        if (kinds.count == 8) {
-            break;
-        }
-        if (![name hasPrefix:@"UI"] && ![name hasPrefix:@"_UI"]) {
-            [kinds addObject:name];
-        }
-    }
-    return kinds.count ? [kinds.array componentsJoinedByString:@", "] : @"UIKit views only";
-}
-
-// Each carousel or server-built block brought on screen: its words, its height, what it is
-// made of and whether it scrolls sideways, then the row above it, where a title sits.
-static void tourNoteBlocks(NSString* step, NSString* tab, UITableView* list, NSArray<NSIndexPath*>* blocks) {
-    id feeder = tourListFeeder(list);
-    for (NSIndexPath* path in [blocks subarrayWithRange:NSMakeRange(0, MIN(blocks.count, 3))]) {
-        if (path.section >= list.numberOfSections || path.row >= [list numberOfRowsInSection:path.section]) {
-            continue;
-        }
-        [list scrollToRowAtIndexPath:path atScrollPosition:UITableViewScrollPositionMiddle animated:NO];
-        [list layoutIfNeeded];
-        UITableViewCell* cell = [list cellForRowAtIndexPath:path];
-        BOOL sideways = tourFindView(cell, ^BOOL(UIView* view) {
-                          return [view isKindOfClass:[UIScrollView class]] &&
-                                 ((UIScrollView*)view).contentSize.width > view.bounds.size.width + 1.0;
-                        }) != nil;
-        NSString* above = @"none";
-        if (path.row > 0) {
-            NSIndexPath* up = [NSIndexPath indexPathForRow:path.row - 1 inSection:path.section];
-            above = [NSString stringWithFormat:@"%@ %@", tourRowKind(feeder, up), tourRowWords([list cellForRowAtIndexPath:up])];
-        }
-        PFBCompatTourLog(@"[tour] %@: %@, row %ld %@, %.0f pt%@, words %@, made of %@; row above: %@", step, tab,
-                         (long)path.row, tourRowKind(feeder, path), cell.bounds.size.height,
-                         sideways ? @", scrolls sideways" : @"", tourRowWords(cell),
-                         cell ? tourInsideKinds(cell) : @"no cell", above);
-    }
 }
 
 // One round of a long read down Home: the rows holding an inline media player are noted, then
@@ -2190,10 +2089,10 @@ static void tourVisitExploreTabs(NSString* step, NSArray<NSNumber*>* items, NSSe
                      tourAttempt(step, @"reading a tab", ^{
                        UITableView* list = tourFrontList();
                        NSString* tab = [NSString stringWithFormat:@"%@%@", title ?: @"?", hiddenTab ? @" (hidden by Tabs)" : @""];
-                       NSMutableArray<NSIndexPath*>* blocks = [NSMutableArray array];
-                       NSCountedSet<NSString*>* kinds = tourRowKinds(list, @[ @"Carousel", @"Frame" ], blocks);
-                       PFBCompatTourLog(@"[tour] %@: %@, %@: %@", step, tab, tourRowsText(list), tourKindsText(kinds));
-                       tourNoteBlocks(step, tab, list, blocks);
+                       NSMutableArray<NSIndexPath*>* carousels = [NSMutableArray array];
+                       tourRowKinds(list, @[ @"Carousel" ], carousels);
+                       PFBCompatTourLog(@"[tour] %@: %@, %@, %lu carousels", step, tab, tourRowsText(list),
+                                        (unsigned long)carousels.count);
                      });
                      tourVisitExploreTabs(step, items, hidden, index + 1, first, done);
                    });
@@ -2266,8 +2165,9 @@ static BOOL tourPollOwed(void) {
 }
 
 // A search tab once a search screen is in front with a list of its own whose rows are past
-// Twitter's loading rows, or once kPFBTourSearchLoadMost has passed.
-static void tourWhenSearchLoaded(NSString* step, NSTimeInterval waited, UITableView* previous,
+// Twitter's loading rows, or once kPFBTourSearchLoadMost has passed. Twitter can show its "no
+// result" screen before loading starts, so that screen counts only after loading rows.
+static void tourWhenSearchLoaded(NSString* step, NSTimeInterval waited, BOOL sawLoading, UITableView* previous,
                                  void (^read)(UITableView* list, NSCountedSet<NSString*>* kinds, NSTimeInterval waited)) {
     NSUInteger generation = gPFBTourGeneration;
     __weak UITableView* weakPrevious = previous;
@@ -2284,9 +2184,10 @@ static void tourWhenSearchLoaded(NSString* step, NSTimeInterval waited, UITableV
             kinds = list == weakPrevious ? nil : tourRowKinds(list, nil, nil);
         }
       });
-      BOOL loading = !kinds.count || (kinds.count == 1 && [kinds containsObject:@"T1TwitterSwift.URTShimmerItem"]);
-      if (loading && now < kPFBTourSearchLoadMost) {
-          tourWhenSearchLoaded(step, now, weakPrevious, read);
+      BOOL shimmer = kinds.count == 1 && [kinds containsObject:@"T1TwitterSwift.URTShimmerItem"];
+      BOOL early = !sawLoading && [kinds containsObject:@"TFNEmptyStateConfiguration"];
+      if ((!kinds.count || shimmer || early) && now < kPFBTourSearchLoadMost) {
+          tourWhenSearchLoaded(step, now, sawLoading || shimmer, weakPrevious, read);
           return;
       }
       read(list, kinds, now);
@@ -2297,7 +2198,7 @@ static void tourWhenSearchLoaded(NSString* step, NSTimeInterval waited, UITableV
 // Says whether Twitter found nothing.
 static void tourReadSearchTab(NSString* step, NSString* tab, UITableView* previous,
                               void (^done)(UITableView* list, BOOL nothing)) {
-    tourWhenSearchLoaded(step, 0, previous, ^(UITableView* list, NSCountedSet<NSString*>* kinds, NSTimeInterval waited) {
+    tourWhenSearchLoaded(step, 0, NO, previous, ^(UITableView* list, NSCountedSet<NSString*>* kinds, NSTimeInterval waited) {
       BOOL nothing = [kinds containsObject:@"TFNEmptyStateConfiguration"];
       if (!nothing) {
           tourAttempt(step, @"showing every row", ^{
@@ -2311,8 +2212,14 @@ static void tourReadSearchTab(NSString* step, NSString* tab, UITableView* previo
 }
 
 // The poll searches in turn, each read on Top, then on Latest, its second tab. The next one
-// runs only when Twitter found nothing on both; the first poll proven ends the read.
+// runs only when Twitter found nothing on both; the first poll proven ends the read, and a
+// poll already proven elsewhere skips it.
 static void tourReadPollSearches(NSString* step, NSUInteger index, dispatch_block_t done) {
+    if (!tourPollOwed()) {
+        PFBCompatTourLog(@"[tour] %@: poll proof already made", step);
+        done();
+        return;
+    }
     NSArray<NSString*>* queries = @[ kPFBTourPollQuery, kPFBTourPollWord ];
     NSString* search = [NSString stringWithFormat:@"search %lu", (unsigned long)index + 1];
     PFBCompatTourLog(@"[tour] %@: %@ for \"%@\"", step, search, queries[index]);
