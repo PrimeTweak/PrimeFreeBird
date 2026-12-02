@@ -1,0 +1,376 @@
+name: Release PrimeFreeBird
+run-name: Release · ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version"
+        type: string
+        required: true
+      changelog:
+        description: "Changelog"
+        type: string
+        default: ""
+      ipa_url:
+        description: "Decrypted X IPA link"
+        type: string
+        required: true
+      twitter_branding:
+        description: "Name the app Twitter"
+        type: boolean
+        default: true
+      icon_pack:
+        description: "Apply icon pack"
+        type: boolean
+        default: true
+      icon_pack_url:
+        description: "Other icon pack link (.zip)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      TWITTER_BRANDING: ${{ inputs.twitter_branding }}
+      ICON_PACK: ${{ inputs.icon_pack }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      THEOS_COMMIT: 8167f59de02fd32cf45b16bfcb1330dfa5c9974c
+      SDKS_COMMIT: 0222fd5413cf4b9af096f37b4621afa2688572f7
+      CYAN_COMMIT: 740d3716dcd98c20c000f12cdb88f1f0b2a533a4
+
+    steps:
+      # Both links are masked in the log. The runner decodes %25, %0D and %0A in a mask,
+      # so they are encoded first.
+      - name: Hide sensitive inputs
+        run: |
+          for input in ipa_url icon_pack_url; do
+            value=$(jq -r --arg input "$input" \
+              '.inputs[$input] // "" | gsub("%"; "%25") | gsub("\r"; "%0D") | gsub("\n"; "%0A")' "$GITHUB_EVENT_PATH")
+            if [ -n "$value" ]; then echo "::add-mask::$value"; fi
+          done
+
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      # The version typed at launch, written into control for this build only: the Makefile
+      # reads the version the tweak shows from there.
+      - name: Read version
+        env:
+          VERSION_INPUT: ${{ inputs.version }}
+        run: |
+          version=$(printf '%s' "$VERSION_INPUT" | tr -d '[:space:]')
+          if [ -z "$version" ]; then
+            echo "::error::Type the version to release."
+            exit 1
+          fi
+          version="${version#[vV]}"
+          if ! [[ "$version" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]]; then
+            echo "::error::Version \"$version\" must look like 1, 1.2 or 1.2.3."
+            exit 1
+          fi
+          export VERSION="$version"
+          perl -pi -e 's/^Version:.*$/Version: $ENV{VERSION}/' control
+          if ! grep -qx "Version: $version" control; then
+            echo "::error::control has no Version line."
+            exit 1
+          fi
+          ios_min=$(awk -F: '/^TARGET/ {print $NF; exit}' Makefile | tr -d '[:space:]')
+          if ! [[ "$ios_min" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then
+            echo "::error::The TARGET line of the Makefile does not end with the iOS minimum."
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "IOS_MIN=$ios_min" >> "$GITHUB_ENV"
+
+      # A release is built from the default branch only, for a version neither released nor
+      # tagged, with a changelog typed at launch. Its items become the release notes.
+      - name: Check release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGELOG_INPUT: ${{ inputs.changelog }}
+        run: |
+          tag="v$VERSION"
+          if [ "$GITHUB_REF_NAME" != "$DEFAULT_BRANCH" ]; then
+            echo "::error::Releases are built from $DEFAULT_BRANCH only."
+            exit 1
+          fi
+          if answer=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" 2>&1); then
+            echo "::error::Version $VERSION is already released. Type another version."
+            exit 1
+          elif ! grep -q 'HTTP 404' <<< "$answer"; then
+            echo "::error::The releases could not be read."
+            exit 1
+          fi
+          status=0
+          git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null || status=$?
+          if [ "$status" -eq 0 ]; then
+            echo "::error::Tag $tag already exists. Type another version."
+            exit 1
+          elif [ "$status" -ne 2 ]; then
+            echo "::error::The tags could not be read."
+            exit 1
+          fi
+          printf '%s' "$CHANGELOG_INPUT" | tr ';' '\n' \
+            | sed -E 's/^[[:space:]]*([-*][[:space:]]*)?//; s/[[:space:]]+$//' \
+            | awk 'NF {print "- " $0}' > "$RUNNER_TEMP/changelog.md"
+          if [ ! -s "$RUNNER_TEMP/changelog.md" ]; then
+            echo "::error::Type the changelog to release."
+            exit 1
+          fi
+
+      - name: Download IPA
+        env:
+          IPA_URL: ${{ inputs.ipa_url }}
+        run: |
+          curl -fL --retry 3 --silent --show-error -o App.ipa "$IPA_URL"
+          if ! entries=$(unzip -Z1 App.ipa 2> /dev/null) \
+             || ! grep -qE '^Payload/[^/]+\.app/Info\.plist$' <<< "$entries"; then
+            echo "::error::The link did not give an IPA."
+            exit 1
+          fi
+
+      # X's version names the files; an app minimum iOS other than the Makefile's is flagged.
+      - name: Read X version
+        run: |
+          plist=$(grep -m 1 -E '^Payload/[^/]+\.app/Info\.plist$' <<< "$(unzip -Z1 App.ipa)")
+          unzip -p App.ipa "$plist" > app-info.plist
+          app_version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' app-info.plist)
+          app_min=$(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' app-info.plist 2> /dev/null || true)
+          if [ -n "$app_min" ] && [ "$app_min" != "$IOS_MIN" ]; then
+            echo "::warning::X asks for iOS $app_min; the Makefile targets iOS $IOS_MIN."
+          fi
+          echo "APP_VERSION=$app_version" >> "$GITHUB_ENV"
+
+      # Theos and its iOS 16.5 SDK are fixed at known commits and cached. A miss fetches both
+      # and saves them before the FLEX build links Xcode's SDK into Theos.
+      - name: Restore Theos
+        id: theos-cache
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/theos
+          key: theos-${{ runner.os }}-${{ env.THEOS_COMMIT }}-sdks-${{ env.SDKS_COMMIT }}
+
+      - name: Install Theos
+        if: ${{ steps.theos-cache.outputs.cache-hit != 'true' }}
+        run: |
+          git init -q "$HOME/theos"
+          git -C "$HOME/theos" fetch -q --depth 1 https://github.com/theos/theos.git "$THEOS_COMMIT"
+          git -C "$HOME/theos" checkout -q FETCH_HEAD
+          git -C "$HOME/theos" submodule update -q --init --recursive --depth 1
+          sdks="$RUNNER_TEMP/theos-sdks"
+          git init -q "$sdks"
+          git -C "$sdks" sparse-checkout set iPhoneOS16.5.sdk
+          git -C "$sdks" fetch -q --depth 1 --filter=blob:none https://github.com/theos/sdks.git "$SDKS_COMMIT"
+          git -C "$sdks" checkout -q FETCH_HEAD
+          mkdir -p "$HOME/theos/sdks"
+          mv "$sdks/iPhoneOS16.5.sdk" "$HOME/theos/sdks/"
+
+      - name: Save Theos
+        if: ${{ steps.theos-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v5
+        with:
+          path: ~/theos
+          key: theos-${{ runner.os }}-${{ env.THEOS_COMMIT }}-sdks-${{ env.SDKS_COMMIT }}
+
+      - name: Check Theos
+        run: |
+          if [ ! -f "$HOME/theos/makefiles/common.mk" ]; then
+            echo "::error::Theos is incomplete."
+            exit 1
+          fi
+          if [ ! -f "$HOME/theos/sdks/iPhoneOS16.5.sdk/SDKSettings.plist" ]; then
+            echo "::error::The iOS 16.5 SDK is missing from Theos."
+            exit 1
+          fi
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+          ls -1 "$HOME/theos/sdks"
+
+      # Homebrew installs from the runner's own formula list, without updating it first.
+      - name: Install build tools
+        run: |
+          brew install make ldid xz dpkg
+          echo "$(brew --prefix make)/libexec/gnubin" >> "$GITHUB_PATH"
+
+      # The ffmpeg stack is built from source once per SDK, submodule commit and build script.
+      - name: Compute ffmpeg cache key
+        id: ffmpeg-key
+        run: |
+          echo "key=ffmpeg-stack-sdk$(xcrun --sdk iphoneos --show-sdk-version)-$(git rev-parse --short HEAD:deps/ffmpeg-kit-next/upstream)-${{ hashFiles('deps/ffmpeg-kit-next/build-ffmpeg.sh') }}" >> "$GITHUB_OUTPUT"
+
+      - name: Cache ffmpeg stack
+        id: ffmpeg-cache
+        uses: actions/cache@v5
+        with:
+          path: deps/ffmpeg-kit-next/build
+          key: ${{ steps.ffmpeg-key.outputs.key }}
+
+      - name: Build ffmpeg stack
+        if: ${{ steps.ffmpeg-cache.outputs.cache-hit != 'true' }}
+        run: deps/ffmpeg-kit-next/build-ffmpeg.sh
+
+      - name: Build dylib
+        run: |
+          make FINALPACKAGE=1 SIDELOADED=1
+          mkdir -p dylib
+          for lib in PrimeFreeBird libpfbFLEX zxPluginsInject; do
+            found=$(find .theos deps -name "$lib.dylib" -path '*/obj/*' -print -quit)
+            if [ -z "$found" ]; then echo "::error::$lib.dylib not produced"; exit 1; fi
+            cp "$found" "dylib/$lib.dylib"
+          done
+          lipo -info dylib/PrimeFreeBird.dylib
+
+      - name: Build debs
+        run: |
+          make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+          make clean package FINALPACKAGE=1
+          ls -l packages
+
+      - name: Install cyan
+        run: |
+          python3 -m venv "$RUNNER_TEMP/cyan"
+          "$RUNNER_TEMP/cyan/bin/pip" install --quiet \
+            "https://github.com/asdfzxcvbn/pyzule-rw/archive/$CYAN_COMMIT.zip"
+          echo "$RUNNER_TEMP/cyan/bin" >> "$GITHUB_PATH"
+
+      # cyan re-signs the app binary ad hoc with its own entitlements, removes the device
+      # list (-u) and the watch app (-w), and keeps the extensions the plugin fix serves.
+      - name: Inject
+        run: |
+          mkdir -p out
+          cyan -i App.ipa -o out/PrimeFreeBird.ipa --ignore-encrypted -u -w \
+            -f dylib/zxPluginsInject.dylib dylib/libpfbFLEX.dylib dylib/PrimeFreeBird.dylib \
+               "layout/Library/Application Support/PFB/PrimeFreeBird.bundle"
+
+      # Names the app Twitter and applies the icon pack: the repository's
+      # branding/resource-pack.zip, unless another link is given.
+      - name: Apply branding
+        if: ${{ inputs.twitter_branding || inputs.icon_pack }}
+        env:
+          PACK_URL: ${{ inputs.icon_pack_url }}
+        run: |
+          flags=()
+          if [ "$TWITTER_BRANDING" = "true" ]; then flags+=(--twitter-branding); fi
+          if [ "$ICON_PACK" = "true" ]; then
+            pack=branding/resource-pack.zip
+            if [ -n "$PACK_URL" ]; then
+              pack=resource-pack.zip
+              if ! curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors --connect-timeout 20 -o "$pack" "$PACK_URL"; then
+                echo "::error::Icon pack not downloaded from $PACK_URL. Clear Other icon pack link to use the repository's pack, or untick Apply icon pack."
+                exit 1
+              fi
+            fi
+            flags+=(--resource-pack "$pack")
+          fi
+          bash rebrand.sh "${flags[@]}" out/PrimeFreeBird.ipa
+
+      - name: Name files
+        run: |
+          suffix=""
+          if [ "$TWITTER_BRANDING" = "true" ]; then suffix="$suffix-twitter"; fi
+          ipa="out/PrimeFreeBird-$VERSION-X-$APP_VERSION$suffix.ipa"
+          mv out/PrimeFreeBird.ipa "$ipa"
+          echo "IPA=$ipa" >> "$GITHUB_ENV"
+          mv packages/*_iphoneos-arm64.deb "out/PrimeFreeBird-$VERSION-rootless.deb"
+          mv packages/*_iphoneos-arm.deb "out/PrimeFreeBird-$VERSION-rootful.deb"
+          ls -l out
+
+      # The archive is whole, the tweak's files are in the app, X still loads the tweak and
+      # X's own version is unchanged.
+      - name: Check IPA
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          unzip -tq "$IPA" > /dev/null || fail "The IPA is not a valid archive."
+          entries=$(unzip -Z1 "$IPA")
+          app=$(grep -m 1 -oE '^Payload/[^/]+\.app/' <<< "$entries" || true)
+          [ -n "$app" ] || fail "The IPA has no app."
+          for lib in PrimeFreeBird zxPluginsInject libpfbFLEX; do
+            grep -qE "/$lib\.dylib\$" <<< "$entries" || fail "$lib.dylib is missing from the IPA."
+          done
+          grep -q '/PrimeFreeBird\.bundle/' <<< "$entries" || fail "PrimeFreeBird.bundle is missing from the IPA."
+
+          tmp="$RUNNER_TEMP/check"
+          rm -rf "$tmp"
+          mkdir -p "$tmp"
+          unzip -q "$IPA" "${app}Info.plist" -d "$tmp"
+          read_plist() { /usr/libexec/PlistBuddy -c "Print :$1" "$tmp/${app}Info.plist"; }
+          [ "$(read_plist CFBundleShortVersionString)" = "$APP_VERSION" ] || fail "The X version changed in the IPA."
+          executable=$(read_plist CFBundleExecutable)
+          unzip -q "$IPA" "${app}${executable}" -d "$tmp"
+          libraries=$(otool -L "$tmp/${app}${executable}")
+          grep -q 'PrimeFreeBird\.dylib' <<< "$libraries" || fail "X does not load PrimeFreeBird.dylib."
+          echo "$(basename "$IPA") is complete."
+
+      - name: Check debs
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          package=$(awk '/^Package:/ {print $2; exit}' control)
+          for scheme in rootless rootful; do
+            deb="out/PrimeFreeBird-$VERSION-$scheme.deb"
+            [ -f "$deb" ] || fail "$(basename "$deb") is missing."
+            if [ "$scheme" = "rootless" ]; then
+              arch="iphoneos-arm64"
+              prefix="./var/jb"
+            else
+              arch="iphoneos-arm"
+              prefix="."
+            fi
+            [ "$(dpkg-deb -f "$deb" Package)" = "$package" ] || fail "$(basename "$deb") is not $package."
+            [ "$(dpkg-deb -f "$deb" Version)" = "$VERSION" ] || fail "$(basename "$deb") is not version $VERSION."
+            [ "$(dpkg-deb -f "$deb" Architecture)" = "$arch" ] || fail "$(basename "$deb") is not $arch."
+            contents=$(dpkg-deb -c "$deb")
+            grep -qF " $prefix/Library/MobileSubstrate/DynamicLibraries/PrimeFreeBird.dylib" <<< "$contents" \
+              || fail "$(basename "$deb") has no PrimeFreeBird.dylib in $prefix/Library/MobileSubstrate/DynamicLibraries."
+            echo "$(basename "$deb") is complete."
+          done
+
+      # The release stays a draft: its tag is created on this commit when it is published.
+      - name: Publish release draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$VERSION"
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate \
+                        --jq ".[] | select(.draft and .tag_name == \"$tag\") | .id"); do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"
+          done
+          {
+            echo "For X $APP_VERSION · iOS $IOS_MIN or later"
+            echo
+            echo "## What's new"
+            echo
+            cat "$RUNNER_TEMP/changelog.md"
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "$tag" out/* --draft --target "$GITHUB_SHA" \
+            --title "PrimeFreeBird $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+
+      - name: Diagnose
+        if: failure()
+        run: |
+          set +e
+          echo "::group::Tools"
+          sw_vers
+          xcrun clang --version | head -n 1
+          make --version | head -n 1
+          git -C "$HOME/theos" rev-parse --short HEAD
+          ls "$HOME/theos/sdks"
+          echo "::endgroup::"
+          echo "::group::Build outputs"
+          ls -la dylib out packages
+          find .theos deps -name '*.dylib' -path '*/obj/*'
+          echo "::endgroup::"
+          df -h "$GITHUB_WORKSPACE" | tail -n 1
