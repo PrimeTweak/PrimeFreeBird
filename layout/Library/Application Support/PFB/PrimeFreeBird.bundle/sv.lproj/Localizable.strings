@@ -88,6 +88,9 @@
 "SIDEBAR_ITEM_HIDDEN" = "Dold";
 "SIDEBAR_HINT_TAP" = "Tryck på ett objekt för att lägga till eller ta bort det";
 "SIDEBAR_HINT_GROK" = "Grok följer också Dölj Grok i menyn";
+"HISTORY_EDITOR_DETAIL" = "Välj vilka flikar som visas i Historik.";
+"HISTORY_SECTION_SHOWN" = "Visas";
+"HISTORY_TABS_TITLE" = "Historikflikar";
 "RESTORE_TAB_LABELS_TITLE" = "Fliketiketter";
 "RESTORE_TAB_LABELS_DETAIL" = "Visa etiketter under ikonerna.";
 "NO_TAB_BAR_HIDING_TITLE" = "Alltid synligt";
@@ -724,6 +727,10 @@
 "WEB_LOGIN_RETRY_ACTION" = "Försök igen";
 "WEB_LOGIN_LOAD_FAILED" = "Det gick inte att läsa in inloggningssidan.\n\n%@";
 /* Copies of Twitter's own strings, read only when Twitter's string tables lack the key. */
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_ARTICLES" = "Artiklar";
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_VIDEOS" = "Videor";
+"TW_ACTIVITY_HISTORY_TITLE" = "Historik";
+"TW_USER_LIKE_TWEETS_COUNT_LABEL" = "gilla-markeringar";
 "TW_CANCEL_ACTION_LABEL" = "Avbryt";
 "TW_COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "Din Tweet har skickats.";
 "TW_DISMISS_LABEL" = "Dölj";

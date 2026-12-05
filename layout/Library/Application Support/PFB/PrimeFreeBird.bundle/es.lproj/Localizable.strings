@@ -88,6 +88,9 @@
 "SIDEBAR_ITEM_HIDDEN" = "Oculto";
 "SIDEBAR_HINT_TAP" = "Toca un elemento para añadirlo o quitarlo";
 "SIDEBAR_HINT_GROK" = "Grok también sigue Ocultar Grok en el menú";
+"HISTORY_EDITOR_DETAIL" = "Elige qué pestañas aparecen en Historial.";
+"HISTORY_SECTION_SHOWN" = "Visibles";
+"HISTORY_TABS_TITLE" = "Pestañas del historial";
 "RESTORE_TAB_LABELS_TITLE" = "Etiquetas de las pestañas";
 "RESTORE_TAB_LABELS_DETAIL" = "Muestra las etiquetas debajo de los íconos.";
 "NO_TAB_BAR_HIDING_TITLE" = "Siempre visible";
@@ -724,6 +727,10 @@
 "WEB_LOGIN_RETRY_ACTION" = "Reintentar";
 "WEB_LOGIN_LOAD_FAILED" = "No se pudo cargar la página de inicio de sesión.\n\n%@";
 /* Copies of Twitter's own strings, read only when Twitter's string tables lack the key. */
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_ARTICLES" = "Artículos";
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_VIDEOS" = "Videos";
+"TW_ACTIVITY_HISTORY_TITLE" = "Historial";
+"TW_USER_LIKE_TWEETS_COUNT_LABEL" = "Me gusta";
 "TW_CANCEL_ACTION_LABEL" = "Cancelar";
 "TW_COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "Se envió tu Tweet.";
 "TW_DISMISS_LABEL" = "Cerrar";

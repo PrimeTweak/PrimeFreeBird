@@ -88,6 +88,9 @@
 "SIDEBAR_ITEM_HIDDEN" = "Skriveno";
 "SIDEBAR_HINT_TAP" = "Dodirni stavku da je dodaš ili ukloniš";
 "SIDEBAR_HINT_GROK" = "Grok prati i Sakrij Grok u izborniku";
+"HISTORY_EDITOR_DETAIL" = "Odaberi koje se kartice prikazuju u Povijesti.";
+"HISTORY_SECTION_SHOWN" = "Prikazano";
+"HISTORY_TABS_TITLE" = "Kartice povijesti";
 "RESTORE_TAB_LABELS_TITLE" = "Oznake kartica";
 "RESTORE_TAB_LABELS_DETAIL" = "Prikaži oznake ispod ikona.";
 "NO_TAB_BAR_HIDING_TITLE" = "Uvijek vidljiva";
@@ -724,6 +727,10 @@
 "WEB_LOGIN_RETRY_ACTION" = "Pokušaj ponovno";
 "WEB_LOGIN_LOAD_FAILED" = "Nije moguće učitati stranicu za prijavu.\n\n%@";
 /* Copies of Twitter's own strings, read only when Twitter's string tables lack the key. */
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_ARTICLES" = "Članci";
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_VIDEOS" = "Videozapisi";
+"TW_ACTIVITY_HISTORY_TITLE" = "Povijest";
+"TW_USER_LIKE_TWEETS_COUNT_LABEL" = "Lajkovi";
 "TW_CANCEL_ACTION_LABEL" = "Odustani";
 "TW_COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "Tvoj tweet je poslan.";
 "TW_DISMISS_LABEL" = "Odbaci";

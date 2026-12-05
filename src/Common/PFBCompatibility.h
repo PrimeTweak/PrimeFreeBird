@@ -138,6 +138,7 @@ typedef NS_ENUM(NSInteger, PFBCompatOption) {
     PFBCompat_customize_sidebar,
     PFBCompat_hide_ai_tweets,
     PFBCompat_hide_paid_partnerships,
+    PFBCompat_history_tabs,
     PFBCompatOptionCount,
 };
 

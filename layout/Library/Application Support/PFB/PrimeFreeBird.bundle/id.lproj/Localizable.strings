@@ -88,6 +88,9 @@
 "SIDEBAR_ITEM_HIDDEN" = "Disembunyikan";
 "SIDEBAR_HINT_TAP" = "Ketuk item untuk menambahkan atau menghapusnya";
 "SIDEBAR_HINT_GROK" = "Grok juga mengikuti Sembunyikan Grok di menu";
+"HISTORY_EDITOR_DETAIL" = "Pilih tab yang muncul di Riwayat.";
+"HISTORY_SECTION_SHOWN" = "Ditampilkan";
+"HISTORY_TABS_TITLE" = "Tab Riwayat";
 "RESTORE_TAB_LABELS_TITLE" = "Label tab";
 "RESTORE_TAB_LABELS_DETAIL" = "Tampilkan label di bawah ikon.";
 "NO_TAB_BAR_HIDING_TITLE" = "Selalu terlihat";
@@ -724,6 +727,10 @@
 "WEB_LOGIN_RETRY_ACTION" = "Coba lagi";
 "WEB_LOGIN_LOAD_FAILED" = "Halaman masuk tidak dapat dimuat.\n\n%@";
 /* Copies of Twitter's own strings, read only when Twitter's string tables lack the key. */
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_ARTICLES" = "Artikel";
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_VIDEOS" = "Video";
+"TW_ACTIVITY_HISTORY_TITLE" = "Riwayat";
+"TW_USER_LIKE_TWEETS_COUNT_LABEL" = "Suka";
 "TW_CANCEL_ACTION_LABEL" = "Batalkan";
 "TW_COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "Tweet Anda telah dikirim.";
 "TW_DISMISS_LABEL" = "Tutup";

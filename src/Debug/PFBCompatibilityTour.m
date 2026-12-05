@@ -1745,6 +1745,19 @@ static long long tourMostRepliedTweet(void) {
     return best;
 }
 
+// The kinds of views a row is built from, Twitter's own, in the order met.
+static NSString* tourInsideKinds(UIView* cell) {
+    NSMutableOrderedSet<NSString*>* kinds = [NSMutableOrderedSet orderedSet];
+    tourFindView(cell, ^BOOL(UIView* view) {
+      NSString* name = NSStringFromClass([view class]);
+      if (view != cell && ![name hasPrefix:@"UI"] && ![name hasPrefix:@"_UI"]) {
+          [kinds addObject:name];
+      }
+      return kinds.count == 10;
+    });
+    return kinds.count ? [kinds.array componentsJoinedByString:@", "] : @"UIKit views only";
+}
+
 // A Tweet of Home opened the way a tap does, as the first Tweet step opens its own: its
 // row is looked for from the top, a screen at a time.
 static BOOL tourOpenHomeTweet(long long statusID) {
@@ -1758,8 +1771,11 @@ static BOOL tourOpenHomeTweet(long long statusID) {
     }
     for (NSInteger screen = 0; screen < 4; screen++) {
         for (NSIndexPath* row in [list.indexPathsForVisibleRows sortedArrayUsingSelector:@selector(compare:)]) {
-            id model = tourGetter(tourFindClass([list cellForRowAtIndexPath:row], @"T1StandardStatusView"), @"viewModel");
+            UITableViewCell* cell = [list cellForRowAtIndexPath:row];
+            id model = tourGetter(tourFindClass(cell, @"T1StandardStatusView"), @"viewModel");
             if (tourIntegerGetter(model, @"statusID") == statusID) {
+                PFBCompatTourLog(@"[tour] replies: Tweet %lld tapped, %@ in %@ made of %@", statusID,
+                                 NSStringFromClass([model class]), NSStringFromClass([cell class]), tourInsideKinds(cell));
                 [delegate tableView:list didSelectRowAtIndexPath:row];
                 return YES;
             }
@@ -1952,6 +1968,37 @@ static NSString* tourKindsText(NSCountedSet<NSString*>* kinds) {
         [parts addObject:[NSString stringWithFormat:@"%lu %@", (unsigned long)[kinds countForObject:kind], kind]];
     }
     return parts.count ? [parts componentsJoinedByString:@", "] : @"no row";
+}
+
+// What a conversation holds at a look of the replies step: its rows by kind, the Tweets on
+// screen sorted into the focal one, replies to it, its author's own and the rest, and how far
+// down the list is.
+static void tourNoteRepliesLook(long long focalID, NSInteger focalAuthor, NSInteger look, NSTimeInterval seconds) {
+    UITableView* list = tourFrontList();
+    NSInteger focal = 0;
+    NSInteger replies = 0;
+    NSInteger own = 0;
+    NSInteger others = 0;
+    for (NSIndexPath* row in list.indexPathsForVisibleRows) {
+        id model = tourStatusModel([list cellForRowAtIndexPath:row]);
+        NSInteger statusID = tourIntegerGetter(model, @"statusID");
+        NSInteger author = tourIntegerGetter(model, @"fromUserID");
+        if (statusID == NSNotFound) {
+            continue;
+        } else if (statusID == focalID) {
+            focal++;
+        } else if (author != NSNotFound && author == focalAuthor) {
+            own++;
+        } else if (tourIntegerGetter(model, @"inReplyToStatusID") == focalID) {
+            replies++;
+        } else {
+            others++;
+        }
+    }
+    PFBCompatTourLog(@"[tour] replies: look %ld at %.1f s, %@: %@; on screen %ld focal, %ld replies to it, %ld by its "
+                     @"author, %ld other Tweets; at %.0f of %.0f pt",
+                     (long)look, seconds, tourRowsText(list), tourKindsText(tourRowKinds(list, nil, nil)), (long)focal,
+                     (long)replies, (long)own, (long)others, list.contentOffset.y, list.contentSize.height);
 }
 
 // One round of a long read down Home: the rows holding an inline media player are noted, then
@@ -2284,6 +2331,23 @@ static void tourAddAccount(void) {
 static void tourCloseAccountList(void) {
     UIViewController* list = tourFindController(tourRootController(), @"T1AccountsViewController");
     [list.presentingViewController dismissViewControllerAnimated:NO completion:nil];
+}
+
+// History's tabs as its container lists them, each by its title and its page's class.
+static void tourNoteHistoryTabs(UIViewController* history) {
+    SEL count = NSSelectorFromString(@"numberOfTabsIn:");
+    SEL page = NSSelectorFromString(@"segmentedViewController:pageViewControllerAtIndex:");
+    if (![history respondsToSelector:count] || ![history respondsToSelector:page]) {
+        PFBCompatTourLog(@"[tour] History: %@ lists no tabs", NSStringFromClass([history class]));
+        return;
+    }
+    NSInteger tabs = ((NSInteger (*)(id, SEL, id))objc_msgSend)(history, count, nil);
+    NSMutableArray<NSString*>* parts = [NSMutableArray array];
+    for (NSInteger index = 0; index < tabs && index < 12; index++) {
+        UIViewController* tab = ((id (*)(id, SEL, id, NSInteger))objc_msgSend)(history, page, nil, index);
+        [parts addObject:[NSString stringWithFormat:@"\"%@\" %@", tab.title ?: @"", NSStringFromClass([tab class])]];
+    }
+    PFBCompatTourLog(@"[tour] History: %ld tabs: %@", (long)tabs, [parts componentsJoinedByString:@", "]);
 }
 
 // MARK: - The steps
@@ -2744,6 +2808,7 @@ static NSArray<NSDictionary*>* tourAllSteps(void) {
     __block NSInteger replyAuthor = NSNotFound;
     __block NSInteger replyLooks = 0;
     __block BOOL repliesRead = NO;
+    __block CFTimeInterval replyStart = 0;
     NSMutableArray<NSNumber*>* replyOrder = [NSMutableArray array];
     [steps addObject:tourStepWaiting(8.0, tourStep(@"replies", tourText(@"TOUR_STEP_REPLIES"), ^{
                                                      tourHomeFront();
@@ -2763,9 +2828,14 @@ static NSArray<NSDictionary*>* tourAllSteps(void) {
                                                          return repliesRead;
                                                      }
                                                      replyLooks++;
+                                                     if (replyLooks == 1) {
+                                                         replyStart = CACurrentMediaTime();
+                                                     }
                                                      if (replyLooks == 5 || replyLooks == 8 || replyLooks == 11 ||
                                                          replyLooks == 14) {
                                                          tourReadReplies(replyFocal, &replyAuthor, replyOrder);
+                                                         tourNoteRepliesLook(replyFocal, replyAuthor, (replyLooks - 2) / 3,
+                                                                             CACurrentMediaTime() - replyStart);
                                                          UITableView* list = tourFrontList();
                                                          [list setContentOffset:CGPointMake(list.contentOffset.x,
                                                                                             list.contentOffset.y +
@@ -2793,6 +2863,23 @@ static NSArray<NSDictionary*>* tourAllSteps(void) {
              return tourBoolGetter(tourSideMenuOwner(), @"isDashOpen");
            }, nil, ^{
              tourCloseSideMenu();
+           })];
+    __block BOOL historyRead = NO;
+    NSString* historyClass = @"_TtC16XActivityHistory38ActivityHistoryContainerViewController";
+    [steps addObject:tourStep(@"History", [[PFBBundle sharedBundle] localizedTwitterStringForKey:@"ACTIVITY_HISTORY_TITLE"], root, ^{
+             historyRead = NO;
+             tourOpenLink(@"twitter://bookmarks");
+           }, ^BOOL(UIViewController* before, UIViewController* after) {
+             UIViewController* history = tourFindController(tourRootController(), historyClass);
+             if (history.viewIfLoaded.window && !historyRead) {
+                 historyRead = YES;
+                 tourNoteHistoryTabs(history);
+             }
+             return history.viewIfLoaded.window != nil;
+           }, ^{
+             tourOpenLink(@"https://x.com/i/history");
+           }, ^{
+             tourPopToRoot();
            })];
     // Ends once the login has come all the way up, so its clean-up never meets it mid-way.
     [steps addObject:tourStepWaiting(kPFBTourProofWait, tourStep(@"add account", tourText(@"TOUR_STEP_ADD_ACCOUNT"), root, ^{

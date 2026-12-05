@@ -88,6 +88,9 @@
 "SIDEBAR_ITEM_HIDDEN" = "非表示";
 "SIDEBAR_HINT_TAP" = "項目をタップして追加したり外したりします";
 "SIDEBAR_HINT_GROK" = "Grokは「メニューのGrokを非表示」にも従います";
+"HISTORY_EDITOR_DETAIL" = "履歴に表示するタブを選びます。";
+"HISTORY_SECTION_SHOWN" = "表示中";
+"HISTORY_TABS_TITLE" = "履歴のタブ";
 "RESTORE_TAB_LABELS_TITLE" = "タブのラベル";
 "RESTORE_TAB_LABELS_DETAIL" = "アイコンの下にラベルを表示します。";
 "NO_TAB_BAR_HIDING_TITLE" = "常に表示";
@@ -724,6 +727,10 @@
 "WEB_LOGIN_RETRY_ACTION" = "再試行";
 "WEB_LOGIN_LOAD_FAILED" = "ログインページを読み込めませんでした。\n\n%@";
 /* Copies of Twitter's own strings, read only when Twitter's string tables lack the key. */
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_ARTICLES" = "記事";
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_VIDEOS" = "動画";
+"TW_ACTIVITY_HISTORY_TITLE" = "履歴";
+"TW_USER_LIKE_TWEETS_COUNT_LABEL" = "いいね";
 "TW_CANCEL_ACTION_LABEL" = "キャンセル";
 "TW_COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "ツイートを送信しました。";
 "TW_DISMISS_LABEL" = "非表示にする";

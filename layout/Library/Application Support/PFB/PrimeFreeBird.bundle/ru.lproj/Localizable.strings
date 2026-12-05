@@ -88,6 +88,9 @@
 "SIDEBAR_ITEM_HIDDEN" = "Скрыто";
 "SIDEBAR_HINT_TAP" = "Коснитесь пункта, чтобы добавить или убрать его";
 "SIDEBAR_HINT_GROK" = "Grok также следует «Скрыть Grok в меню»";
+"HISTORY_EDITOR_DETAIL" = "Выберите, какие вкладки показывать в Истории.";
+"HISTORY_SECTION_SHOWN" = "Показаны";
+"HISTORY_TABS_TITLE" = "Вкладки истории";
 "RESTORE_TAB_LABELS_TITLE" = "Подписи вкладок";
 "RESTORE_TAB_LABELS_DETAIL" = "Показывает подписи под значками.";
 "NO_TAB_BAR_HIDING_TITLE" = "Всегда видна";
@@ -724,6 +727,10 @@
 "WEB_LOGIN_RETRY_ACTION" = "Повторить";
 "WEB_LOGIN_LOAD_FAILED" = "Не удалось загрузить страницу входа.\n\n%@";
 /* Copies of Twitter's own strings, read only when Twitter's string tables lack the key. */
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_ARTICLES" = "Статьи";
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_VIDEOS" = "Видео";
+"TW_ACTIVITY_HISTORY_TITLE" = "История";
+"TW_USER_LIKE_TWEETS_COUNT_LABEL" = "Нравится";
 "TW_CANCEL_ACTION_LABEL" = "Отмена";
 "TW_COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "Ваш твит отправлен.";
 "TW_DISMISS_LABEL" = "Закрыть";

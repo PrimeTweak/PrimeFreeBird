@@ -88,6 +88,9 @@
 "SIDEBAR_ITEM_HIDDEN" = "已隱藏";
 "SIDEBAR_HINT_TAP" = "點一下項目即可加入或移除";
 "SIDEBAR_HINT_GROK" = "Grok 也會依照「隱藏選單中的 Grok」";
+"HISTORY_EDITOR_DETAIL" = "選擇要在歷史記錄中顯示的分頁。";
+"HISTORY_SECTION_SHOWN" = "已顯示";
+"HISTORY_TABS_TITLE" = "歷史記錄分頁";
 "RESTORE_TAB_LABELS_TITLE" = "分頁標籤";
 "RESTORE_TAB_LABELS_DETAIL" = "在圖示下方顯示標籤。";
 "NO_TAB_BAR_HIDING_TITLE" = "永遠顯示";
@@ -724,6 +727,10 @@
 "WEB_LOGIN_RETRY_ACTION" = "重試";
 "WEB_LOGIN_LOAD_FAILED" = "無法載入登入頁面。\n\n%@";
 /* Copies of Twitter's own strings, read only when Twitter's string tables lack the key. */
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_ARTICLES" = "文章";
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_VIDEOS" = "影片";
+"TW_ACTIVITY_HISTORY_TITLE" = "歷史記錄";
+"TW_USER_LIKE_TWEETS_COUNT_LABEL" = "喜歡的內容";
 "TW_CANCEL_ACTION_LABEL" = "取消";
 "TW_COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "你的推文已傳送。";
 "TW_DISMISS_LABEL" = "關閉";

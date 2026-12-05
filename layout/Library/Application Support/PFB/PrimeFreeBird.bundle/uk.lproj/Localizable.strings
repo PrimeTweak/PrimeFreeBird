@@ -88,6 +88,9 @@
 "SIDEBAR_ITEM_HIDDEN" = "Приховано";
 "SIDEBAR_HINT_TAP" = "Торкніться пункту, щоб додати або прибрати його";
 "SIDEBAR_HINT_GROK" = "Grok також слідує «Приховати Grok у меню»";
+"HISTORY_EDITOR_DETAIL" = "Виберіть, які вкладки показувати в Історії.";
+"HISTORY_SECTION_SHOWN" = "Показано";
+"HISTORY_TABS_TITLE" = "Вкладки історії";
 "RESTORE_TAB_LABELS_TITLE" = "Підписи вкладок";
 "RESTORE_TAB_LABELS_DETAIL" = "Показує підписи під значками.";
 "NO_TAB_BAR_HIDING_TITLE" = "Завжди видима";
@@ -724,6 +727,10 @@
 "WEB_LOGIN_RETRY_ACTION" = "Повторити";
 "WEB_LOGIN_LOAD_FAILED" = "Не вдалося завантажити сторінку входу.\n\n%@";
 /* Copies of Twitter's own strings, read only when Twitter's string tables lack the key. */
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_ARTICLES" = "Статті";
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_VIDEOS" = "Відео";
+"TW_ACTIVITY_HISTORY_TITLE" = "Історія";
+"TW_USER_LIKE_TWEETS_COUNT_LABEL" = "Вподобання";
 "TW_CANCEL_ACTION_LABEL" = "Скасувати";
 "TW_COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "Ваш твіт надіслано.";
 "TW_DISMISS_LABEL" = "Відхилити";

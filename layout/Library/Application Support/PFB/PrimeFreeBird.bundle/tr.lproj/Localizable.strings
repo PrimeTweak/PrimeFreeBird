@@ -88,6 +88,9 @@
 "SIDEBAR_ITEM_HIDDEN" = "Gizli";
 "SIDEBAR_HINT_TAP" = "Eklemek ya da çıkarmak için bir öğeye dokun";
 "SIDEBAR_HINT_GROK" = "Grok, Menüde Grok’u gizle ayarına da uyar";
+"HISTORY_EDITOR_DETAIL" = "Geçmiş'te hangi sekmelerin görüneceğini seç.";
+"HISTORY_SECTION_SHOWN" = "Gösterilen";
+"HISTORY_TABS_TITLE" = "Geçmiş sekmeleri";
 "RESTORE_TAB_LABELS_TITLE" = "Sekme etiketleri";
 "RESTORE_TAB_LABELS_DETAIL" = "Simgelerin altında etiketleri göster.";
 "NO_TAB_BAR_HIDING_TITLE" = "Her zaman görünür";
@@ -724,6 +727,10 @@
 "WEB_LOGIN_RETRY_ACTION" = "Yeniden dene";
 "WEB_LOGIN_LOAD_FAILED" = "Giriş sayfası yüklenemedi.\n\n%@";
 /* Copies of Twitter's own strings, read only when Twitter's string tables lack the key. */
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_ARTICLES" = "Makaleler";
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_VIDEOS" = "Videolar";
+"TW_ACTIVITY_HISTORY_TITLE" = "Geçmiş";
+"TW_USER_LIKE_TWEETS_COUNT_LABEL" = "Beğeni";
 "TW_CANCEL_ACTION_LABEL" = "İptal et";
 "TW_COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "Tweetin gönderildi.";
 "TW_DISMISS_LABEL" = "Gizle";

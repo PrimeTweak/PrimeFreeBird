@@ -1,9 +1,10 @@
-// The Menu page: its line, the items in the sidebar and the hidden ones as two groups of glass
-// tiles, two hints, and Twitter's Restore to default on a glass bar in the tab bar's place. A tap
-// moves an item to the other group.
+// The Menu page: a bar between the account menu and History's tabs, its line, the items shown and
+// the hidden ones as two groups of glass tiles, hints, and Twitter's Restore to default on a glass
+// bar in the tab bar's place. A tap moves an item to the other group.
 
 #import "Features/Appearance/Sidebar/PFBSidebarViewController.h"
 #import "Common/PFBBundle.h"
+#import "Features/Appearance/Sidebar/PFBHistoryTabs.h"
 #import "Features/Appearance/Sidebar/PFBSidebarItems.h"
 #import "Settings/Native/PFBShowcase.h"
 #import "Settings/PFBSettingsCellStyle.h"
@@ -21,12 +22,12 @@ static const CGFloat kTileRadius = 22.0;
 
 // MARK: - Tile
 
-// One item: Twitter's glyph and name on glass with a filled check while it is in the sidebar; a
-// fine dashed outline over a veil of the page's ground, and a plus, once hidden.
+// One item: Twitter's glyph and name on glass with a filled check while it is shown; a fine
+// dashed outline over a veil of the page's ground, and a plus, once hidden.
 @interface PFBSidebarTile : UIControl
-@property (nonatomic, readonly) NSInteger panelID;
+@property (nonatomic, readonly) NSInteger item;  // a sidebar panel, or a History tab
 @property (nonatomic) BOOL shown;
-- (instancetype)initWithPanel:(NSInteger)panelID;
+- (instancetype)initWithItem:(NSInteger)item name:(NSString*)name glyph:(NSString*)glyph symbol:(NSString*)symbol;
 - (void)applyTheme;
 @end
 
@@ -38,12 +39,13 @@ static const CGFloat kTileRadius = 22.0;
     UIImageView* _sign;
     UILabel* _name;
     NSString* _glyphName;
+    NSString* _symbolName;
 }
 
-- (instancetype)initWithPanel:(NSInteger)panelID {
+- (instancetype)initWithItem:(NSInteger)item name:(NSString*)name glyph:(NSString*)glyph symbol:(NSString*)symbol {
     self = [super initWithFrame:CGRectZero];
     if (self) {
-        _panelID = panelID;
+        _item = item;
         _surface = [[PFBShowcaseSurface alloc] initWithCornerRadius:kTileRadius];
         _surface.userInteractionEnabled = NO;
         [self addSubview:_surface];
@@ -62,8 +64,9 @@ static const CGFloat kTileRadius = 22.0;
         _name.font = PFBScaledFont([TwitterChirpFont(TwitterFontStyleBold) fontWithSize:16]);
         _name.adjustsFontSizeToFitWidth = YES;
         _name.minimumScaleFactor = 0.75;
-        _name.text = [PFBSidebarItems nameForPanel:panelID];
-        _glyphName = [PFBSidebarItems glyphForPanel:panelID];
+        _name.text = name;
+        _glyphName = glyph;
+        _symbolName = symbol;
         for (UIView* part in @[ _glyph, _mark, _name ]) {
             part.userInteractionEnabled = NO;
             [self addSubview:part];
@@ -82,8 +85,7 @@ static const CGFloat kTileRadius = 22.0;
     if (_glyphName.length && [UIImage respondsToSelector:@selector(tfn_vectorImageNamed:fitsSize:fillColor:)]) {
         glyph = [UIImage tfn_vectorImageNamed:_glyphName fitsSize:CGSizeMake(24, 24) fillColor:[UIColor blackColor]];
     }
-    _glyph.image = [glyph imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate]
-                       ?: [UIImage systemImageNamed:@"circle.grid.2x2"];
+    _glyph.image = [glyph imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate] ?: [UIImage systemImageNamed:_symbolName];
     [self applyState];
 }
 
@@ -92,7 +94,7 @@ static const CGFloat kTileRadius = 22.0;
     [self applyState];
 }
 
-// In the sidebar: glass, ink and the check on the accent. Hidden: the dashed outline and the veil,
+// Shown: glass, ink and the check on the accent. Hidden: the dashed outline and the veil,
 // ink at 65 % and a plus in a fine ring.
 - (void)applyState {
     UIColor* ink = _shown ? PFBSettingsTextColor() : [PFBSettingsSubtitleColor() colorWithAlphaComponent:0.65];
@@ -173,10 +175,12 @@ static const CGFloat kTileRadius = 22.0;
 
 @interface PFBSidebarViewController ()
 @property (nonatomic, strong) UIScrollView* scroll;
+@property (nonatomic, strong) UISegmentedControl* modeControl;
 @property (nonatomic, strong) UILabel* introLabel;
 @property (nonatomic, strong) PFBSidebarGroup* shownGroup;
 @property (nonatomic, strong) PFBSidebarGroup* hiddenGroup;
 @property (nonatomic, strong) NSArray<PFBSidebarTile*>* tiles;
+@property (nonatomic, strong) NSArray<PFBSidebarTile*>* historyTiles;
 @property (nonatomic, strong) PFBShowcaseButton* resetCapsule;
 @property (nonatomic, strong) UISelectionFeedbackGenerator* feedback;
 @property (nonatomic, copy) NSArray<PFBShowcaseHintRow*>* hints;
@@ -209,12 +213,20 @@ static const CGFloat kTileRadius = 22.0;
     self.scroll.showsVerticalScrollIndicator = NO;
     [self.view addSubview:self.scroll];
 
+    // A system segment, as on the Filters page: it names a place, not a setting.
+    self.modeControl = [[UISegmentedControl alloc] initWithItems:@[
+        [bundle localizedStringForKey:@"SIDEBAR_EDITOR_NAVIGATION_TITLE"],
+        [bundle localizedTwitterStringForKey:@"ACTIVITY_HISTORY_TITLE"]
+    ]];
+    self.modeControl.selectedSegmentIndex = 0;
+    [self.modeControl addTarget:self action:@selector(modeChanged) forControlEvents:UIControlEventValueChanged];
+    [self.scroll addSubview:self.modeControl];
     self.introLabel = PFBShowcaseIntroLabel();
-    self.introLabel.text = [bundle localizedStringForKey:@"SIDEBAR_EDITOR_DETAIL"];
     [self.scroll addSubview:self.introLabel];
     self.shownGroup = [self groupTitled:@"SIDEBAR_SECTION_SHOWN"];
     self.hiddenGroup = [self groupTitled:@"SIDEBAR_SECTION_HIDDEN"];
-    // Under the tiles: a tap moves an item, and Grok's tile is the same choice as Hide menu shortcut.
+    // Under the tiles: a tap moves an item, and, for the menu, Grok's tile is the same choice as
+    // Hide menu shortcut.
     self.hints = @[
         [[PFBShowcaseHintRow alloc] initWithSymbol:@"hand.tap" text:[bundle localizedStringForKey:@"SIDEBAR_HINT_TAP"]],
         [[PFBShowcaseHintRow alloc] initWithTwitterGlyph:[PFBSidebarItems glyphForPanel:PFBSidebarGrokPanel] ?: @"grok_stroke"
@@ -233,7 +245,20 @@ static const CGFloat kTileRadius = 22.0;
     self.feedback = [[UISelectionFeedbackGenerator alloc] init];
 
     [self buildTiles];
+    [self buildHistoryTiles];
+    [self applyMode];
     [self applyColors];
+}
+
+- (BOOL)showsHistory {
+    return self.modeControl.selectedSegmentIndex == 1;
+}
+
+- (PFBSidebarTile*)tileForItem:(NSInteger)item name:(NSString*)name glyph:(NSString*)glyph symbol:(NSString*)symbol {
+    PFBSidebarTile* tile = [[PFBSidebarTile alloc] initWithItem:item name:name glyph:glyph symbol:symbol];
+    [tile addTarget:self action:@selector(tileTapped:) forControlEvents:UIControlEventTouchUpInside];
+    [self.scroll addSubview:tile];
+    return tile;
 }
 
 // The tiles are built as the page opens, in the sidebar's order; a tap moves one to the other
@@ -248,20 +273,61 @@ static const CGFloat kTileRadius = 22.0;
     }
     NSMutableArray<PFBSidebarTile*>* tiles = [NSMutableArray array];
     for (NSNumber* panel in [PFBSidebarItems panelsForPage]) {
-        PFBSidebarTile* tile = [[PFBSidebarTile alloc] initWithPanel:panel.integerValue];
-        [tile addTarget:self action:@selector(tileTapped:) forControlEvents:UIControlEventTouchUpInside];
-        [self.scroll addSubview:tile];
-        [tiles addObject:tile];
+        [tiles addObject:[self tileForItem:panel.integerValue
+                                      name:[PFBSidebarItems nameForPanel:panel.integerValue]
+                                     glyph:[PFBSidebarItems glyphForPanel:panel.integerValue]
+                                    symbol:@"circle.grid.2x2"]];
     }
     self.tiles = tiles;
     [self refreshStates];
     [self.view setNeedsLayout];
 }
 
+// History's tabs, in History's order; Bookmarks is not among them.
+- (void)buildHistoryTiles {
+    NSMutableArray<PFBSidebarTile*>* tiles = [NSMutableArray array];
+    for (NSNumber* tab in [PFBHistoryTabs tabs]) {
+        [tiles addObject:[self tileForItem:tab.integerValue
+                                      name:[PFBHistoryTabs nameForTab:tab.integerValue]
+                                     glyph:[PFBHistoryTabs glyphForTab:tab.integerValue]
+                                    symbol:[PFBHistoryTabs symbolForTab:tab.integerValue]]];
+    }
+    self.historyTiles = tiles;
+}
+
 - (void)refreshStates {
     for (PFBSidebarTile* tile in self.tiles) {
-        tile.shown = ![PFBSidebarItems isHidden:tile.panelID];
+        tile.shown = ![PFBSidebarItems isHidden:tile.item];
     }
+    for (PFBSidebarTile* tile in self.historyTiles) {
+        tile.shown = ![PFBHistoryTabs isHidden:tile.item];
+    }
+}
+
+// The bar's place: its line, its group's title, its tiles and its hints.
+- (void)applyMode {
+    BOOL history = [self showsHistory];
+    PFBBundle* bundle = [PFBBundle sharedBundle];
+    self.introLabel.text = [bundle localizedStringForKey:history ? @"HISTORY_EDITOR_DETAIL" : @"SIDEBAR_EDITOR_DETAIL"];
+    self.shownGroup.title.text = [bundle localizedStringForKey:history ? @"HISTORY_SECTION_SHOWN" : @"SIDEBAR_SECTION_SHOWN"];
+    for (PFBSidebarTile* tile in self.tiles) {
+        tile.hidden = history;
+    }
+    for (PFBSidebarTile* tile in self.historyTiles) {
+        tile.hidden = !history;
+    }
+    self.hints.lastObject.hidden = history;
+}
+
+- (void)modeChanged {
+    [UIView transitionWithView:self.scroll
+                      duration:0.2
+                       options:UIViewAnimationOptionTransitionCrossDissolve | UIViewAnimationOptionAllowUserInteraction
+                    animations:^{
+                      [self applyMode];
+                      [self layoutPage];
+                    }
+                    completion:nil];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
@@ -291,15 +357,24 @@ static const CGFloat kTileRadius = 22.0;
 - (void)tileTapped:(PFBSidebarTile*)tile {
     BOOL show = !tile.shown;
     [self.feedback selectionChanged];
-    [PFBSidebarItems setPanel:tile.panelID hidden:!show];
+    if ([self.historyTiles containsObject:tile]) {
+        [PFBHistoryTabs setTab:tile.item hidden:!show];
+    } else {
+        [PFBSidebarItems setPanel:tile.item hidden:!show];
+    }
     [self.scroll bringSubviewToFront:tile];
     [self moveTilesAnimated:^{
       tile.shown = show;
     }];
 }
 
+// Restores the place the bar shows.
 - (void)resetToDefault {
-    [PFBSidebarItems resetToDefault];
+    if ([self showsHistory]) {
+        [PFBHistoryTabs resetToDefault];
+    } else {
+        [PFBSidebarItems resetToDefault];
+    }
     [self.feedback selectionChanged];
     [self moveTilesAnimated:^{
       [self refreshStates];
@@ -365,11 +440,13 @@ static const CGFloat kTileRadius = 22.0;
     CGFloat width = CGRectGetWidth(self.scroll.bounds);
     CGFloat side = 20.0;
     CGFloat inner = MAX(0, width - 2 * side);
+    self.modeControl.frame = CGRectMake(side, 12.0, inner, 32.0);
     CGFloat introHeight = ceil([self.introLabel sizeThatFits:CGSizeMake(inner, CGFLOAT_MAX)].height);
-    self.introLabel.frame = CGRectMake(side, 12.0, inner, introHeight);
+    self.introLabel.frame = CGRectMake(side, CGRectGetMaxY(self.modeControl.frame) + 14.0, inner, introHeight);
+    BOOL history = [self showsHistory];
     NSMutableArray<PFBSidebarTile*>* shown = [NSMutableArray array];
     NSMutableArray<PFBSidebarTile*>* hidden = [NSMutableArray array];
-    for (PFBSidebarTile* tile in self.tiles) {
+    for (PFBSidebarTile* tile in history ? self.historyTiles : self.tiles) {
         if (tile.shown) {
             [shown addObject:tile];
         } else {
@@ -378,7 +455,7 @@ static const CGFloat kTileRadius = 22.0;
     }
     CGFloat bottom = [self layoutGroup:self.shownGroup tiles:shown top:CGRectGetMaxY(self.introLabel.frame) + 20.0];
     bottom = [self layoutGroup:self.hiddenGroup tiles:hidden top:bottom];
-    bottom = PFBShowcaseLayoutHints(self.hints, bottom, width);
+    bottom = PFBShowcaseLayoutHints(history ? @[ self.hints.firstObject ] : self.hints, bottom, width);
     self.scroll.contentSize = CGSizeMake(width, bottom + 24.0);
 }
 

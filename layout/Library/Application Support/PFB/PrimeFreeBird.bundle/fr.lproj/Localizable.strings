@@ -84,6 +84,9 @@
 "SIDEBAR_ITEM_HIDDEN" = "Masqué";
 "SIDEBAR_HINT_TAP" = "Touchez un élément pour l’ajouter ou le retirer";
 "SIDEBAR_HINT_GROK" = "Grok suit aussi Masquer le raccourci du menu";
+"HISTORY_EDITOR_DETAIL" = "Choisissez les onglets affichés dans Historique.";
+"HISTORY_SECTION_SHOWN" = "Affichés";
+"HISTORY_TABS_TITLE" = "Onglets de l’historique";
 "RESTORE_TAB_LABELS_TITLE" = "Étiquettes des onglets";
 "RESTORE_TAB_LABELS_DETAIL" = "Affiche les étiquettes sous les icônes.";
 "NO_TAB_BAR_HIDING_TITLE" = "Toujours visible";
@@ -720,6 +723,10 @@
 "WEB_LOGIN_RETRY_ACTION" = "Réessayer";
 "WEB_LOGIN_LOAD_FAILED" = "Impossible de charger la page de connexion.\n\n%@";
 /* Copies of Twitter's own strings, read only when Twitter's string tables lack the key. */
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_ARTICLES" = "Articles";
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_VIDEOS" = "Vidéos";
+"TW_ACTIVITY_HISTORY_TITLE" = "Historique";
+"TW_USER_LIKE_TWEETS_COUNT_LABEL" = "J'aime";
 "TW_CANCEL_ACTION_LABEL" = "Annuler";
 "TW_COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "Votre Tweet a été envoyé.";
 "TW_DISMISS_LABEL" = "Ignorer";

@@ -88,6 +88,9 @@
 "SIDEBAR_ITEM_HIDDEN" = "مخفي";
 "SIDEBAR_HINT_TAP" = "اضغط على عنصر لإضافته أو إزالته";
 "SIDEBAR_HINT_GROK" = "يتبع Grok أيضًا «إخفاء Grok من القائمة»";
+"HISTORY_EDITOR_DETAIL" = "اختر علامات التبويب التي تظهر في السجل.";
+"HISTORY_SECTION_SHOWN" = "ظاهرة";
+"HISTORY_TABS_TITLE" = "علامات تبويب السجل";
 "RESTORE_TAB_LABELS_TITLE" = "تسميات التبويبات";
 "RESTORE_TAB_LABELS_DETAIL" = "عرض التسميات أسفل الأيقونات.";
 "NO_TAB_BAR_HIDING_TITLE" = "ظاهر دائمًا";
@@ -724,6 +727,10 @@
 "WEB_LOGIN_RETRY_ACTION" = "إعادة المحاولة";
 "WEB_LOGIN_LOAD_FAILED" = "تعذّر تحميل صفحة تسجيل الدخول.\n\n%@";
 /* Copies of Twitter's own strings, read only when Twitter's string tables lack the key. */
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_ARTICLES" = "المقالات";
+"TW_ACTIVITY_HISTORY_CONTENT_TYPE_VIDEOS" = "مقاطع الفيديو";
+"TW_ACTIVITY_HISTORY_TITLE" = "السجل";
+"TW_USER_LIKE_TWEETS_COUNT_LABEL" = "الإعجابات";
 "TW_CANCEL_ACTION_LABEL" = "إلغاء";
 "TW_COMPOSITION_COMPLETE_SENDING_TWEET_TOAST_NOTIFICATION_MESSAGE" = "تم إرسال تغريدتك.";
 "TW_DISMISS_LABEL" = "تجاهل";
