@@ -2,6 +2,7 @@
 
 #import <UIKit/UIKit.h>
 #import <SafariServices/SafariServices.h>
+#import <malloc/malloc.h>
 #import <objc/message.h>
 #import <stdatomic.h>
 #import "Common/PFBCompatibility.h"
@@ -1745,19 +1746,6 @@ static long long tourMostRepliedTweet(void) {
     return best;
 }
 
-// The kinds of views a row is built from, Twitter's own, in the order met.
-static NSString* tourInsideKinds(UIView* cell) {
-    NSMutableOrderedSet<NSString*>* kinds = [NSMutableOrderedSet orderedSet];
-    tourFindView(cell, ^BOOL(UIView* view) {
-      NSString* name = NSStringFromClass([view class]);
-      if (view != cell && ![name hasPrefix:@"UI"] && ![name hasPrefix:@"_UI"]) {
-          [kinds addObject:name];
-      }
-      return kinds.count == 10;
-    });
-    return kinds.count ? [kinds.array componentsJoinedByString:@", "] : @"UIKit views only";
-}
-
 // A Tweet of Home opened the way a tap does, as the first Tweet step opens its own: its
 // row is looked for from the top, a screen at a time.
 static BOOL tourOpenHomeTweet(long long statusID) {
@@ -1771,11 +1759,8 @@ static BOOL tourOpenHomeTweet(long long statusID) {
     }
     for (NSInteger screen = 0; screen < 4; screen++) {
         for (NSIndexPath* row in [list.indexPathsForVisibleRows sortedArrayUsingSelector:@selector(compare:)]) {
-            UITableViewCell* cell = [list cellForRowAtIndexPath:row];
-            id model = tourGetter(tourFindClass(cell, @"T1StandardStatusView"), @"viewModel");
+            id model = tourGetter(tourFindClass([list cellForRowAtIndexPath:row], @"T1StandardStatusView"), @"viewModel");
             if (tourIntegerGetter(model, @"statusID") == statusID) {
-                PFBCompatTourLog(@"[tour] replies: Tweet %lld tapped, %@ in %@ made of %@", statusID,
-                                 NSStringFromClass([model class]), NSStringFromClass([cell class]), tourInsideKinds(cell));
                 [delegate tableView:list didSelectRowAtIndexPath:row];
                 return YES;
             }
@@ -1968,37 +1953,6 @@ static NSString* tourKindsText(NSCountedSet<NSString*>* kinds) {
         [parts addObject:[NSString stringWithFormat:@"%lu %@", (unsigned long)[kinds countForObject:kind], kind]];
     }
     return parts.count ? [parts componentsJoinedByString:@", "] : @"no row";
-}
-
-// What a conversation holds at a look of the replies step: its rows by kind, the Tweets on
-// screen sorted into the focal one, replies to it, its author's own and the rest, and how far
-// down the list is.
-static void tourNoteRepliesLook(long long focalID, NSInteger focalAuthor, NSInteger look, NSTimeInterval seconds) {
-    UITableView* list = tourFrontList();
-    NSInteger focal = 0;
-    NSInteger replies = 0;
-    NSInteger own = 0;
-    NSInteger others = 0;
-    for (NSIndexPath* row in list.indexPathsForVisibleRows) {
-        id model = tourStatusModel([list cellForRowAtIndexPath:row]);
-        NSInteger statusID = tourIntegerGetter(model, @"statusID");
-        NSInteger author = tourIntegerGetter(model, @"fromUserID");
-        if (statusID == NSNotFound) {
-            continue;
-        } else if (statusID == focalID) {
-            focal++;
-        } else if (author != NSNotFound && author == focalAuthor) {
-            own++;
-        } else if (tourIntegerGetter(model, @"inReplyToStatusID") == focalID) {
-            replies++;
-        } else {
-            others++;
-        }
-    }
-    PFBCompatTourLog(@"[tour] replies: look %ld at %.1f s, %@: %@; on screen %ld focal, %ld replies to it, %ld by its "
-                     @"author, %ld other Tweets; at %.0f of %.0f pt",
-                     (long)look, seconds, tourRowsText(list), tourKindsText(tourRowKinds(list, nil, nil)), (long)focal,
-                     (long)replies, (long)own, (long)others, list.contentOffset.y, list.contentSize.height);
 }
 
 // One round of a long read down Home: the rows holding an inline media player are noted, then
@@ -2350,6 +2304,105 @@ static void tourNoteHistoryTabs(UIViewController* history) {
     PFBCompatTourLog(@"[tour] History: %ld tabs: %@", (long)tabs, [parts componentsJoinedByString:@", "]);
 }
 
+// Probe: the object a controller keeps in a field, by its class; a Swift field is read as a plain
+// reference once its address is a live heap block.
+static NSString* tourFieldObject(id owner, const char* name) {
+    Ivar ivar = owner ? class_getInstanceVariable(object_getClass(owner), name) : NULL;
+    if (!ivar) {
+        return @"no such field";
+    }
+    void* value = NULL;
+    memcpy(&value, (const uint8_t*)(__bridge void*)owner + ivar_getOffset(ivar), sizeof(value));
+    if (!value) {
+        return @"none";
+    }
+    return malloc_zone_from_ptr(value) ? NSStringFromClass(object_getClass((__bridge id)value)) : @"unreadable";
+}
+
+// Probe: Twitter's own values for the switches around Home's new-posts pill and 12.49's
+// scroll-back offer; "unset" is Twitter's default.
+static NSString* tourHomeSwitches(void) {
+    id account = tourGetter(UIApplication.sharedApplication.delegate, @"_t1_currentAccount");
+    id switches = tourGetter(account, @"featureSwitches");
+    SEL raw = NSSelectorFromString(@"rawValueForKey:");
+    if (![switches respondsToSelector:raw]) {
+        return @"unreadable";
+    }
+    NSMutableArray<NSString*>* parts = [NSMutableArray array];
+    for (NSString* key in @[
+             @"ios_home_timeline_for_you_rewrite_enabled", @"ios_home_timeline_for_you_rewrite_viewport_aware_fresh_posts_pill",
+             @"ios_home_timeline_for_you_rewrite_new_posts_above_pill_after_launch_skips_interval_enabled",
+             @"ios_home_timeline_for_you_rewrite_new_posts_above_pill_kept_while_hidden_enabled",
+             @"ios_home_timeline_for_you_rewrite_new_posts_above_pill_shown_while_scrolling_enabled",
+             @"ios_home_timeline_for_you_rewrite_new_posts_pill_interval_seconds",
+             @"ios_home_timeline_for_you_rewrite_late_refresh_arms_trim_enabled", @"ios_home_timeline_scroll_back_enabled",
+             @"ios_home_timeline_scroll_back_min_jump_screens"
+         ]) {
+        id value = ((id (*)(id, SEL, id))objc_msgSend)(switches, raw, key);
+        [parts addObject:[NSString stringWithFormat:@"%@ %@", key, value ?: @"unset"]];
+    }
+    return [parts componentsJoinedByString:@", "];
+}
+
+// Probe: each timeline Home has loaded, with its update indicator and its scroll-back offer.
+static void tourNoteHomeTimelines(id tabs, BOOL switches) {
+    if (![tabs isKindOfClass:[UIViewController class]]) {
+        return;
+    }
+    NSMutableArray<NSString*>* parts = [NSMutableArray array];
+    NSMutableArray<UIViewController*>* queue = [NSMutableArray arrayWithObject:tabs];
+    Class legacy = NSClassFromString(@"THFHomeTimelineItemsViewController");
+    SEL item = NSSelectorFromString(@"itemAtIndexPath:");
+    for (NSUInteger i = 0; i < queue.count && i < 64; i++) {
+        UIViewController* controller = queue[i];
+        if (controller != tabs && [controller respondsToSelector:item]) {
+            NSString* indicator = NSStringFromClass([tourGetter(controller, @"updateIndicator") class]) ?: @"none";
+            NSString* offer = tourFieldObject(controller, [controller isKindOfClass:legacy] ? "_scrollBackOffer" : "scrollBackOffer");
+            [parts addObject:[NSString stringWithFormat:@"%@ (update indicator %@, scroll-back offer %@)",
+                                                        NSStringFromClass([controller class]), indicator, offer]];
+        }
+        [queue addObjectsFromArray:controller.childViewControllers];
+    }
+    PFBCompatTourLog(@"[probe] Home: tab %ld shown; timelines: %@%@", (long)tourIntegerGetter(tabs, @"selectedIndex"),
+                     parts.count ? [parts componentsJoinedByString:@", "] : @"none loaded",
+                     switches ? [@"; switches: " stringByAppendingString:tourHomeSwitches()] : @"");
+}
+
+// Probe: the switches shown over Twitter, by class, and whether the Switches proof is still owed.
+static NSString* tourSwitchesShown(void) {
+    NSCountedSet<NSString*>* kinds = [NSCountedSet set];
+    for (UIViewController* shown = tourRootController().presentedViewController; shown;
+         shown = shown.presentedViewController) {
+        tourFindView(shown.viewIfLoaded, ^BOOL(UIView* view) {
+          if ([view isKindOfClass:[UISwitch class]] && tourOnScreen(view)) {
+              [kinds addObject:NSStringFromClass([view class])];
+          }
+          return NO;
+        });
+    }
+    BOOL owed = [PFBCompatStationPending(@"PFB settings") containsObject:@"color_pfb_switches"];
+    return [NSString stringWithFormat:@"switches on screen: %@; Switches proof %@",
+                                      kinds.count ? tourKindsText(kinds) : @"none", owed ? @"still owed" : @"made"];
+}
+
+// Probe: what the settings page shows, then, in the new look, its first group opened as a tap
+// opens it.
+static void tourProbeSettingsPage(PFBModernSettingsPageViewController* page) {
+    UITableView* table = page.tableView;
+    NSInteger rows = table.numberOfSections ? [table numberOfRowsInSection:0] : 0;
+    NSCountedSet<NSString*>* cells = [NSCountedSet set];
+    for (UITableViewCell* cell in table.visibleCells) {
+        [cells addObject:NSStringFromClass([cell class])];
+    }
+    PFBCompatTourLog(@"[probe] PFB settings: %@ look, %ld rows (%@); %@", page.nativeLook ? @"new" : @"classic",
+                     (long)rows, tourKindsText(cells), tourSwitchesShown());
+    SEL tap = @selector(tableView:didSelectRowAtIndexPath:);
+    if (page.nativeLook && rows > 0 && [table.delegate respondsToSelector:tap]) {
+        PFBCompatTourLog(@"[probe] PFB settings: first group opened");
+        [table.delegate tableView:table didSelectRowAtIndexPath:[NSIndexPath indexPathForRow:0 inSection:0]];
+    }
+}
+
 // MARK: - The steps
 
 // A step: its name in the report, its label on screen, where it brings the app first,
@@ -2427,7 +2480,9 @@ static NSArray<NSDictionary*>* tourAllSteps(void) {
     }
     if (pages.count > 1) {
         NSString* homeStep = [@"tab " stringByAppendingString:pages[0]];
+        __block BOOL homeRead = NO;
         [steps addObject:tourStep(homeStep, tourTabTitle(pages[0]), root, ^{
+                 homeRead = NO;
                  tourSelectTab(0);
                  // A Tweet left open on Home's own stack is closed once the tab is in front.
                  NSUInteger generation = gPFBTourGeneration;
@@ -2438,7 +2493,12 @@ static NSArray<NSDictionary*>* tourAllSteps(void) {
                                   }
                                 });
                }, ^BOOL(UIViewController* before, UIViewController* after) {
-                 return tourHomeTabs() != nil;
+                 id tabs = tourHomeTabs();
+                 if (tabs && !homeRead) {
+                     homeRead = YES;
+                     tourNoteHomeTimelines(tabs, YES);
+                 }
+                 return tabs != nil;
                }, nil, nil)];
     }
     [steps addObject:tourStep(@"pull", tourText(@"TOUR_STEP_PULL"), home, ^{
@@ -2586,6 +2646,7 @@ static NSArray<NSDictionary*>* tourAllSteps(void) {
            }, ^BOOL(UIViewController* before, UIViewController* after) {
              return tourIntegerGetter(homeTabs, @"selectedIndex") == 1;
            }, nil, ^{
+             tourNoteHomeTimelines(homeTabs, NO);
              NSInteger shown = tourIntegerGetter(homeTabs, @"selectedIndex");
              if (homeTabShown != NSNotFound && homeTabShown != shown) {
                  tourShowHomeTab(homeTabs, homeTabShown);
@@ -2808,7 +2869,6 @@ static NSArray<NSDictionary*>* tourAllSteps(void) {
     __block NSInteger replyAuthor = NSNotFound;
     __block NSInteger replyLooks = 0;
     __block BOOL repliesRead = NO;
-    __block CFTimeInterval replyStart = 0;
     NSMutableArray<NSNumber*>* replyOrder = [NSMutableArray array];
     [steps addObject:tourStepWaiting(8.0, tourStep(@"replies", tourText(@"TOUR_STEP_REPLIES"), ^{
                                                      tourHomeFront();
@@ -2828,14 +2888,9 @@ static NSArray<NSDictionary*>* tourAllSteps(void) {
                                                          return repliesRead;
                                                      }
                                                      replyLooks++;
-                                                     if (replyLooks == 1) {
-                                                         replyStart = CACurrentMediaTime();
-                                                     }
                                                      if (replyLooks == 5 || replyLooks == 8 || replyLooks == 11 ||
                                                          replyLooks == 14) {
                                                          tourReadReplies(replyFocal, &replyAuthor, replyOrder);
-                                                         tourNoteRepliesLook(replyFocal, replyAuthor, (replyLooks - 2) / 3,
-                                                                             CACurrentMediaTime() - replyStart);
                                                          UITableView* list = tourFrontList();
                                                          [list setContentOffset:CGPointMake(list.contentOffset.x,
                                                                                             list.contentOffset.y +
@@ -2933,12 +2988,25 @@ static NSArray<NSDictionary*>* tourAllSteps(void) {
            }, nil, ^{
              tourDismissPresented();
            })];
+    __block BOOL settingsRead = NO;
     [steps addObject:tourStep(@"PFB settings", tourText(@"TOUR_STEP_PFB_SETTINGS"), root, ^{
+             settingsRead = NO;
              tourShowSettings();
            }, ^BOOL(UIViewController* before, UIViewController* after) {
-             return tourFindController(tourRootController().presentedViewController,
-                                       @"PFBModernSettingsPageViewController") != nil;
+             PFBModernSettingsPageViewController* page = (PFBModernSettingsPageViewController*)tourFindController(
+                 tourRootController().presentedViewController, @"PFBModernSettingsPageViewController");
+             if (page && !settingsRead) {
+                 settingsRead = YES;
+                 NSUInteger generation = gPFBTourGeneration;
+                 dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                   if (generation == gPFBTourGeneration && [gPFBTourStepLive isEqualToString:@"PFB settings"]) {
+                       tourProbeSettingsPage(page);
+                   }
+                 });
+             }
+             return page != nil;
            }, nil, ^{
+             PFBCompatTourLog(@"[probe] PFB settings at the step's end: %@", tourSwitchesShown());
              tourDismissPresented();
            })];
     // One of Twitter's alerts, whose text the tweak sets from the leading edge.
