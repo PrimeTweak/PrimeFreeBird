@@ -9,9 +9,9 @@
 
 static char kPFBHistoryLeftOutKey;
 
-// The pages sit in a Swift array, count at +16 and pages from +32, which the container searches
-// for a tab. Hidden ones come out in place when no one else holds the buffer; the pages taken out
-// are returned, nil when the list could not be changed.
+// The container keeps its pages in a list it searches to find a tab; the hidden ones come out of
+// that list in place, when no one else holds it. Returns the pages taken out, or nil when the list
+// stays as it was.
 static NSArray* PFBHistoryTakeOutHidden(void* storage) {
     static BOOL (*unique)(const void*);
     static dispatch_once_t once;

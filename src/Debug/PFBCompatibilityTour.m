@@ -2,7 +2,6 @@
 
 #import <UIKit/UIKit.h>
 #import <SafariServices/SafariServices.h>
-#import <malloc/malloc.h>
 #import <objc/message.h>
 #import <stdatomic.h>
 #import "Common/PFBCompatibility.h"
@@ -228,7 +227,6 @@ static NSInteger tourIntegerGetter(id object, NSString* name);
 static UIView* tourFindClass(UIView* root, NSString* className);
 static UIView* tourFindView(UIView* root, BOOL (^match)(UIView* view));
 static id tourGetter(id object, NSString* name);
-static void tourProbeTap(NSString* step, UITableView* list, NSIndexPath* row);
 
 // Twitter's app navigation object, answered by its tabbed controller in either design.
 static id tourAppNavigation(void) {
@@ -480,13 +478,11 @@ static void tourOpenFirstTweet(void) {
             carded = carded ?: row;
             continue;
         }
-        tourProbeTap(@"first Tweet", list, row);
         [delegate tableView:list didSelectRowAtIndexPath:row];
         return;
     }
     if (carded) {
         PFBCompatTourLog(@"[tour] first Tweet: every visible Tweet has a link card, row %ld opened", (long)carded.row);
-        tourProbeTap(@"first Tweet", list, carded);
         [delegate tableView:list didSelectRowAtIndexPath:carded];
         return;
     }
@@ -1764,7 +1760,6 @@ static BOOL tourOpenHomeTweet(long long statusID) {
         for (NSIndexPath* row in [list.indexPathsForVisibleRows sortedArrayUsingSelector:@selector(compare:)]) {
             id model = tourGetter(tourFindClass([list cellForRowAtIndexPath:row], @"T1StandardStatusView"), @"viewModel");
             if (tourIntegerGetter(model, @"statusID") == statusID) {
-                tourProbeTap(@"replies", list, row);
                 [delegate tableView:list didSelectRowAtIndexPath:row];
                 return YES;
             }
@@ -1790,56 +1785,6 @@ static id tourStatusModel(UIView* cell) {
       return NO;
     });
     return found;
-}
-
-// Probe: an object a controller keeps in a field; a Swift field is read as a plain reference once
-// its address is a live heap block.
-static id tourFieldObject(id owner, const char* name) {
-    Ivar ivar = owner ? class_getInstanceVariable(object_getClass(owner), name) : NULL;
-    void* value = NULL;
-    if (ivar) {
-        memcpy(&value, (const uint8_t*)(__bridge void*)owner + ivar_getOffset(ivar), sizeof(value));
-    }
-    return value && malloc_zone_from_ptr(value) ? (__bridge id)value : nil;
-}
-
-// Probe: the row a step taps, its Tweet and the views it is made of, Twitter's own, with the rows
-// on screen; then the screen it opened and, for Twitter's link screen, its Tweet and address.
-static void tourProbeTap(NSString* step, UITableView* list, NSIndexPath* row) {
-    UITableViewCell* cell = [list cellForRowAtIndexPath:row];
-    NSMutableOrderedSet<NSString*>* kinds = [NSMutableOrderedSet orderedSet];
-    tourFindView(cell, ^BOOL(UIView* view) {
-      NSString* name = NSStringFromClass([view class]);
-      if (view != cell && ![name hasPrefix:@"UI"] && ![name hasPrefix:@"_UI"]) {
-          [kinds addObject:name];
-      }
-      return kinds.count == 24;
-    });
-    NSMutableArray<NSString*>* rows = [NSMutableArray array];
-    for (NSIndexPath* path in [list.indexPathsForVisibleRows sortedArrayUsingSelector:@selector(compare:)]) {
-        UITableViewCell* shown = [list cellForRowAtIndexPath:path];
-        [rows addObject:[NSString stringWithFormat:@"%ld %@%@", (long)path.row, NSStringFromClass([shown class]),
-                                                   tourFindClass(shown, @"T1UnifiedCardView") ? @" with a link card" : @""]];
-    }
-    PFBCompatTourLog(@"[probe] %@: row %ld tapped, Tweet %ld in %@ made of %@; rows on screen: %@", step, (long)row.row,
-                     (long)tourIntegerGetter(tourStatusModel(cell), @"statusID"), NSStringFromClass([cell class]),
-                     [kinds.array componentsJoinedByString:@", "], [rows componentsJoinedByString:@", "]);
-    NSUInteger generation = gPFBTourGeneration;
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-      if (generation != gPFBTourGeneration) {
-          return;
-      }
-      UIViewController* link = tourFindController(tourRootController(), @"T1XLinkViewController");
-      if (!link) {
-          PFBCompatTourLog(@"[probe] %@: %@ in front 1.5 s after the tap", step, tourScreenName(tourScreen()));
-          return;
-      }
-      id url = tourFieldObject(link, "urlUserClickedOn");
-      PFBCompatTourLog(@"[probe] %@: Twitter's link screen for Tweet %ld, address %@", step,
-                       (long)tourIntegerGetter(tourFieldObject(link, "status"), @"statusID"),
-                       [url isKindOfClass:[NSURL class]] ? [NSString stringWithFormat:@"on %@", [(NSURL*)url host]]
-                                                         : NSStringFromClass([url class]) ?: @"unread");
-    });
 }
 
 // The direct replies to the focal Tweet now on screen, in their order, added after

@@ -368,7 +368,7 @@ static const CGFloat kTileRadius = 22.0;
     }];
 }
 
-// Restores the place the bar shows.
+// Twitter's Restore to default, for the place the bar shows.
 - (void)resetToDefault {
     if ([self showsHistory]) {
         [PFBHistoryTabs resetToDefault];
