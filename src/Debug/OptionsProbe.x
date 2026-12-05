@@ -72,6 +72,8 @@ static void PFBProbeNote(NSString* topic, NSString* line, NSUInteger cap) {
 
 static NSString* gPFBProbeTapCategory;
 static CFAbsoluteTime gPFBProbeTapTime;
+// The screen in front, kept on the main thread for the player's queue to read.
+static NSString* gPFBProbeFront = @"unknown";
 
 // The Swift module named at the start of a class's mangled name; nil for other classes.
 static NSString* PFBProbeModule(Class cls) {
@@ -94,13 +96,47 @@ static NSString* PFBProbeModule(Class cls) {
     return [[NSString alloc] initWithBytes:p length:(NSUInteger)length encoding:NSUTF8StringEncoding];
 }
 
+// A screen from Chat's own modules, or one whose class names Chat, such as the Messages tab's.
 static BOOL PFBProbeIsChatScreen(UIViewController* controller) {
     NSString* module = PFBProbeModule([controller class]);
-    return [module hasPrefix:@"Chat"] || [module hasPrefix:@"DM"] || [module hasPrefix:@"XChat"];
+    return [module hasPrefix:@"Chat"] || [module hasPrefix:@"DM"] || [module hasPrefix:@"XChat"] ||
+           [NSStringFromClass([controller class]) containsString:@"Chat"];
+}
+
+static NSString* PFBProbeFrontScreen(void) {
+    UIWindow* window = nil;
+    for (UIScene* scene in UIApplication.sharedApplication.connectedScenes) {
+        if ([scene isKindOfClass:[UIWindowScene class]]) {
+            for (UIWindow* candidate in ((UIWindowScene*)scene).windows) {
+                window = candidate.isKeyWindow ? candidate : window;
+            }
+        }
+    }
+    UIViewController* front = window.rootViewController;
+    while (front.presentedViewController) {
+        front = front.presentedViewController;
+    }
+    if ([front isKindOfClass:[UINavigationController class]]) {
+        front = ((UINavigationController*)front).visibleViewController ?: front;
+    }
+    return PFBProbeName(front);
+}
+
+// The screens a chat screen holds inside it, at most eight, in the order they nest.
+static NSString* PFBProbeChildren(UIViewController* controller) {
+    NSMutableArray<NSString*>* names = [NSMutableArray array];
+    NSMutableArray<UIViewController*>* pending = [controller.childViewControllers mutableCopy];
+    while (pending.count && names.count < 8) {
+        UIViewController* child = pending.firstObject;
+        [pending removeObjectAtIndex:0];
+        [names addObject:PFBProbeName(child)];
+        [pending addObjectsFromArray:child.childViewControllers];
+    }
+    return names.count ? [names componentsJoinedByString:@", "] : @"none";
 }
 
 // Where a chat screen sits: its place in a stack and the stack's first screen, its parent
-// when embedded, what presented it, and a notification tapped just before.
+// when embedded, what presented it, what it holds, and a notification tapped just before.
 static NSString* PFBProbeChatPlace(UIViewController* controller) {
     UINavigationController* nav = controller.navigationController;
     UIViewController* top = controller;
@@ -118,14 +154,18 @@ static NSString* PFBProbeChatPlace(UIViewController* controller) {
     NSString* tap = CFAbsoluteTimeGetCurrent() - gPFBProbeTapTime < 20.0
                         ? [NSString stringWithFormat:@" | after a notification tap (%@)", gPFBProbeTapCategory ?: @"no category"]
                         : @"";
-    return [NSString stringWithFormat:@"%@ | %@%@ | presented by %@%@", PFBProbeName(controller), stack, parent,
-                                      PFBProbeName(presenter), tap];
+    return [NSString stringWithFormat:@"%@ | %@%@ | presented by %@ | holds %@%@", PFBProbeName(controller), stack, parent,
+                                      PFBProbeName(presenter), PFBProbeChildren(controller), tap];
 }
 
 %hook UIViewController
 
 - (void)viewDidAppear:(BOOL)animated {
     %orig;
+    NSString* front = PFBProbeFrontScreen();
+    @synchronized([UIApplication class]) {
+        gPFBProbeFront = front;
+    }
     if (PFBProbeIsChatScreen(self) && !PFBProbeIsFull(@"chat screens", 20)) {
         PFBProbeNote(@"chat screens", PFBProbeChatPlace(self), 20);
     }
@@ -147,26 +187,10 @@ static NSString* PFBProbeChatPlace(UIViewController* controller) {
 
 // MARK: - Video looping
 
-// Each player's screen, taken where the player reads its view, on the main thread.
-static NSMapTable* gPFBProbeVideoHosts;
-
-static NSString* PFBProbeVideoHost(UIView* view) {
-    NSString* cell = @"no cell";
-    for (UIView* up = view.superview; up; up = up.superview) {
-        if ([up isKindOfClass:[UITableViewCell class]] || [up isKindOfClass:[UICollectionViewCell class]]) {
-            cell = NSStringFromClass([up class]);
-            break;
-        }
+static NSString* PFBProbeFrontNow(void) {
+    @synchronized([UIApplication class]) {
+        return gPFBProbeFront;
     }
-    UIResponder* responder = view;
-    while (responder && ![responder isKindOfClass:[UIViewController class]]) {
-        responder = responder.nextResponder;
-    }
-    id config = PFBProbeObject(view, @"configuration");
-    return [NSString stringWithFormat:@"in %@ of %@ | full screen %@ | preview %@ | view looping %@ | auto-advance %@", cell,
-                                      PFBProbeName(responder), PFBProbeText(config, @"isFullscreen"),
-                                      PFBProbeText(config, @"isPreview"), PFBProbeText(config, @"loopingBehavior"),
-                                      PFBProbeText(config, @"shouldAutoAdvance")];
 }
 
 // Twitter's own switches for looping videos, read once.
@@ -192,46 +216,36 @@ static void PFBProbeLoopSwitches(void) {
 
 %hook TAVPlayer
 
-- (void)updatePlayerInternalStateFromPlayerView:(UIView*)view {
-    %orig;
-    if (![NSThread isMainThread] || ![view isKindOfClass:[UIView class]] || PFBProbeIsFull(@"video loop", 16)) {
-        return;
-    }
-    @synchronized([UIApplication class]) {
-        gPFBProbeVideoHosts = gPFBProbeVideoHosts ?: [NSMapTable weakToStrongObjectsMapTable];
-        NSArray* known = [gPFBProbeVideoHosts objectForKey:self];
-        if ([known.firstObject isEqual:@((uintptr_t)view)]) {
-            return;
-        }
-    }
-    NSString* host = PFBProbeVideoHost(view);
-    @synchronized([UIApplication class]) {
-        [gPFBProbeVideoHosts setObject:@[ @((uintptr_t)view), host ] forKey:self];
-    }
-}
-
 // Twitter loops when the player's looping is 1, or when it is 2 and the item prefers it.
 - (id)sync_createTechControlState {
     id state = %orig;
     if (PFBProbeIsFull(@"video loop", 16)) {
         return state;
     }
-    NSString* host;
-    @synchronized([UIApplication class]) {
-        host = [[gPFBProbeVideoHosts objectForKey:self] lastObject];
-    }
-    if (!host) {
-        return state;
-    }
     PFBProbeLoopSwitches();
     id internal = PFBProbeObject(self, @"internalState");
     id item = PFBProbeObject(PFBProbeObject(internal, @"currentItem"), @"config");
-    NSString* line = [NSString stringWithFormat:@"loops %@ | player looping %@ | item prefers looping %@ | type %@ | %@",
-                                                PFBProbeText(state, @"shouldLoop"), PFBProbeText(internal, @"loopingBehavior"),
-                                                PFBProbeText(item, @"prefersLooping"),
-                                                PFBProbeText(PFBProbeObject(item, @"context"), @"videoType"), host];
+    NSString* line = [NSString
+        stringWithFormat:@"loops %@ | player looping %@ | item prefers looping %@ | type %@ | auto-advance %@ | in front %@",
+                         PFBProbeText(state, @"shouldLoop"), PFBProbeText(internal, @"loopingBehavior"),
+                         PFBProbeText(item, @"prefersLooping"), PFBProbeText(PFBProbeObject(item, @"context"), @"videoType"),
+                         PFBProbeText(internal, @"shouldAutoAdvance"), PFBProbeFrontNow()];
     PFBProbeNote(@"video loop", line, 16);
     return state;
+}
+
+%end
+
+// At the end of a video Twitter starts it over when its looping says so.
+%hook TAVFoundationPlayerTechnology
+
+- (void)handleDidPlayToEnd {
+    id control = PFBProbeObject(PFBProbeObject(self, @"internalState"), @"controlState");
+    PFBProbeNote(@"video ends",
+                 [NSString stringWithFormat:@"a video reached its end | starts over %@ | in front %@",
+                                            PFBProbeText(control, @"shouldLoop"), PFBProbeFrontNow()],
+                 8);
+    %orig;
 }
 
 %end
