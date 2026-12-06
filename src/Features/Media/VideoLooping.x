@@ -38,11 +38,11 @@ static NSString* PFBGIFVideoType(void) {
     }
     BOOL looping = ((BOOL (*)(id, SEL))objc_msgSend)(state, loops);
     if (!looping || [type isEqualToString:PFBGIFVideoType()] || ![PFBSettings boolForKey:@"play_videos_once"]) {
-        PFBCOMPAT_OBSERVE(PFBCompat_play_videos_once, @"%@ video read, %@", type, looping ? @"looping" : @"played once");
+        PFBCOMPAT_OBSERVE(PFBCompat_play_videos_once, @"%@ read, %@", type, looping ? @"looping" : @"played once");
         return state;
     }
     ((void (*)(id, SEL, BOOL))objc_msgSend)(state, setLoops, NO);
-    PFBCOMPAT_ACTION(PFBCompat_play_videos_once, @"%@ video played once", type);
+    PFBCOMPAT_ACTION(PFBCompat_play_videos_once, @"%@ played once", type);
     return state;
 }
 

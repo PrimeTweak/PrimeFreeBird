@@ -752,7 +752,7 @@ const PFBOptionFingerprint PFBOptionFingerprints[] = {
     {"notif_search_bar", "5c91adf9"},
     {"padlock", "bfb7affa"},
     {"pinch_to_zoom", "3769379d"},
-    {"play_videos_once", "676090b7"},
+    {"play_videos_once", "52883e21"},
     {"premium_unlock", "a0e4d114"},
     {"profile_initial_tab", "f21fac20"},
     {"reading_line", "de91dbdf"},
