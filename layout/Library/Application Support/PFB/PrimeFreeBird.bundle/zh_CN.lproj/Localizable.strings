@@ -15,6 +15,8 @@
 "GENERAL_GROUP_PRIVACY" = "隐私";
 "PADLOCK_TITLE" = "锁定 Twitter";
 "PADLOCK_DETAIL" = "启用 Face ID 或密码解锁 Twitter。";
+"LOCK_CHAT_TITLE" = "锁定聊天";
+"LOCK_CHAT_DETAIL" = "打开聊天时需要 Face ID 或密码。";
 "NO_SCREENSHOT_DETECTION_TITLE" = "干净的截图";
 "NO_SCREENSHOT_DETECTION_DETAIL" = "阻止 Twitter 在截图上添加水印或分享提示。";
 
@@ -206,6 +208,8 @@
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "以网格而非轮播显示推文中的多张照片。";
 "HIDE_MADE_ON_X_TITLE" = "隐藏“Made on X”";
 "HIDE_MADE_ON_X_DETAIL" = "移除 X 为在其编辑器中编辑过的照片和视频添加的标签。";
+"PINCH_TO_ZOOM_TITLE" = "双指缩放";
+"PINCH_TO_ZOOM_DETAIL" = "在时间线上用双指张开照片，即可原地放大。";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "已播放时间";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "在全屏视频上显示已播放时间和总时长，而不是倒计时。";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "禁用自动滚动";
@@ -363,6 +367,7 @@
 "PADLOCK_LOCKED_LABEL" = "已锁定";
 "PADLOCK_UNLOCK_BUTTON" = "解锁";
 "PADLOCK_REASON" = "解锁 Twitter";
+"LOCK_CHAT_REASON" = "解锁聊天";
 
 /* ===== Alerts, confirmations & shared labels ===== */
 "RESTART_REQUIRED_ALERT_MESSAGE" = "Twitter 将关闭以使更改生效。";
@@ -437,6 +442,8 @@
 "DISABLE_VIDEO_DOCKING_DETAIL" = "防止全屏视频缩小为浮动播放器。";
 "KEEP_BACKGROUND_AUDIO_TITLE" = "保留后台音频";
 "KEEP_BACKGROUND_AUDIO_DETAIL" = "防止时间线中的静音视频打断你的音乐或播客。";
+"PLAY_VIDEOS_ONCE_TITLE" = "视频只播放一次";
+"PLAY_VIDEOS_ONCE_DETAIL" = "短视频播完即停止，不再从头重播。GIF 仍会循环播放。";
 "UPLOAD_FULL_HD_VIDEOS_TITLE" = "上传全高清视频";
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "以 1080p 上传视频，而不是默认的压缩画质。";
 "COPY_PROFILE_INFO_MENU_OPTION_6" = "个人资料链接";

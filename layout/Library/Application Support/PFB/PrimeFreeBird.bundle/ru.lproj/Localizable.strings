@@ -15,6 +15,8 @@
 "GENERAL_GROUP_PRIVACY" = "Конфиденциальность";
 "PADLOCK_TITLE" = "Заблокировать Twitter";
 "PADLOCK_DETAIL" = "Запрашивает Face ID или код-пароль для открытия Twitter.";
+"LOCK_CHAT_TITLE" = "Заблокировать чат";
+"LOCK_CHAT_DETAIL" = "Запрашивает Face ID или код-пароль для открытия чата.";
 "NO_SCREENSHOT_DETECTION_TITLE" = "Чистые скриншоты";
 "NO_SCREENSHOT_DETECTION_DETAIL" = "Не даёт Twitter добавлять к скриншотам водяные знаки и предложения поделиться.";
 
@@ -206,6 +208,8 @@
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "Показывает несколько фото в твите сеткой вместо карусели.";
 "HIDE_MADE_ON_X_TITLE" = "Скрыть «Made on X»";
 "HIDE_MADE_ON_X_DETAIL" = "Убирает метку, которую X добавляет к фото и видео, отредактированным в его редакторе.";
+"PINCH_TO_ZOOM_TITLE" = "Масштаб щипком";
+"PINCH_TO_ZOOM_DETAIL" = "Разведите пальцы на фото в ленте, чтобы увеличить его на месте.";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "Прошедшее время";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Показывает прошедшее и общее время в полноэкранных видео вместо обратного отсчёта.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "Отключить автопрокрутку";
@@ -363,6 +367,7 @@
 "PADLOCK_LOCKED_LABEL" = "Заблокировано";
 "PADLOCK_UNLOCK_BUTTON" = "Разблокировать";
 "PADLOCK_REASON" = "Разблокировать Twitter";
+"LOCK_CHAT_REASON" = "Разблокировать чат";
 
 /* ===== Alerts, confirmations & shared labels ===== */
 "RESTART_REQUIRED_ALERT_MESSAGE" = "Twitter закроется, чтобы изменение вступило в силу.";
@@ -437,6 +442,8 @@
 "DISABLE_VIDEO_DOCKING_DETAIL" = "Не даёт полноэкранному видео сворачиваться в плавающий плеер.";
 "KEEP_BACKGROUND_AUDIO_TITLE" = "Не прерывать фоновый звук";
 "KEEP_BACKGROUND_AUDIO_DETAIL" = "Не даёт беззвучным видео в ленте прерывать вашу музыку или подкасты.";
+"PLAY_VIDEOS_ONCE_TITLE" = "Воспроизводить видео один раз";
+"PLAY_VIDEOS_ONCE_DETAIL" = "Короткие видео останавливаются в конце, а не начинаются заново. GIF по-прежнему повторяются.";
 "UPLOAD_FULL_HD_VIDEOS_TITLE" = "Загрузка видео в Full HD";
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Загружает ваши видео в 1080p вместо сжатого качества по умолчанию.";
 "COPY_PROFILE_INFO_MENU_OPTION_6" = "Ссылка на профиль";

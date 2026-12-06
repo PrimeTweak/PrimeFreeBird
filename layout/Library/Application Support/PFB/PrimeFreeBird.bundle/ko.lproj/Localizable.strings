@@ -15,6 +15,8 @@
 "GENERAL_GROUP_PRIVACY" = "개인정보 보호";
 "PADLOCK_TITLE" = "앱 잠금";
 "PADLOCK_DETAIL" = "트위터를 열기 전 Face ID나 비밀번호를 요구합니다.";
+"LOCK_CHAT_TITLE" = "채팅 잠금";
+"LOCK_CHAT_DETAIL" = "채팅을 열기 전 Face ID나 비밀번호를 요구합니다.";
 "NO_SCREENSHOT_DETECTION_TITLE" = "깔끔한 스크린샷";
 "NO_SCREENSHOT_DETECTION_DETAIL" = "트위터가 스크린샷에 워터마크나 공유 안내를 넣지 못하게 합니다.";
 
@@ -206,6 +208,8 @@
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "트윗의 여러 사진을 캐러셀 대신 격자로 보여줍니다.";
 "HIDE_MADE_ON_X_TITLE" = "‘Made on X’ 숨기기";
 "HIDE_MADE_ON_X_DETAIL" = "X 편집기로 편집한 사진과 동영상에 X가 붙이는 라벨을 제거합니다.";
+"PINCH_TO_ZOOM_TITLE" = "핀치로 확대";
+"PINCH_TO_ZOOM_DETAIL" = "타임라인의 사진을 핀치하면 그 자리에서 확대됩니다.";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "경과 시간";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "전체 화면 동영상에서 남은 시간 대신 경과 시간과 전체 시간을 표시합니다.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "자동 스크롤 끄기";
@@ -363,6 +367,7 @@
 "PADLOCK_LOCKED_LABEL" = "잠김";
 "PADLOCK_UNLOCK_BUTTON" = "잠금 해제";
 "PADLOCK_REASON" = "트위터 잠금 해제";
+"LOCK_CHAT_REASON" = "채팅 잠금 해제";
 
 /* ===== Alerts, confirmations & shared labels ===== */
 "RESTART_REQUIRED_ALERT_MESSAGE" = "변경 사항을 적용하기 위해 트위터가 닫힙니다.";
@@ -437,6 +442,8 @@
 "DISABLE_VIDEO_DOCKING_DETAIL" = "전체 화면 동영상이 떠 있는 플레이어로 작아지지 않게 합니다.";
 "KEEP_BACKGROUND_AUDIO_TITLE" = "백그라운드 오디오 유지";
 "KEEP_BACKGROUND_AUDIO_DETAIL" = "타임라인의 음소거 동영상이 음악이나 팟캐스트를 끊지 않게 합니다.";
+"PLAY_VIDEOS_ONCE_TITLE" = "동영상 한 번만 재생";
+"PLAY_VIDEOS_ONCE_DETAIL" = "짧은 동영상이 처음부터 다시 재생되지 않고 끝에서 멈춥니다. GIF는 계속 반복됩니다.";
 "UPLOAD_FULL_HD_VIDEOS_TITLE" = "Full HD 동영상 업로드";
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "압축된 기본값 대신 1080p로 동영상을 업로드합니다.";
 "COPY_PROFILE_INFO_MENU_OPTION_6" = "프로필 링크";

@@ -15,6 +15,8 @@
 "GENERAL_GROUP_PRIVACY" = "Privacidad";
 "PADLOCK_TITLE" = "Bloquear Twitter";
 "PADLOCK_DETAIL" = "Requiere Face ID o código para abrir Twitter.";
+"LOCK_CHAT_TITLE" = "Bloquear Chat";
+"LOCK_CHAT_DETAIL" = "Requiere Face ID o código para abrir el Chat.";
 "NO_SCREENSHOT_DETECTION_TITLE" = "Capturas limpias";
 "NO_SCREENSHOT_DETECTION_DETAIL" = "Impide que Twitter añada marcas de agua o avisos para compartir a las capturas.";
 
@@ -206,6 +208,8 @@
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "Muestra varias fotos de un Tweet en cuadrícula en lugar de carrusel.";
 "HIDE_MADE_ON_X_TITLE" = "Ocultar «Made on X»";
 "HIDE_MADE_ON_X_DETAIL" = "Quita la etiqueta que X añade a las fotos y videos editados con su editor.";
+"PINCH_TO_ZOOM_TITLE" = "Pellizcar para ampliar";
+"PINCH_TO_ZOOM_DETAIL" = "Pellizca una foto de la cronología para ampliarla ahí mismo.";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "Tiempo transcurrido";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Muestra el tiempo transcurrido y la duración total en los videos a pantalla completa, en lugar de la cuenta regresiva.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "Desactivar desplazamiento automático";
@@ -363,6 +367,7 @@
 "PADLOCK_LOCKED_LABEL" = "Bloqueado";
 "PADLOCK_UNLOCK_BUTTON" = "Desbloquear";
 "PADLOCK_REASON" = "Desbloquear Twitter";
+"LOCK_CHAT_REASON" = "Desbloquear Chat";
 
 /* ===== Alerts, confirmations & shared labels ===== */
 "RESTART_REQUIRED_ALERT_MESSAGE" = "Twitter se cerrará para que el cambio surta efecto.";
@@ -437,6 +442,8 @@
 "DISABLE_VIDEO_DOCKING_DETAIL" = "Impide que los videos a pantalla completa se reduzcan a un reproductor flotante.";
 "KEEP_BACKGROUND_AUDIO_TITLE" = "Mantener el audio de fondo";
 "KEEP_BACKGROUND_AUDIO_DETAIL" = "Impide que los videos silenciados de la cronología interrumpan tu música o tus pódcasts.";
+"PLAY_VIDEOS_ONCE_TITLE" = "Reproducir videos una vez";
+"PLAY_VIDEOS_ONCE_DETAIL" = "Los videos cortos se detienen al final en lugar de volver a empezar. Los GIF siguen en bucle.";
 "UPLOAD_FULL_HD_VIDEOS_TITLE" = "Subir videos en Full HD";
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Sube tus videos en 1080p en lugar de la calidad comprimida predeterminada.";
 "COPY_PROFILE_INFO_MENU_OPTION_6" = "Enlace del perfil";

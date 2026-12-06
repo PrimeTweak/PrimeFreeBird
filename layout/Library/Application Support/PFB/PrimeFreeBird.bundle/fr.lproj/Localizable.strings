@@ -11,6 +11,8 @@
 "GENERAL_GROUP_PRIVACY" = "Confidentialité";
 "PADLOCK_TITLE" = "Verrouiller Twitter";
 "PADLOCK_DETAIL" = "Nécessite Face ID ou un code pour ouvrir Twitter.";
+"LOCK_CHAT_TITLE" = "Verrouiller le Chat";
+"LOCK_CHAT_DETAIL" = "Nécessite Face ID ou un code pour ouvrir le Chat.";
 "NO_SCREENSHOT_DETECTION_TITLE" = "Captures d’écran propres";
 "NO_SCREENSHOT_DETECTION_DETAIL" = "Empêche Twitter d’ajouter un filigrane ou une invite de partage à vos captures d’écran.";
 
@@ -202,6 +204,8 @@
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "Affiche les photos d’un Tweet en grille plutôt qu’en carrousel.";
 "HIDE_MADE_ON_X_TITLE" = "Masquer « Made on X »";
 "HIDE_MADE_ON_X_DETAIL" = "Retire l’étiquette que X ajoute aux photos et vidéos retouchées dans son éditeur.";
+"PINCH_TO_ZOOM_TITLE" = "Pincer pour zoomer";
+"PINCH_TO_ZOOM_DETAIL" = "Pincez une photo du fil pour l’agrandir sur place.";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "Temps écoulé";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Affiche le temps écoulé et la durée en plein écran, au lieu du compte à rebours.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "Désactiver l’enchaînement";
@@ -359,6 +363,7 @@
 "PADLOCK_LOCKED_LABEL" = "Verrouillé";
 "PADLOCK_UNLOCK_BUTTON" = "Déverrouiller";
 "PADLOCK_REASON" = "Déverrouiller Twitter";
+"LOCK_CHAT_REASON" = "Déverrouiller le Chat";
 
 /* ===== Alerts, confirmations & shared labels ===== */
 "RESTART_REQUIRED_ALERT_MESSAGE" = "Twitter va se fermer pour appliquer le changement.";
@@ -433,6 +438,8 @@
 "DISABLE_VIDEO_DOCKING_DETAIL" = "Empêche les vidéos plein écran de se réduire en lecteur flottant.";
 "KEEP_BACKGROUND_AUDIO_TITLE" = "Garder l’audio en cours";
 "KEEP_BACKGROUND_AUDIO_DETAIL" = "Empêche les vidéos muettes du fil d’interrompre votre musique ou vos podcasts.";
+"PLAY_VIDEOS_ONCE_TITLE" = "Lire les vidéos une fois";
+"PLAY_VIDEOS_ONCE_DETAIL" = "Les vidéos courtes s’arrêtent à la fin au lieu de recommencer. Les GIF tournent toujours en boucle.";
 "UPLOAD_FULL_HD_VIDEOS_TITLE" = "Envois vidéo Full HD";
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Envoie vos vidéos en 1080p au lieu de la qualité compressée.";
 "COPY_PROFILE_INFO_MENU_OPTION_6" = "Lien du profil";

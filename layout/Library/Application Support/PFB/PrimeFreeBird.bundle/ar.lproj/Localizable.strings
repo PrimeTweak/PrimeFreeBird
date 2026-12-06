@@ -15,6 +15,8 @@
 "GENERAL_GROUP_PRIVACY" = "الخصوصية";
 "PADLOCK_TITLE" = "قفل تويتر";
 "PADLOCK_DETAIL" = "يتطلب Face ID أو رمز مرور لفتح تويتر.";
+"LOCK_CHAT_TITLE" = "قفل الدردشة";
+"LOCK_CHAT_DETAIL" = "يتطلب Face ID أو رمز مرور لفتح الدردشة.";
 "NO_SCREENSHOT_DETECTION_TITLE" = "لقطات شاشة نظيفة";
 "NO_SCREENSHOT_DETECTION_DETAIL" = "منع تويتر من إضافة علامات مائية أو دعوات للمشاركة إلى لقطات الشاشة.";
 
@@ -206,6 +208,8 @@
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "إظهار عدة صور في التغريدة كشبكة بدلًا من عرض دوّار.";
 "HIDE_MADE_ON_X_TITLE" = "إخفاء «Made on X»";
 "HIDE_MADE_ON_X_DETAIL" = "إزالة الملصق الذي يضيفه X إلى الصور والفيديوهات المعدّلة في محرّره.";
+"PINCH_TO_ZOOM_TITLE" = "التكبير بالقرص";
+"PINCH_TO_ZOOM_DETAIL" = "اقرص صورة في الخط الزمني لتكبيرها في مكانها.";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "الوقت المنقضي";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "عرض الوقت المنقضي والمدة الإجمالية في الفيديوهات بملء الشاشة بدلًا من العد التنازلي.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "تعطيل التمرير التلقائي";
@@ -363,6 +367,7 @@
 "PADLOCK_LOCKED_LABEL" = "مقفل";
 "PADLOCK_UNLOCK_BUTTON" = "فتح القفل";
 "PADLOCK_REASON" = "فتح قفل تويتر";
+"LOCK_CHAT_REASON" = "فتح قفل الدردشة";
 
 /* ===== Alerts, confirmations & shared labels ===== */
 "RESTART_REQUIRED_ALERT_MESSAGE" = "سيُغلق تويتر لكي يسري التغيير.";
@@ -437,6 +442,8 @@
 "DISABLE_VIDEO_DOCKING_DETAIL" = "منع فيديوهات ملء الشاشة من التصغير إلى مشغل عائم.";
 "KEEP_BACKGROUND_AUDIO_TITLE" = "الإبقاء على صوت الخلفية";
 "KEEP_BACKGROUND_AUDIO_DETAIL" = "منع الفيديوهات المكتومة في الخط الزمني من مقاطعة موسيقاك أو البودكاست.";
+"PLAY_VIDEOS_ONCE_TITLE" = "تشغيل الفيديو مرة واحدة";
+"PLAY_VIDEOS_ONCE_DETAIL" = "تتوقف الفيديوهات القصيرة عند نهايتها بدلًا من إعادة التشغيل. تظل صور GIF تتكرر.";
 "UPLOAD_FULL_HD_VIDEOS_TITLE" = "رفع الفيديو بدقة Full HD";
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "رفع فيديوهاتك بدقة 1080p بدلًا من الجودة المضغوطة الافتراضية.";
 "COPY_PROFILE_INFO_MENU_OPTION_6" = "رابط الملف الشخصي";

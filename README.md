@@ -62,6 +62,8 @@
 - **Full HD uploads** — send your own videos in 1080p.
 - **No mini player** — full-screen videos no longer shrink into a floating player when you drag them away.
 - **Background audio kept** — muted videos in the timeline no longer stop your music or podcasts.
+- **Play videos once** — short videos stop at the end instead of starting over; GIFs keep looping.
+- **Pinch to zoom** — pinch a photo in the timeline to zoom in place, with Twitter's own zoom.
 
 ### Tweets
 
@@ -88,6 +90,7 @@
 - **Twitter wording** — the bird is back, animated on Home's pull to refresh, with “Tweet” and “Twitter” instead of “Post” and “X”.
 - **Menu** — choose which items Twitter's side menu shows.
 - **Lock Twitter** — Face ID or the passcode to open the app, with an Unlock button on the lock screen.
+- **Lock Chat** — the same lock on Chat alone; unlocking Twitter unlocks Chat too.
 - **Hide notifications** — the × on a notification, or the Tweet's menu, hides it; the eye at the top lists what is hidden.
 - **Clean screenshots** — an on/off switch for Twitter's screenshot detection.
 - **Clean links** — tracking parameters stripped from links you open, copy *or* share, profiles included.

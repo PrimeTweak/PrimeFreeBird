@@ -1,4 +1,5 @@
-// App lifecycle hooks: the padlock, the classic launch animation and the Liquid Glass opt-in.
+// App lifecycle hooks: the padlock, Chat's lock, the classic launch animation and the Liquid
+// Glass opt-in.
 
 #import <LocalAuthentication/LocalAuthentication.h>
 #import "Support/HookHelpers.h"
@@ -35,26 +36,15 @@ static UIWindow* activeKeyWindow(void) {
     return nil;
 }
 
-// The padlock's own window, above the app with its sheets, the debugger and FLEX, so
-// nothing the app presents while locked shows over it. Rebuilt only for another scene.
-static UIWindow* gPadlockWindow = nil;
-
-static UIWindow* padlockWindowForScene(UIWindowScene* scene) {
-    if (gPadlockWindow.windowScene == scene) {
-        return gPadlockWindow;
-    }
-    UIWindow* window = [[UIWindow alloc] initWithWindowScene:scene];
-    window.windowLevel = UIWindowLevelAlert + 1000;
-    window.rootViewController = [UIViewController new];
-    UIView* root = window.rootViewController.view;
-
-    // A tap anywhere on the cover asks again.
-    UIControl* overlay = [[UIControl alloc] initWithFrame:root.bounds];
+// The lock screen: Twitter's lock glyph, Locked and an Unlock button. A tap anywhere on it
+// asks again.
+static UIControl* PFBLockCover(CGRect frame, void (^ask)(void)) {
+    UIControl* overlay = [[UIControl alloc] initWithFrame:frame];
     overlay.autoresizingMask =
         UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
     overlay.backgroundColor = UIColor.systemBackgroundColor;
     [overlay addAction:[UIAction actionWithHandler:^(__unused UIAction* action) {
-                 askToUnlock();
+                 ask();
              }]
         forControlEvents:UIControlEventTouchUpInside];
 
@@ -85,7 +75,7 @@ static UIWindow* padlockWindowForScene(UIWindowScene* scene) {
     unlock.contentEdgeInsets = UIEdgeInsetsMake(0, 24, 0, 24);
     unlock.layer.cornerRadius = 20;
     [unlock addAction:[UIAction actionWithHandler:^(__unused UIAction* action) {
-                askToUnlock();
+                ask();
             }]
         forControlEvents:UIControlEventTouchUpInside];
 
@@ -105,7 +95,24 @@ static UIWindow* padlockWindowForScene(UIWindowScene* scene) {
         [unlock.heightAnchor constraintEqualToConstant:40]
     ]];
 
-    [root addSubview:overlay];
+    return overlay;
+}
+
+// The padlock's own window, above the app with its sheets, the debugger and FLEX, so
+// nothing the app presents while locked shows over it. Rebuilt only for another scene.
+static UIWindow* gPadlockWindow = nil;
+
+static UIWindow* padlockWindowForScene(UIWindowScene* scene) {
+    if (gPadlockWindow.windowScene == scene) {
+        return gPadlockWindow;
+    }
+    UIWindow* window = [[UIWindow alloc] initWithWindowScene:scene];
+    window.windowLevel = UIWindowLevelAlert + 1000;
+    window.rootViewController = [UIViewController new];
+    UIView* root = window.rootViewController.view;
+    [root addSubview:PFBLockCover(root.bounds, ^{
+      askToUnlock();
+    })];
     gPadlockWindow = window;
     return window;
 }
@@ -152,6 +159,140 @@ static void setAuthenticated(BOOL yes) {
     padlockAuthenticated = yes;
 }
 
+// MARK: - Chat lock
+
+// Chat stays unlocked until Twitter goes to the background, in memory only like the padlock.
+// A prompt turned down is not asked again on its own until then; Unlock still asks.
+static BOOL gChatUnlocked = NO;
+static BOOL gChatAsking = NO;
+static BOOL gChatRefused = NO;
+// The views that showed Chat, and the covers put on them, so one unlock takes all off.
+static NSHashTable<UIView*>* gChatHosts;
+static NSHashTable<UIView*>* gChatCovers;
+
+static Class PFBChatTabClass(void) {
+    static Class chatTab;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+      chatTab = objc_getClass("_TtC14T1TwitterSwift19XChatViewController");
+    });
+    return chatTab;
+}
+
+// A class from one of Chat's Swift modules, whose names start with Chat or DM.
+static BOOL PFBIsChatModuleScreen(UIViewController* screen) {
+    const char* name = class_getName([screen class]);
+    if (strncmp(name, "_TtC", 4) != 0) {
+        return NO;
+    }
+    const char* module = name + 4;
+    while (*module == 'C') {
+        module++;
+    }
+    while (*module >= '0' && *module <= '9') {
+        module++;
+    }
+    return strncmp(module, "Chat", 4) == 0 || strncmp(module, "DM", 2) == 0;
+}
+
+static void PFBRemoveChatCovers(void) {
+    for (UIView* cover in gChatCovers.allObjects) {
+        [cover removeFromSuperview];
+    }
+    [gChatCovers removeAllObjects];
+}
+
+static void PFBUnlockChat(void) {
+    gChatUnlocked = YES;
+    PFBRemoveChatCovers();
+}
+
+// Whether a cover is on screen: in a window, with nothing it sits in hidden.
+static BOOL PFBChatCoverShown(void) {
+    for (UIView* cover in gChatCovers) {
+        BOOL shown = cover.window != nil;
+        for (UIView* view = cover; shown && view; view = view.superview) {
+            shown = !view.hidden && view.alpha > 0.01;
+        }
+        if (shown) {
+            return YES;
+        }
+    }
+    return NO;
+}
+
+static void askToUnlockChat(void) {
+    if (gChatUnlocked || gChatAsking) {
+        return;
+    }
+    LAContext* context = [[LAContext alloc] init];
+    if (![context canEvaluatePolicy:LAPolicyDeviceOwnerAuthentication error:NULL]) {
+        PFBCOMPAT_OBSERVE(PFBCompat_lock_chat, @"no passcode to ask for");
+        PFBUnlockChat();
+        return;
+    }
+    gChatAsking = YES;
+    [context evaluatePolicy:LAPolicyDeviceOwnerAuthentication
+            localizedReason:[[PFBBundle sharedBundle] localizedStringForKey:@"LOCK_CHAT_REASON"]
+                      reply:^(BOOL success, NSError* error) {
+                          dispatch_async(dispatch_get_main_queue(), ^{
+                              gChatAsking = NO;
+                              gChatRefused = !success;
+                              if (success) {
+                                  PFBUnlockChat();
+                              }
+                          });
+                      }];
+}
+
+// One cover per view; a screen pushed later opens under it.
+static void PFBCoverChatHost(UIView* host) {
+    for (UIView* cover in gChatCovers) {
+        if (cover.superview == host) {
+            [host bringSubviewToFront:cover];
+            return;
+        }
+    }
+    UIControl* cover = PFBLockCover(host.bounds, ^{
+      askToUnlockChat();
+    });
+    [host addSubview:cover];
+    gChatCovers = gChatCovers ?: [NSHashTable weakObjectsHashTable];
+    [gChatCovers addObject:cover];
+}
+
+// Back in Twitter: a cover left from before stays if Chat locked in the background, and asks
+// on its own unless the last prompt was turned down or the padlock asks first.
+static void PFBChatBecameActive(void) {
+    if (![PFBSettings boolForKey:@"lock_chat"] || gChatUnlocked) {
+        PFBRemoveChatCovers();
+        return;
+    }
+    if (PFBChatCoverShown() && !gChatRefused && (![PFBSettings boolForKey:@"padlock"] || isAuthenticated())) {
+        askToUnlockChat();
+    }
+}
+
+// Leaving Twitter covers every view that showed Chat, the app switcher's snapshot included.
+static void PFBChatResigning(void) {
+    if (![PFBSettings boolForKey:@"lock_chat"] || PFBCompatTourIsRunning()) {
+        return;
+    }
+    for (UIView* host in gChatHosts) {
+        if (host.window) {
+            PFBCoverChatHost(host);
+        }
+    }
+}
+
+static void PFBChatBackgrounded(void) {
+    if ([PFBSettings boolForKey:@"lock_chat"]) {
+        gChatUnlocked = NO;
+        gChatRefused = NO;
+        PFBCOMPAT_ACTION(PFBCompat_lock_chat, @"Chat locked in the background");
+    }
+}
+
 // Face ID, Touch ID or the device passcode, whichever iOS offers. With no passcode set
 // there is nothing to ask, so the app opens rather than stay locked for good.
 static void askToUnlock(void) {
@@ -175,6 +316,7 @@ static void askToUnlock(void) {
                               setAuthenticated(success);
                               if (success) {
                                   removePadlockOverlay();
+                                  PFBUnlockChat();
                                   return;
                               }
                               // Turned down while the prompt still holds the app inactive: the
@@ -243,6 +385,7 @@ static void PFBNativeGlassSettle(void);
         setAuthenticated(YES);
         removePadlockOverlay();
     }
+    PFBChatBecameActive();
 }
 
 - (void)applicationWillResignActive:(__unsafe_unretained id)arg1 {
@@ -255,6 +398,7 @@ static void PFBNativeGlassSettle(void);
         showPadlockOverlay();
         PFBCOMPAT_ACTION(PFBCompat_padlock, @"screen covered on leaving");
     }
+    PFBChatResigning();
 
     if ([PFBSettings boolForKey:@"flex_twitter"] && %c(FLEXManager)) {
         [[%c(FLEXManager) sharedManager] showExplorer];
@@ -268,6 +412,48 @@ static void PFBNativeGlassSettle(void);
     if ([PFBSettings boolForKey:@"padlock"]) {
         setAuthenticated(NO);
         PFBCOMPAT_ACTION(PFBCompat_padlock, @"locked in the background");
+    }
+    PFBChatBackgrounded();
+}
+
+%end
+
+// MARK: - Chat lock hooks
+
+// The Chat tab's screens are covered as a whole stack, so a conversation pushed later is too.
+// A screen of Chat shown in another tab is covered alone, its way back left open.
+%hook UIViewController
+
+- (void)viewDidAppear:(BOOL)animated {
+    %orig;
+    Class chatTab = PFBChatTabClass();
+    UINavigationController* nav = self.navigationController;
+    BOOL inTab = chatTab && ([self isKindOfClass:chatTab] || [nav.viewControllers.firstObject isKindOfClass:chatTab]);
+    BOOL screen = !self.parentViewController || self.parentViewController == nav;
+    if (!screen || (!inTab && !PFBIsChatModuleScreen(self))) {
+        return;
+    }
+    if (!inTab) {
+        PFBCompatReach(PFBCompatPath_chat_elsewhere);
+    }
+    UIView* host = inTab && nav ? nav.view : self.view;
+    gChatHosts = gChatHosts ?: [NSHashTable weakObjectsHashTable];
+    [gChatHosts addObject:host];
+    if (![PFBSettings boolForKey:@"lock_chat"]) {
+        PFBRemoveChatCovers();
+        PFBCOMPAT_OBSERVE(PFBCompat_lock_chat, @"Chat screen seen");
+        return;
+    }
+    if (gChatUnlocked || PFBCompatTourIsRunning()) {
+        PFBCOMPAT_OBSERVE(PFBCompat_lock_chat, @"Chat screen seen");
+        return;
+    }
+    PFBCoverChatHost(host);
+    PFBCOMPAT_ACTION(PFBCompat_lock_chat, @"Chat covered until unlocked");
+    if (![PFBSettings boolForKey:@"padlock"] || isAuthenticated()) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+          askToUnlockChat();
+        });
     }
 }
 

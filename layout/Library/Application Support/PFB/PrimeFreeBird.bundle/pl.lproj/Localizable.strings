@@ -15,6 +15,8 @@
 "GENERAL_GROUP_PRIVACY" = "Prywatność";
 "PADLOCK_TITLE" = "Zablokuj Twittera";
 "PADLOCK_DETAIL" = "Wymagaj Face ID lub kodu, aby otworzyć Twittera.";
+"LOCK_CHAT_TITLE" = "Zablokuj Czat";
+"LOCK_CHAT_DETAIL" = "Wymagaj Face ID lub kodu, aby otworzyć Czat.";
 "NO_SCREENSHOT_DETECTION_TITLE" = "Czyste zrzuty ekranu";
 "NO_SCREENSHOT_DETECTION_DETAIL" = "Nie pozwala Twitterowi dodawać znaków wodnych ani zachęt do udostępniania na zrzutach ekranu.";
 
@@ -206,6 +208,8 @@
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "Pokazuje kilka zdjęć z Tweeta jako siatkę zamiast karuzeli.";
 "HIDE_MADE_ON_X_TITLE" = "Ukryj „Made on X”";
 "HIDE_MADE_ON_X_DETAIL" = "Usuwa etykietę, którą X dodaje do zdjęć i filmów edytowanych w jego edytorze.";
+"PINCH_TO_ZOOM_TITLE" = "Uszczypnij, aby powiększyć";
+"PINCH_TO_ZOOM_DETAIL" = "Rozsuń palce na zdjęciu na osi czasu, aby powiększyć je w miejscu.";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "Czas, który upłynął";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Pokazuje czas, który upłynął, i całkowitą długość filmu w pełnoekranowym odtwarzaczu zamiast odliczania.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "Wyłącz automatyczne przewijanie";
@@ -363,6 +367,7 @@
 "PADLOCK_LOCKED_LABEL" = "Zablokowano";
 "PADLOCK_UNLOCK_BUTTON" = "Odblokuj";
 "PADLOCK_REASON" = "Odblokuj Twittera";
+"LOCK_CHAT_REASON" = "Odblokuj Czat";
 
 /* ===== Alerts, confirmations & shared labels ===== */
 "RESTART_REQUIRED_ALERT_MESSAGE" = "Twitter zostanie zamknięty, aby zmiana zadziałała.";
@@ -437,6 +442,8 @@
 "DISABLE_VIDEO_DOCKING_DETAIL" = "Nie pozwala filmom pełnoekranowym kurczyć się do pływającego odtwarzacza.";
 "KEEP_BACKGROUND_AUDIO_TITLE" = "Zachowaj dźwięk w tle";
 "KEEP_BACKGROUND_AUDIO_DETAIL" = "Nie pozwala wyciszonym filmom na osi czasu przerywać Twojej muzyki ani podcastów.";
+"PLAY_VIDEOS_ONCE_TITLE" = "Odtwarzaj filmy raz";
+"PLAY_VIDEOS_ONCE_DETAIL" = "Krótkie filmy zatrzymują się na końcu zamiast zaczynać od nowa. GIF-y nadal się zapętlają.";
 "UPLOAD_FULL_HD_VIDEOS_TITLE" = "Przesyłanie filmów w Full HD";
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Przesyła Twoje filmy w 1080p zamiast domyślnej skompresowanej jakości.";
 "COPY_PROFILE_INFO_MENU_OPTION_6" = "Link do profilu";

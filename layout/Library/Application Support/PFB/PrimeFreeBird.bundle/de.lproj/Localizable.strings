@@ -15,6 +15,8 @@
 "GENERAL_GROUP_PRIVACY" = "Datenschutz";
 "PADLOCK_TITLE" = "Twitter sperren";
 "PADLOCK_DETAIL" = "Face ID oder einen Code verlangen, um Twitter zu öffnen.";
+"LOCK_CHAT_TITLE" = "Chat sperren";
+"LOCK_CHAT_DETAIL" = "Face ID oder einen Code verlangen, um den Chat zu öffnen.";
 "NO_SCREENSHOT_DETECTION_TITLE" = "Saubere Screenshots";
 "NO_SCREENSHOT_DETECTION_DETAIL" = "Verhindert, dass Twitter Screenshots mit Wasserzeichen oder Teilen-Hinweisen versieht.";
 
@@ -206,6 +208,8 @@
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "Zeigt mehrere Fotos eines Tweets als Raster statt als Karussell.";
 "HIDE_MADE_ON_X_TITLE" = "„Made on X“ ausblenden";
 "HIDE_MADE_ON_X_DETAIL" = "Entfernt das Label, das X Fotos und Videos aus seinem Editor hinzufügt.";
+"PINCH_TO_ZOOM_TITLE" = "Zum Zoomen aufziehen";
+"PINCH_TO_ZOOM_DETAIL" = "Ein Foto in der Timeline mit zwei Fingern aufziehen, um es direkt dort zu vergrößern.";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "Verstrichene Zeit";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Zeigt bei Vollbild-Videos die verstrichene Zeit und die Gesamtdauer statt des Countdowns an.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "Autoscroll deaktivieren";
@@ -363,6 +367,7 @@
 "PADLOCK_LOCKED_LABEL" = "Gesperrt";
 "PADLOCK_UNLOCK_BUTTON" = "Entsperren";
 "PADLOCK_REASON" = "Twitter entsperren";
+"LOCK_CHAT_REASON" = "Chat entsperren";
 
 /* ===== Alerts, confirmations & shared labels ===== */
 "RESTART_REQUIRED_ALERT_MESSAGE" = "Twitter wird geschlossen, damit die Änderung wirkt.";
@@ -437,6 +442,8 @@
 "DISABLE_VIDEO_DOCKING_DETAIL" = "Verhindert, dass Vollbildvideos zu einem schwebenden Player schrumpfen.";
 "KEEP_BACKGROUND_AUDIO_TITLE" = "Hintergrundaudio behalten";
 "KEEP_BACKGROUND_AUDIO_DETAIL" = "Verhindert, dass stumme Videos in der Timeline deine Musik oder Podcasts unterbrechen.";
+"PLAY_VIDEOS_ONCE_TITLE" = "Videos einmal abspielen";
+"PLAY_VIDEOS_ONCE_DETAIL" = "Kurze Videos stoppen am Ende, statt von vorn zu beginnen. GIFs laufen weiter in Schleife.";
 "UPLOAD_FULL_HD_VIDEOS_TITLE" = "Videos in Full HD hochladen";
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Lädt deine Videos in 1080p hoch statt in der komprimierten Standardqualität.";
 "COPY_PROFILE_INFO_MENU_OPTION_6" = "Profillink";

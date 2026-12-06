@@ -15,6 +15,8 @@
 "GENERAL_GROUP_PRIVACY" = "Integritet";
 "PADLOCK_TITLE" = "Lås Twitter";
 "PADLOCK_DETAIL" = "Kräv Face ID eller lösenkod för att öppna Twitter.";
+"LOCK_CHAT_TITLE" = "Lås Chatt";
+"LOCK_CHAT_DETAIL" = "Kräv Face ID eller lösenkod för att öppna Chatt.";
 "NO_SCREENSHOT_DETECTION_TITLE" = "Rena skärmbilder";
 "NO_SCREENSHOT_DETECTION_DETAIL" = "Hindra Twitter från att lägga till vattenstämplar eller delningsförslag på skärmbilder.";
 
@@ -206,6 +208,8 @@
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "Visa flera foton i en Tweet som ett rutnät i stället för en karusell.";
 "HIDE_MADE_ON_X_TITLE" = "Dölj ”Made on X”";
 "HIDE_MADE_ON_X_DETAIL" = "Ta bort etiketten som X lägger till på foton och videor som redigerats i dess redigerare.";
+"PINCH_TO_ZOOM_TITLE" = "Nyp för att zooma";
+"PINCH_TO_ZOOM_DETAIL" = "Nyp på ett foto i tidslinjen för att zooma in där det är.";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "Förfluten tid";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Visar förfluten och total tid på videor i helskärm i stället för nedräkningen.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "Stäng av automatisk rullning";
@@ -363,6 +367,7 @@
 "PADLOCK_LOCKED_LABEL" = "Låst";
 "PADLOCK_UNLOCK_BUTTON" = "Lås upp";
 "PADLOCK_REASON" = "Lås upp Twitter";
+"LOCK_CHAT_REASON" = "Lås upp Chatt";
 
 /* ===== Alerts, confirmations & shared labels ===== */
 "RESTART_REQUIRED_ALERT_MESSAGE" = "Twitter stängs så att ändringen träder i kraft.";
@@ -437,6 +442,8 @@
 "DISABLE_VIDEO_DOCKING_DETAIL" = "Hindra helskärmsvideor från att krympa till en flytande spelare.";
 "KEEP_BACKGROUND_AUDIO_TITLE" = "Behåll bakgrundsljud";
 "KEEP_BACKGROUND_AUDIO_DETAIL" = "Hindra ljudlösa videor i tidslinjen från att avbryta din musik eller dina poddar.";
+"PLAY_VIDEOS_ONCE_TITLE" = "Spela videor en gång";
+"PLAY_VIDEOS_ONCE_DETAIL" = "Korta videor stannar vid slutet i stället för att börja om. GIF:ar loopar fortfarande.";
 "UPLOAD_FULL_HD_VIDEOS_TITLE" = "Ladda upp videor i Full HD";
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Ladda upp dina videor i 1080p i stället för den komprimerade standarden.";
 "COPY_PROFILE_INFO_MENU_OPTION_6" = "Profillänk";

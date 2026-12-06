@@ -26,6 +26,7 @@ static NSDictionary<NSString*, NSDictionary*>* PFBSettingsPages(void) {
                 @"settings": @[
                     @{@"type": @"header", @"titleKey": @"GENERAL_GROUP_PRIVACY", @"icon": @"lock_stroke"},
                     @{@"key": @"padlock", @"default": @NO},
+                    @{@"key": @"lock_chat", @"default": @NO},
                     @{@"key": @"no_screenshot_detection", @"default": @YES},
                     @{@"type": @"header", @"titleKey": @"GENERAL_GROUP_APP", @"icon": @"device_phone"},
                     @{@"key": @"hide_premium_offer", @"default": @YES},
@@ -307,6 +308,8 @@ static NSDictionary<NSString*, NSDictionary*>* PFBSettingsPages(void) {
                       @"default": @YES},
                     @{@"key": @"keep_background_audio",
                       @"default": @YES},
+                    @{@"key": @"play_videos_once",
+                      @"default": @NO},
                     @{@"type": @"header", @"titleKey": @"MEDIA_GROUP_QUALITY", @"icon": @"photos_stroke"},
                     @{@"key": @"auto_highest_load",
                       @"default": @YES},
@@ -320,7 +323,9 @@ static NSDictionary<NSString*, NSDictionary*>* PFBSettingsPages(void) {
                     @{@"key": @"disable_media_carousel",
                       @"default": @NO},
                     @{@"key": @"hide_made_on_x",
-                      @"default": @NO}
+                      @"default": @NO},
+                    @{@"key": @"pinch_to_zoom",
+                      @"default": @YES}
                 ]
             },
             @"profiles": @{

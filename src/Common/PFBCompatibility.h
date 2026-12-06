@@ -139,6 +139,9 @@ typedef NS_ENUM(NSInteger, PFBCompatOption) {
     PFBCompat_hide_ai_tweets,
     PFBCompat_hide_paid_partnerships,
     PFBCompat_history_tabs,
+    PFBCompat_lock_chat,
+    PFBCompat_play_videos_once,
+    PFBCompat_pinch_to_zoom,
     PFBCompatOptionCount,
 };
 
@@ -286,6 +289,7 @@ typedef NS_ENUM(NSInteger, PFBCompatPath) {
     PFBCompatPath_refresh_fade_own,
     PFBCompatPath_glass_tweet_morph,
     PFBCompatPath_glass_collapse,
+    PFBCompatPath_chat_elsewhere,
     PFBCompatPathCount,
 };
 

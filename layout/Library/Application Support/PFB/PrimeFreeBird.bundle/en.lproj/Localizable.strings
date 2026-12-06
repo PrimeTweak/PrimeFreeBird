@@ -15,6 +15,8 @@
 "GENERAL_GROUP_PRIVACY" = "Privacy";
 "PADLOCK_TITLE" = "Lock Twitter";
 "PADLOCK_DETAIL" = "Require Face ID or a passcode to open Twitter.";
+"LOCK_CHAT_TITLE" = "Lock Chat";
+"LOCK_CHAT_DETAIL" = "Require Face ID or a passcode to open Chat.";
 "NO_SCREENSHOT_DETECTION_TITLE" = "Clean screenshots";
 "NO_SCREENSHOT_DETECTION_DETAIL" = "Stop Twitter from adding watermarks or share prompts to screenshots.";
 
@@ -206,6 +208,8 @@
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "Show several photos in a Tweet as a grid instead of a carousel.";
 "HIDE_MADE_ON_X_TITLE" = "Hide “Made on X”";
 "HIDE_MADE_ON_X_DETAIL" = "Remove the label X adds to photos and videos edited in its editor.";
+"PINCH_TO_ZOOM_TITLE" = "Pinch to zoom";
+"PINCH_TO_ZOOM_DETAIL" = "Pinch a photo in the timeline to zoom in place.";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "Elapsed time";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Show elapsed and total time on full-screen videos, instead of the countdown.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "Disable auto-scroll";
@@ -363,6 +367,7 @@
 "PADLOCK_LOCKED_LABEL" = "Locked";
 "PADLOCK_UNLOCK_BUTTON" = "Unlock";
 "PADLOCK_REASON" = "Unlock Twitter";
+"LOCK_CHAT_REASON" = "Unlock Chat";
 
 /* ===== Alerts, confirmations & shared labels ===== */
 "RESTART_REQUIRED_ALERT_MESSAGE" = "Twitter will close so the change can take effect.";
@@ -437,6 +442,8 @@
 "DISABLE_VIDEO_DOCKING_DETAIL" = "Stop full-screen videos from shrinking into a floating player.";
 "KEEP_BACKGROUND_AUDIO_TITLE" = "Keep background audio";
 "KEEP_BACKGROUND_AUDIO_DETAIL" = "Stop muted videos in the timeline from interrupting your music or podcasts.";
+"PLAY_VIDEOS_ONCE_TITLE" = "Play videos once";
+"PLAY_VIDEOS_ONCE_DETAIL" = "Short videos stop at the end instead of starting over. GIFs still loop.";
 "UPLOAD_FULL_HD_VIDEOS_TITLE" = "Full HD video uploads";
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Upload your videos in 1080p instead of the compressed default.";
 "COPY_PROFILE_INFO_MENU_OPTION_6" = "Profile link";

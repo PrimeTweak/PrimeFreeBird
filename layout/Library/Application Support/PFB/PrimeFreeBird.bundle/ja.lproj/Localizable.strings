@@ -15,6 +15,8 @@
 "GENERAL_GROUP_PRIVACY" = "プライバシー";
 "PADLOCK_TITLE" = "Twitterをロック";
 "PADLOCK_DETAIL" = "Twitterを開くためにFace IDまたはパスコード認証を必要とします。";
+"LOCK_CHAT_TITLE" = "チャットをロック";
+"LOCK_CHAT_DETAIL" = "チャットを開くためにFace IDまたはパスコード認証を必要とします。";
 "NO_SCREENSHOT_DETECTION_TITLE" = "きれいなスクリーンショット";
 "NO_SCREENSHOT_DETECTION_DETAIL" = "Twitterがスクリーンショットに透かしや共有の案内を加えないようにします。";
 
@@ -206,6 +208,8 @@
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "ツイート内の複数の写真をカルーセルではなくグリッドで表示します。";
 "HIDE_MADE_ON_X_TITLE" = "「Made on X」を非表示";
 "HIDE_MADE_ON_X_DETAIL" = "Xのエディタで編集した写真や動画にXが付けるラベルを取り除きます。";
+"PINCH_TO_ZOOM_TITLE" = "ピンチでズーム";
+"PINCH_TO_ZOOM_DETAIL" = "タイムラインの写真をピンチすると、その場で拡大できます。";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "経過時間";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "全画面表示の動画で、カウントダウンではなく経過時間と合計時間を表示します。";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "自動スクロールを無効化";
@@ -363,6 +367,7 @@
 "PADLOCK_LOCKED_LABEL" = "ロック中";
 "PADLOCK_UNLOCK_BUTTON" = "ロックを解除";
 "PADLOCK_REASON" = "Twitterのロックを解除";
+"LOCK_CHAT_REASON" = "チャットのロックを解除";
 
 /* ===== Alerts, confirmations & shared labels ===== */
 "RESTART_REQUIRED_ALERT_MESSAGE" = "変更を反映するためにTwitterを閉じます。";
@@ -437,6 +442,8 @@
 "DISABLE_VIDEO_DOCKING_DETAIL" = "全画面動画がフローティングプレーヤーに縮小しないようにします。";
 "KEEP_BACKGROUND_AUDIO_TITLE" = "バックグラウンドの音声を維持";
 "KEEP_BACKGROUND_AUDIO_DETAIL" = "タイムラインの消音動画が音楽やポッドキャストを中断しないようにします。";
+"PLAY_VIDEOS_ONCE_TITLE" = "動画を1回だけ再生";
+"PLAY_VIDEOS_ONCE_DETAIL" = "短い動画を最初から繰り返さず、最後で停止します。GIFは引き続きループします。";
 "UPLOAD_FULL_HD_VIDEOS_TITLE" = "フルHDで動画をアップロード";
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "圧縮されたデフォルトではなく1080pで動画をアップロードします。";
 "COPY_PROFILE_INFO_MENU_OPTION_6" = "プロフィールのリンク";

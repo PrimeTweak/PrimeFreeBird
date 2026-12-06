@@ -15,6 +15,8 @@
 "GENERAL_GROUP_PRIVACY" = "Gizlilik";
 "PADLOCK_TITLE" = "Twitter’ı kilitle";
 "PADLOCK_DETAIL" = "Açmak için Face ID veya şifre iste.";
+"LOCK_CHAT_TITLE" = "Sohbeti kilitle";
+"LOCK_CHAT_DETAIL" = "Sohbeti açmak için Face ID veya şifre iste.";
 "NO_SCREENSHOT_DETECTION_TITLE" = "Temiz ekran görüntüleri";
 "NO_SCREENSHOT_DETECTION_DETAIL" = "Twitter’ın ekran görüntülerine filigran veya paylaşma önerisi eklemesini engelle.";
 
@@ -206,6 +208,8 @@
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "Bir Tweetteki birden çok fotoğrafı döngü yerine ızgara olarak göster.";
 "HIDE_MADE_ON_X_TITLE" = "“Made on X”i gizle";
 "HIDE_MADE_ON_X_DETAIL" = "X’in kendi düzenleyicisinde düzenlenen fotoğraf ve videolara eklediği etiketi kaldır.";
+"PINCH_TO_ZOOM_TITLE" = "Yakınlaştırmak için sıkıştır";
+"PINCH_TO_ZOOM_DETAIL" = "Zaman akışındaki bir fotoğrafı yerinde yakınlaştırmak için parmaklarınla aç.";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "Geçen süre";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Tam ekran videolarda geri sayım yerine geçen süreyi ve toplam süreyi gösterir.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "Otomatik kaydırmayı kapat";
@@ -363,6 +367,7 @@
 "PADLOCK_LOCKED_LABEL" = "Kilitli";
 "PADLOCK_UNLOCK_BUTTON" = "Kilidi aç";
 "PADLOCK_REASON" = "Twitter’ın kilidini aç";
+"LOCK_CHAT_REASON" = "Sohbetin kilidini aç";
 
 /* ===== Alerts, confirmations & shared labels ===== */
 "RESTART_REQUIRED_ALERT_MESSAGE" = "Değişikliğin geçerli olması için Twitter kapanacak.";
@@ -437,6 +442,8 @@
 "DISABLE_VIDEO_DOCKING_DETAIL" = "Tam ekran videoların küçülüp yüzen bir oynatıcıya dönüşmesini engelle.";
 "KEEP_BACKGROUND_AUDIO_TITLE" = "Arka plan sesini koru";
 "KEEP_BACKGROUND_AUDIO_DETAIL" = "Zaman akışındaki sessiz videoların müziğini veya podcast’ini kesmesini engelle.";
+"PLAY_VIDEOS_ONCE_TITLE" = "Videoları bir kez oynat";
+"PLAY_VIDEOS_ONCE_DETAIL" = "Kısa videolar baştan başlamak yerine sonunda durur. GIF’ler döngüde kalır.";
 "UPLOAD_FULL_HD_VIDEOS_TITLE" = "Full HD video yükleme";
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Videolarını sıkıştırılmış varsayılan yerine 1080p olarak yükle.";
 "COPY_PROFILE_INFO_MENU_OPTION_6" = "Profil bağlantısı";

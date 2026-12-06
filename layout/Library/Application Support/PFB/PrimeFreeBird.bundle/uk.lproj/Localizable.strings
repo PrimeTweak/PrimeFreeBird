@@ -15,6 +15,8 @@
 "GENERAL_GROUP_PRIVACY" = "Конфіденційність";
 "PADLOCK_TITLE" = "Заблокувати Twitter";
 "PADLOCK_DETAIL" = "Запитує Face ID або код-пароль для відкриття Twitter.";
+"LOCK_CHAT_TITLE" = "Заблокувати чат";
+"LOCK_CHAT_DETAIL" = "Запитує Face ID або код-пароль для відкриття чату.";
 "NO_SCREENSHOT_DETECTION_TITLE" = "Чисті знімки екрана";
 "NO_SCREENSHOT_DETECTION_DETAIL" = "Не дає Twitter додавати до знімків екрана водяні знаки та пропозиції поділитися.";
 
@@ -206,6 +208,8 @@
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "Показує кілька фото у твіті сіткою замість каруселі.";
 "HIDE_MADE_ON_X_TITLE" = "Приховати «Made on X»";
 "HIDE_MADE_ON_X_DETAIL" = "Прибирає мітку, яку X додає до фото й відео, відредагованих у його редакторі.";
+"PINCH_TO_ZOOM_TITLE" = "Масштаб щипком";
+"PINCH_TO_ZOOM_DETAIL" = "Розведіть пальці на фото в стрічці, щоб збільшити його на місці.";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "Минулий час";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Показує час, що минув, і загальну тривалість у повноекранному режимі відео замість зворотного відліку.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "Вимкнути автопрокручування";
@@ -363,6 +367,7 @@
 "PADLOCK_LOCKED_LABEL" = "Заблоковано";
 "PADLOCK_UNLOCK_BUTTON" = "Розблокувати";
 "PADLOCK_REASON" = "Розблокувати Twitter";
+"LOCK_CHAT_REASON" = "Розблокувати чат";
 
 /* ===== Alerts, confirmations & shared labels ===== */
 "RESTART_REQUIRED_ALERT_MESSAGE" = "Twitter закриється, щоб зміна набула чинності.";
@@ -437,6 +442,8 @@
 "DISABLE_VIDEO_DOCKING_DETAIL" = "Не дає повноекранному відео згортатися в плаваючий плеєр.";
 "KEEP_BACKGROUND_AUDIO_TITLE" = "Не переривати фоновий звук";
 "KEEP_BACKGROUND_AUDIO_DETAIL" = "Не дає беззвучним відео в стрічці переривати вашу музику чи подкасти.";
+"PLAY_VIDEOS_ONCE_TITLE" = "Відтворювати відео один раз";
+"PLAY_VIDEOS_ONCE_DETAIL" = "Короткі відео зупиняються в кінці, а не починаються знову. GIF і далі повторюються.";
 "UPLOAD_FULL_HD_VIDEOS_TITLE" = "Завантаження відео у Full HD";
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Вивантажує ваші відео в 1080p замість стиснутої типової якості.";
 "COPY_PROFILE_INFO_MENU_OPTION_6" = "Посилання на профіль";

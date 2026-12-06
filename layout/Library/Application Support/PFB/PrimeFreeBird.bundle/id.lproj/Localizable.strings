@@ -15,6 +15,8 @@
 "GENERAL_GROUP_PRIVACY" = "Privasi";
 "PADLOCK_TITLE" = "Kunci Twitter";
 "PADLOCK_DETAIL" = "Butuh Face ID atau kode untuk membuka Twitter.";
+"LOCK_CHAT_TITLE" = "Kunci Chat";
+"LOCK_CHAT_DETAIL" = "Butuh Face ID atau kode untuk membuka Chat.";
 "NO_SCREENSHOT_DETECTION_TITLE" = "Tangkapan layar bersih";
 "NO_SCREENSHOT_DETECTION_DETAIL" = "Cegah Twitter menambahkan tanda air atau ajakan berbagi pada tangkapan layar.";
 
@@ -206,6 +208,8 @@
 "DISABLE_MEDIA_CAROUSEL_DETAIL" = "Tampilkan beberapa foto dalam Tweet sebagai kisi, bukan korsel.";
 "HIDE_MADE_ON_X_TITLE" = "Sembunyikan “Made on X”";
 "HIDE_MADE_ON_X_DETAIL" = "Hapus label yang ditambahkan X pada foto dan video yang diedit di editornya.";
+"PINCH_TO_ZOOM_TITLE" = "Cubit untuk zoom";
+"PINCH_TO_ZOOM_DETAIL" = "Cubit foto di linimasa untuk memperbesarnya di tempat.";
 "RESTORE_VIDEO_TIMESTAMP_TITLE" = "Waktu berjalan";
 "RESTORE_VIDEO_TIMESTAMP_DETAIL" = "Menampilkan waktu yang telah berlalu dan durasi total pada video layar penuh, bukan hitung mundur.";
 "DISABLE_IMMERSIVE_SCROLL_TITLE" = "Matikan gulir otomatis";
@@ -363,6 +367,7 @@
 "PADLOCK_LOCKED_LABEL" = "Terkunci";
 "PADLOCK_UNLOCK_BUTTON" = "Buka kunci";
 "PADLOCK_REASON" = "Buka kunci Twitter";
+"LOCK_CHAT_REASON" = "Buka kunci Chat";
 
 /* ===== Alerts, confirmations & shared labels ===== */
 "RESTART_REQUIRED_ALERT_MESSAGE" = "Twitter akan ditutup agar perubahan berlaku.";
@@ -437,6 +442,8 @@
 "DISABLE_VIDEO_DOCKING_DETAIL" = "Cegah video layar penuh mengecil menjadi pemutar mengambang.";
 "KEEP_BACKGROUND_AUDIO_TITLE" = "Pertahankan audio latar";
 "KEEP_BACKGROUND_AUDIO_DETAIL" = "Cegah video tanpa suara di linimasa menyela musik atau podcast Anda.";
+"PLAY_VIDEOS_ONCE_TITLE" = "Putar video sekali";
+"PLAY_VIDEOS_ONCE_DETAIL" = "Video pendek berhenti di akhir, tidak diulang dari awal. GIF tetap berulang.";
 "UPLOAD_FULL_HD_VIDEOS_TITLE" = "Unggah video Full HD";
 "UPLOAD_FULL_HD_VIDEOS_DETAIL" = "Unggah video Anda dalam 1080p, bukan kualitas terkompresi bawaan.";
 "COPY_PROFILE_INFO_MENU_OPTION_6" = "Tautan profil";
