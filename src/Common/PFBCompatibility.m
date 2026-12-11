@@ -1612,7 +1612,6 @@ static const PFBCompatName kNames[] = {
     {PFBCompat_muted_words, "Features/Timelines/Timeline.x", "isRetweet"},
     {PFBCompat_hide_topics, "Features/Timelines/Timeline.x", "socialContextBannerText"},
     {PFBCompat_hide_topics, "Features/Timelines/Timeline.x", "FROM_TAG_TOPIC_SOCIAL_CONTEXT_LABEL_FORMAT"},
-    {PFBCompat_hide_topics, "Features/Timelines/Timeline.x", "TwitterTweetAnatomy_TwitterTweetAnatomyStrings.bundle"},
     {PFBCompat_hide_verified_tweets, "Features/Timelines/Timeline.x", "inReplyToUserID"},
     {PFBCompat_hide_verified_tweets, "Features/Timelines/Timeline.x", "isFromUserVerified"},
     {PFBCompat_hide_verified_tweets, "Features/Timelines/Timeline.x", "isReplyAndShouldShowSocialContext"},
@@ -1645,6 +1644,7 @@ static const PFBCompatName kNames[] = {
     {PFBCompatOptionCount, "Common/PFBBundle.m", "ChatCore_ChatStrings.bundle"},
     {PFBCompatOptionCount, "Common/PFBBundle.m", "LiveActivities_LiveActivityStrings.bundle"},
     {PFBCompatOptionCount, "Common/PFBBundle.m", "XSettings_XSettingsStrings.bundle"},
+    {PFBCompatOptionCount, "Common/PFBBundle.m", "TwitterTweetAnatomy_TwitterTweetAnatomyStrings.bundle"},
     {PFBCompatOptionCount, "Features/Branding/AppIcon/PFBAppIconCell.m", "dividerColor"},
     {PFBCompatOptionCount, "Features/Branding/AppIcon/PFBAppIconCell.m", "sharedColorManager"},
     {PFBCompatOptionCount, "Features/Branding/AppIcon/PFBAppIconCell.m", "tfnuiColors"},
@@ -2320,6 +2320,9 @@ static const PFBCompatName kNames[] = {
     {PFBCompatOptionCount, "Features/Media/MediaDownloads.x", "OFFLINE_ADD_TO_OFFLINE_BUTTON_TITLE"},
     {PFBCompatOptionCount, "Debug/PFBCompatibilityTour.m", "DM_INBOX_PILL_UNREAD_TITLE"},
     {PFBCompatOptionCount, "Debug/PFBCompatibilityTour.m", "CHAT_COLD_INBOX_CHAT_BUTTON_TITLE"},
+    {PFBCompatOptionCount, "Debug/PFBCompatibilityTour.m", "CHAT_COLD_INBOX_FIND_FRIENDS_SYNC_BUTTON_TITLE"},
+    {PFBCompatOptionCount, "Debug/PFBCompatibilityTour.m", "CHAT_COLD_INBOX_INVITE_BUTTON_TITLE"},
+    {PFBCompatOptionCount, "Debug/PFBCompatibilityTour.m", "CHAT_COLD_INBOX_INVITED_BUTTON_TITLE"},
     {PFBCompatOptionCount, "Debug/PFBCompatibilityTour.m", "_TtC20ChatConversationList24ConversationListItemCell"},
     {PFBCompatOptionCount, "Debug/PFBCompatibilityTour.m", "_TtC20ChatConversationList31ConversationListItemContentView"},
     {PFBCompatOptionCount, "Debug/PFBCompatibilityTour.m", "accessoryButton"},
@@ -3733,6 +3736,25 @@ static NSArray<NSString*>* scanMissingNames(NSArray<NSString*>* binaries) {
     return missing;
 }
 
+// The borrowed words (names in capitals, such as DONE_ACTION_LABEL) that Twitter's own string
+// tables no longer hold where the tweak reads them, past the ones already gone.
+static NSArray<NSString*>* missingTwitterStrings(NSArray<NSString*>* gone) {
+    NSCharacterSet* other =
+        [[NSCharacterSet characterSetWithCharactersInString:@"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"] invertedSet];
+    NSMutableOrderedSet<NSString*>* missing = [NSMutableOrderedSet orderedSet];
+    for (size_t i = 0; i < kNameCount; i++) {
+        NSString* name = [NSString stringWithUTF8String:kNames[i].name];
+        if (![name containsString:@"_"] || [name rangeOfCharacterFromSet:other].location != NSNotFound ||
+            [gone containsObject:name]) {
+            continue;
+        }
+        if (![[PFBBundle sharedBundle] hasTwitterStringForKey:name]) {
+            [missing addObject:name];
+        }
+    }
+    return missing.array;
+}
+
 // MARK: - Settings Twitter reads while the debugger records
 
 static os_unfair_lock gReadLock = OS_UNFAIR_LOCK_INIT;
@@ -4819,6 +4841,7 @@ static void scanThenJudge(void) {
       NSArray<NSString*>* binaries = twitterBinaries();
       NSArray<NSString*>* missing = scanMissingFlags(binaries);
       NSArray<NSString*>* gone = missing ? scanMissingNames(binaries) : nil;
+      gone = gone ? [gone arrayByAddingObjectsFromArray:missingTwitterStrings(gone)] : nil;
       NSSet<NSString*>* leadSettings = [NSSet set];
       NSDictionary* leads = (missing && gone) ? findLeads(binaries, lostPaths(missing, gone), &leadSettings) : @{};
       @synchronized(gLock) {

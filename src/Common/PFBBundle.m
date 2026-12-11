@@ -56,32 +56,60 @@ static NSString* const kPFBMissingString = @"<PFB missing string>";
     return text && ![text isEqualToString:kPFBMissingString] ? text : key;
 }
 
-// Fetches one of Twitter's own strings from the tables that hold the borrowed keys. A key
-// none of them has falls back to the bundled copy, filed under TW_ so it never collides
-// with a PrimeFreeBird key.
-- (NSString*)localizedTwitterStringForKey:(NSString*)key {
+// Twitter's string tables that hold the borrowed keys, at the app's root or inside one of
+// its frameworks: a Twitter update can move a table from one to the other.
+- (NSArray<NSBundle*>*)twitterTables {
     static NSArray<NSBundle*>* tables;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
+        NSString* root = NSBundle.mainBundle.bundlePath;
+        NSString* frameworks = [root stringByAppendingPathComponent:@"Frameworks"];
+        NSMutableArray<NSString*>* places = [NSMutableArray arrayWithObject:root];
+        for (NSString* name in [[NSFileManager defaultManager] contentsOfDirectoryAtPath:frameworks error:nil]) {
+            if ([name.pathExtension isEqualToString:@"framework"]) {
+                [places addObject:[frameworks stringByAppendingPathComponent:name]];
+            }
+        }
         NSMutableArray<NSBundle*>* found = [NSMutableArray array];
         for (NSString* name in @[
                  @"T1Strings_T1Strings.bundle", @"TwitterSharedStrings_TwitterSharedStrings.bundle",
                  @"ChatCore_ChatStrings.bundle", @"LiveActivities_LiveActivityStrings.bundle",
-                 @"XSettings_XSettingsStrings.bundle"
+                 @"XSettings_XSettingsStrings.bundle", @"TwitterTweetAnatomy_TwitterTweetAnatomyStrings.bundle"
              ]) {
-            NSBundle* table =
-                [NSBundle bundleWithPath:[NSBundle.mainBundle.bundlePath stringByAppendingPathComponent:name]];
-            if (table) {
-                [found addObject:table];
+            for (NSString* place in places) {
+                NSBundle* table = [NSBundle bundleWithPath:[place stringByAppendingPathComponent:name]];
+                if (table) {
+                    [found addObject:table];
+                    break;
+                }
             }
         }
         tables = found.copy;
     });
-    for (NSBundle* table in tables) {
+    return tables;
+}
+
+// Twitter's own text for the key, nil when none of its tables has it.
+- (NSString*)twitterTableStringForKey:(NSString*)key {
+    for (NSBundle* table in [self twitterTables]) {
         NSString* text = [table localizedStringForKey:key value:kPFBMissingString table:nil];
         if (text && ![text isEqualToString:kPFBMissingString]) {
             return text;
         }
+    }
+    return nil;
+}
+
+- (BOOL)hasTwitterStringForKey:(NSString*)key {
+    return [self twitterTableStringForKey:key] != nil;
+}
+
+// Fetches one of Twitter's own strings from its tables. A key none of them has falls back
+// to the bundled copy, filed under TW_ so it never collides with a PrimeFreeBird key.
+- (NSString*)localizedTwitterStringForKey:(NSString*)key {
+    NSString* text = [self twitterTableStringForKey:key];
+    if (text) {
+        return text;
     }
     NSString* prefixed = [@"TW_" stringByAppendingString:key];
     NSString* fallback = [self localizedStringForKey:prefixed];

@@ -7,6 +7,8 @@
 - (NSString*)localizedStringForKey:(NSString*)key;
 // Twitter's own text for one of its keys, else the bundled copy of it, else the key.
 - (NSString*)localizedTwitterStringForKey:(NSString*)key;
+// Whether Twitter's own tables still hold the key, the bundled copy aside.
+- (BOOL)hasTwitterStringForKey:(NSString*)key;
 // "1 day left", or the count in "%ld days left".
 - (NSString*)daysLeftText:(NSInteger)days;
 - (NSURL*)pathForFile:(NSString*)fileName;

@@ -619,11 +619,8 @@ static BOOL ItemIsTopicPost(id viewModel) {
     static dispatch_once_t once;
     dispatch_once(&once, ^{
       selector = NSSelectorFromString(@"socialContextBannerText");
-      NSString* path = [NSBundle.mainBundle pathForResource:@"TwitterTweetAnatomy_TwitterTweetAnatomyStrings"
-                                                     ofType:@"bundle"];
-      NSString* format = [[NSBundle bundleWithPath:path] localizedStringForKey:@"FROM_TAG_TOPIC_SOCIAL_CONTEXT_LABEL_FORMAT"
-                                                                         value:nil
-                                                                         table:nil];
+      NSString* format =
+          [[PFBBundle sharedBundle] localizedTwitterStringForKey:@"FROM_TAG_TOPIC_SOCIAL_CONTEXT_LABEL_FORMAT"];
       NSRange slot = [format rangeOfString:@"%1$@"];
       if (format && slot.location != NSNotFound) {
           prefix = [format substringToIndex:slot.location];

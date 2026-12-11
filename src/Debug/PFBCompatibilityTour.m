@@ -1350,17 +1350,8 @@ static NSString* tourUnreadMark(UIView* cell) {
     return dot ? @"unread dot" : nil;
 }
 
-// What an inbox row is, or nil for a conversation. Twitter shows its suggested accounts
-// in conversation rows too, each with a "Chat" button; a conversation row has a button
-// only for a call to join. A button with no readable title leaves its row unknown.
-static NSString* tourInboxRowKind(UIView* cell) {
-    Class conversation = NSClassFromString(@"_TtC20ChatConversationList24ConversationListItemCell");
-    if (!conversation) {
-        return nil;
-    }
-    if (![cell isKindOfClass:conversation]) {
-        return [NSStringFromClass([cell class]) componentsSeparatedByString:@"."].lastObject;
-    }
+// The words on an inbox row's button, empty for a button with none, nil for a row without one.
+static NSString* tourInboxRowButton(UIView* cell) {
     UIView* content = tourFindClass(cell, @"_TtC20ChatConversationList31ConversationListItemContentView");
     Ivar ivar = content ? class_getInstanceVariable([content class], "accessoryButton") : NULL;
     UIView* button = ivar ? object_getIvar(content, ivar) : nil;
@@ -1374,9 +1365,37 @@ static NSString* tourInboxRowKind(UIView* cell) {
       }
       return NO;
     });
-    NSString* chat = [[PFBBundle sharedBundle] localizedTwitterStringForKey:@"CHAT_COLD_INBOX_CHAT_BUTTON_TITLE"];
-    if (chat.length && [title containsString:chat]) {
-        return @"suggested account";
+    return title;
+}
+
+// What an inbox row is, or nil for a conversation. An empty inbox fills with Twitter's rows
+// for suggested accounts ("Chat"), finding friends ("Sync", which asks for the contacts) and
+// invites; a conversation row has a button only for a call to join. A button with no
+// readable title leaves its row unknown.
+static NSString* tourInboxRowKind(UIView* cell) {
+    Class conversation = NSClassFromString(@"_TtC20ChatConversationList24ConversationListItemCell");
+    if (!conversation) {
+        return nil;
+    }
+    if (![cell isKindOfClass:conversation]) {
+        return [NSStringFromClass([cell class]) componentsSeparatedByString:@"."].lastObject;
+    }
+    NSString* title = tourInboxRowButton(cell);
+    if (!title) {
+        return nil;
+    }
+    PFBBundle* bundle = [PFBBundle sharedBundle];
+    NSArray<NSArray<NSString*>*>* kinds = @[
+        @[ @"CHAT_COLD_INBOX_CHAT_BUTTON_TITLE", @"suggested account" ],
+        @[ @"CHAT_COLD_INBOX_FIND_FRIENDS_SYNC_BUTTON_TITLE", @"find friends" ],
+        @[ @"CHAT_COLD_INBOX_INVITED_BUTTON_TITLE", @"invite" ],
+        @[ @"CHAT_COLD_INBOX_INVITE_BUTTON_TITLE", @"invite" ]
+    ];
+    for (NSArray<NSString*>* kind in kinds) {
+        NSString* word = [bundle localizedTwitterStringForKey:kind[0]];
+        if (![word isEqualToString:kind[0]] && [title containsString:word]) {
+            return kind[1];
+        }
     }
     return title.length ? nil : @"untitled button";
 }
@@ -1429,6 +1448,9 @@ static void tourOpenReadConversation(BOOL lastLook) {
         if (!row) {
             continue;
         }
+        NSString* button = tourInboxRowButton(cell);
+        PFBCompatTourLog(@"[tour] conversation: row %ld opened, %@", (long)row.row,
+                         button ? [NSString stringWithFormat:@"button \"%@\"", button] : @"no button");
         if (table && [table.delegate respondsToSelector:@selector(tableView:didSelectRowAtIndexPath:)]) {
             [table.delegate tableView:table didSelectRowAtIndexPath:row];
         } else if (grid && [grid.delegate respondsToSelector:@selector(collectionView:didSelectItemAtIndexPath:)]) {
