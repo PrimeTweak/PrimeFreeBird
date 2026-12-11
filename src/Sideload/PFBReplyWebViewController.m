@@ -7,7 +7,8 @@
 #import "Sideload/PFBIconRelay.h"
 
 // Injected into the reply webview: hooks fetch/XHR to capture the new post's ID from
-// the web CreateTweet response, since there's no native completion callback to read.
+// the web CreateTweet response, plain or wrapped with its visibility, since there's no
+// native completion callback to read.
 static NSString* const ReplyCaptureScript =
     @"(function(){"
      "if(window.__pfbReplyHook)return;window.__pfbReplyHook=true;"
@@ -17,7 +18,8 @@ static NSString* const ReplyCaptureScript =
      "result)||"
      "(j.data.notetweet_create&&j.data.notetweet_create.tweet_results&&j.data.notetweet_create."
      "tweet_results.result);"
-     "if(r&&r.rest_id)sessionStorage.setItem('__pfbNewReply',String(r.rest_id));}}catch(e){}};"
+     "var id=r&&(r.rest_id||(r.tweet&&r.tweet.rest_id));"
+     "if(id)sessionStorage.setItem('__pfbNewReply',String(id));}}catch(e){}};"
      "var isCreate=function(u){return typeof u==='string'&&u.indexOf('CreateTweet')!==-1;};"
      "var of=window.fetch;"
      "if(of){window.fetch=function(){var a=arguments;var u=(a[0]&&a[0].url)||a[0];"
@@ -483,6 +485,12 @@ static void showReplySent(NSString* statusID) {
                   completionHandler:^(id result, __unused NSError* jsError) {
                       NSString* newReplyID =
                           [result isKindOfClass:[NSString class]] ? (NSString*)result : nil;
+                      PFBCompatReach(PFBCompatPath_reply_sent);
+                      if (newReplyID.length > 0) {
+                          PFBCOMPAT_ACTION(PFBCompat_reply_in_webview, @"reply sent, its toast shown");
+                      } else {
+                          PFBCompatMeasure(@"reply sent", @"a reply went out without its ID read: no toast", 1);
+                      }
                       [weakSelf dismissViewControllerAnimated:YES
                                                    completion:^{
                                                        if (newReplyID.length > 0) {

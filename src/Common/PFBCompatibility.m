@@ -265,6 +265,7 @@ static const PFBCompatPathMeta kPaths[] = {
     {PFBCompatPath_liked_order, PFBCompat_reply_sorting, "replies sorted by likes"},
     {PFBCompatPath_download_playlist, PFBCompat_download_videos, "video sizes listed"},
     {PFBCompatPath_login_done, PFBCompat_web_login, "Done on the sign-in screen"},
+    {PFBCompatPath_reply_sent, PFBCompat_reply_in_webview, "reply sent"},
 };
 static const size_t kPathCount = sizeof(kPaths) / sizeof(kPaths[0]);
 

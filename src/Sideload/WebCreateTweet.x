@@ -151,6 +151,18 @@ static BOOL waitUntil(BOOL (^ready)(void), void (^kick)(void), NSTimeInterval ma
     return ready();
 }
 
+// Notes a rewrite that held its request back for 0.3 s or more: which request, how long,
+// and what it waited for.
+static void PFBNoteWebWait(NSString* kind, NSString* what, CFAbsoluteTime start, BOOL ranOut) {
+    CFAbsoluteTime waited = CFAbsoluteTimeGetCurrent() - start;
+    if (waited < 0.3) {
+        return;
+    }
+    NSString* line = [NSString stringWithFormat:@"%@ waited %.1f s for %@%@", kind, waited, what,
+                                                ranOut ? @", ran out" : @""];
+    PFBCompatMeasure(@"web wait", line, 20);
+}
+
 // MARK: - Cookie harvesting
 
 static NSObject* accountCacheLock(void) {
@@ -996,10 +1008,13 @@ static BOOL isGrokURL(NSURL* url) {
 // the session's cookies and a transaction id for its own path, native identity
 // headers stripped. A fresh csrf token costs one request to x.com.
 static NSMutableURLRequest* webPathRequest(NSURLRequest* request, NSString* host, NSString* path,
-                                           BOOL freshCsrf) {
+                                           BOOL freshCsrf, NSString* kind) {
     harvestSharedCookies();
     NSString *authToken = nil, *ct0 = nil, *sharedUserID = nil;
-    if (!resolveCredsForRequest(request, &authToken, &ct0, &sharedUserID, freshCsrf)) {
+    CFAbsoluteTime tokenStart = CFAbsoluteTimeGetCurrent();
+    BOOL signedIn = resolveCredsForRequest(request, &authToken, &ct0, &sharedUserID, freshCsrf);
+    PFBNoteWebWait(kind, @"a session token", tokenStart, !signedIn);
+    if (!signedIn) {
         return nil;
     }
     NSString* method = (request.HTTPMethod ?: @"GET").uppercaseString;
@@ -1011,6 +1026,7 @@ static NSMutableURLRequest* webPathRequest(NSURLRequest* request, NSString* host
             refreshXTIDFor(method, path);
         }
     };
+    CFAbsoluteTime idStart = CFAbsoluteTimeGetCurrent();
     if (cachedXTID(key).length == 0 && !waitUntil(
                                             ^BOOL {
                                                 return cachedXTID(key).length > 0;
@@ -1019,6 +1035,7 @@ static NSMutableURLRequest* webPathRequest(NSURLRequest* request, NSString* host
         // Nothing waits on the main thread: the id is minted for the next request.
         dispatch_async(dispatch_get_main_queue(), mint);
     }
+    PFBNoteWebWait(kind, @"a transaction id", idStart, cachedXTID(key).length == 0);
     NSURLComponents* web = [NSURLComponents new];
     web.scheme = @"https";
     web.host = host;
@@ -1043,7 +1060,7 @@ static NSMutableURLRequest* webRequestFromNativeSend(NSURLRequest* request) {
         return nil;
     }
     if (isPeriscopeAuthURL(request.URL)) {
-        NSMutableURLRequest* outgoing = webPathRequest(request, @"x.com", PeriscopeWebPath, YES);
+        NSMutableURLRequest* outgoing = webPathRequest(request, @"x.com", PeriscopeWebPath, YES, @"Spaces sign-in");
         if (outgoing) {
             PFBCOMPAT_ACTION(PFBCompat_web_session, @"Spaces sign-in rerouted to the web session");
         } else {
@@ -1055,7 +1072,7 @@ static NSMutableURLRequest* webRequestFromNativeSend(NSURLRequest* request) {
         NSString* path = request.URL.path;
         NSString* webPath =
             [@"/i/api" stringByAppendingString:[path substringFromIndex:[path rangeOfString:@"/1.1/mutes/"].location]];
-        NSMutableURLRequest* outgoing = webPathRequest(request, @"x.com", webPath, NO);
+        NSMutableURLRequest* outgoing = webPathRequest(request, @"x.com", webPath, NO, @"mute list");
         if (outgoing) {
             PFBCompatReach(PFBCompatPath_web_mutes);
             PFBCOMPAT_ACTION(PFBCompat_web_session, @"mute list rerouted to the web session");
@@ -1066,7 +1083,7 @@ static NSMutableURLRequest* webRequestFromNativeSend(NSURLRequest* request) {
     }
     if (isGrokURL(request.URL)) {
         NSString* host = [request.URL.host isEqualToString:@"api.twitter.com"] ? @"api.x.com" : request.URL.host;
-        NSMutableURLRequest* outgoing = webPathRequest(request, host, request.URL.path, NO);
+        NSMutableURLRequest* outgoing = webPathRequest(request, host, request.URL.path, NO, @"Grok request");
         if (outgoing) {
             PFBCompatReach(PFBCompatPath_web_grok);
             PFBCOMPAT_ACTION(PFBCompat_web_session, @"Grok request rerouted to the web session");
@@ -1092,6 +1109,7 @@ static NSMutableURLRequest* webRequestFromNativeSend(NSURLRequest* request) {
     }
 
     NSString* xtidForSend = xtidKey(@"POST", createTweetPath());
+    CFAbsoluteTime idStart = CFAbsoluteTimeGetCurrent();
     if (cachedXTID(xtidForSend).length == 0) {
         waitUntil(
             ^BOOL {
@@ -1106,17 +1124,21 @@ static NSMutableURLRequest* webRequestFromNativeSend(NSURLRequest* request) {
             },
             20.0);
         if (cachedXTID(xtidForSend).length == 0) {
+            PFBNoteWebWait(@"Tweet", @"a transaction id", idStart, YES);
             PFBDebugLog(@"[webtweet] no reroute: x-client-transaction-id unavailable");
             return nil;
         }
     }
+    PFBNoteWebWait(@"Tweet", @"a transaction id", idStart, NO);
 
     harvestSharedCookies();
+    CFAbsoluteTime tokenStart = CFAbsoluteTimeGetCurrent();
 
     NSString* postingUserID = postingUserIDFromRequest(request);
     NSString *authToken = nil, *ct0 = nil;
     if (postingUserID.length) {
         if (!resolveWebCreds(postingUserID, &authToken, &ct0)) {
+            PFBNoteWebWait(@"Tweet", @"a session token", tokenStart, YES);
             PFBDebugLog(@"[webtweet] no reroute: web creds unresolved for %@", postingUserID);
             PFBCOMPAT_OBSERVE(PFBCompat_web_session, @"Tweet seen, no web session");
             return nil;
@@ -1126,12 +1148,14 @@ static NSMutableURLRequest* webRequestFromNativeSend(NSURLRequest* request) {
         // with that session, and with the shared one only for an unreadable signature.
         NSString* sharedUserID = nil;
         if (!resolveCredsForRequest(request, &authToken, &ct0, &sharedUserID, YES)) {
+            PFBNoteWebWait(@"Tweet", @"a session token", tokenStart, YES);
             PFBDebugLog(@"[webtweet] no reroute: no session or no ct0 for the poster");
             PFBCOMPAT_OBSERVE(PFBCompat_web_session, @"Tweet seen, no web session");
             return nil;
         }
         postingUserID = sharedUserID;
     }
+    PFBNoteWebWait(@"Tweet", @"a session token", tokenStart, NO);
 
     NSMutableURLRequest* outgoing = [request mutableCopy];
     applyWebAuth(outgoing, authToken, ct0, postingUserID);
@@ -1284,7 +1308,7 @@ NSMutableURLRequest* PFBWebSessionPOSTRequest(NSString* path, NSData* body) {
     request.HTTPBody = body;
     request.timeoutInterval = 15.0;
     [request setValue:@"application/json" forHTTPHeaderField:@"Content-Type"];
-    return webPathRequest(request, @"x.com", path, NO);
+    return webPathRequest(request, @"x.com", path, NO, path.lastPathComponent);
 }
 
 static UIViewController* webSessionTopController(void) {

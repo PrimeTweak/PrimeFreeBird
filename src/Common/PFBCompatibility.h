@@ -294,6 +294,7 @@ typedef NS_ENUM(NSInteger, PFBCompatPath) {
     PFBCompatPath_liked_order,
     PFBCompatPath_download_playlist,
     PFBCompatPath_login_done,
+    PFBCompatPath_reply_sent,
     PFBCompatPathCount,
 };
 

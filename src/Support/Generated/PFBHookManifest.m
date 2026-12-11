@@ -772,7 +772,7 @@ const PFBOptionFingerprint PFBOptionFingerprints[] = {
     {"refresh_pill_label", "b4db80db"},
     {"remove_followers", "f21fac20"},
     {"remove_related_tweets", "de91dbdf"},
-    {"reply_in_webview", "cfe14782"},
+    {"reply_in_webview", "85720240"},
     {"reply_sorting", "7eb286df"},
     {"restore_follow_button", "456527fb"},
     {"restore_refresh_sounds", "10a18597"},
@@ -804,6 +804,6 @@ const PFBOptionFingerprint PFBOptionFingerprints[] = {
     {"voice_note_from_video", "d3833d69"},
     {"voice_transcription", "144297f7"},
     {"web_login", "11dd5b48"},
-    {"web_session", "2ced58ef"},
+    {"web_session", "57c78600"},
 };
 const size_t PFBOptionFingerprintCount = sizeof(PFBOptionFingerprints) / sizeof(PFBOptionFingerprints[0]);
