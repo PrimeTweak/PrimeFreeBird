@@ -1614,25 +1614,39 @@ static void PFBNotifMaskHiddenCell(UITableViewCell* cell) {
     }
 }
 
-%hook T1URTTimelineNotificationCell
-
-- (void)setAlpha:(CGFloat)alpha {
-    BOOL masked = objc_getAssociatedObject(self, kPFBNotifMaskedKey) != nil;
-    %orig(masked ? 0.0 : alpha);
+// The cell's dismiss button: Twitter's getter where the cell has one, else the button kept in
+// the Swift cell's lazy field, taken only when it is wired to the cell's dismiss action.
+static UIView* PFBNotifDismissButton(UIView* cell) {
+    id found = PFBNotifAsk(cell, NSSelectorFromString(@"dismissButton"));
+    if ([found isKindOfClass:[UIView class]]) {
+        return found;
+    }
+    Ivar field = class_getInstanceVariable(object_getClass(cell), "$__lazy_storage_$_dismissButton");
+    id button = field ? object_getIvar(cell, field) : nil;
+    if (![button isKindOfClass:[UIControl class]]) {
+        return nil;
+    }
+    for (NSNumber* event in @[ @(UIControlEventTouchUpInside), @(UIControlEventPrimaryActionTriggered) ]) {
+        NSArray<NSString*>* actions = [(UIControl*)button actionsForTarget:cell forControlEvent:event.unsignedIntegerValue];
+        if ([actions containsObject:@"dismissButtonWasTapped"]) {
+            return button;
+        }
+    }
+    return nil;
 }
 
-- (void)layoutSubviews {
-    %orig;
-    PFBNotifMaskHiddenCell((UITableViewCell*)self);
+// Layout of a notification cell: a hidden notification stays transparent, and with the
+// option on the dismiss button is shown as the cross.
+static void PFBNotifLayoutCell(UITableViewCell* cell) {
+    PFBNotifMaskHiddenCell(cell);
     if (![PFBSettings boolForKey:@"hide_notifications"]) {
         return;
     }
     @try {
-        id found = PFBNotifAsk(self, NSSelectorFromString(@"dismissButton"));
-        if (![found isKindOfClass:[UIView class]]) {
+        UIView* dismiss = PFBNotifDismissButton(cell);
+        if (!dismiss) {
             return;
         }
-        UIView* dismiss = found;
         // Every way the button can be hidden is undone: hidden flag, alpha and
         // frame. The cell is marked so the tap handler recognizes it.
         if (dismiss.hidden) { dismiss.hidden = NO; }
@@ -1643,7 +1657,7 @@ static void PFBNotifMaskHiddenCell(UITableViewCell* cell) {
         // small at 15, and a 16 pt margin so the button lines up with the bell
         // on the left instead of hugging the screen edge at 9 pt.
         CGFloat side = kPFBNotifDismissTarget;
-        CGRect wanted = CGRectMake(((UIView*)self).bounds.size.width - side - kPFBNotifDismissInset,
+        CGRect wanted = CGRectMake(cell.bounds.size.width - side - kPFBNotifDismissInset,
                                    kPFBNotifDismissTop, side, side);
         if (!CGRectEqualToRect(dismiss.frame, wanted)) {
             dismiss.frame = wanted;
@@ -1677,22 +1691,21 @@ static void PFBNotifMaskHiddenCell(UITableViewCell* cell) {
                                          OBJC_ASSOCIATION_RETAIN_NONATOMIC);
             }
         }
-        objc_setAssociatedObject(self, kPFBNotifRevealedKey, @YES,
+        objc_setAssociatedObject(cell, kPFBNotifRevealedKey, @YES,
                                  OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     } @catch (id exception) {
     }
 }
 
-- (void)dismissButtonWasTapped {
-    // One decision, taken outside the @try block so %orig is never called from
-    // inside it: either the hide ran here, or Twitter's own action runs.
+// A tap on the cross: YES when the notification was hidden here, NO to leave the tap to Twitter.
+static BOOL PFBNotifDismissTapped(UITableViewCell* cell) {
     BOOL handled = NO;
-    BOOL ours = objc_getAssociatedObject(self, kPFBNotifRevealedKey) != nil;
+    BOOL ours = objc_getAssociatedObject(cell, kPFBNotifRevealedKey) != nil;
     if ([PFBSettings boolForKey:@"hide_notifications"] && ours) {
         @try {
-            UITableView* table = PFBNotifTableForCell((UIView*)self);
+            UITableView* table = PFBNotifTableForCell(cell);
             NSIndexPath* indexPath =
-                table ? [table indexPathForCell:(UITableViewCell*)self] : nil;
+                table ? [table indexPathForCell:cell] : nil;
             id source = table.dataSource;
             id model = indexPath ? (PFBModelAtIndexPath(source, indexPath)
                                     ?: PFBModelFromCell(table, indexPath))
@@ -1713,7 +1726,45 @@ static void PFBNotifMaskHiddenCell(UITableViewCell* cell) {
             PFBDebugLog(@"[notifs] x: hide interrupted - action left to Twitter");
         }
     }
-    if (!handled) {
+    return handled;
+}
+
+%hook T1URTTimelineNotificationCell
+
+- (void)setAlpha:(CGFloat)alpha {
+    BOOL masked = objc_getAssociatedObject(self, kPFBNotifMaskedKey) != nil;
+    %orig(masked ? 0.0 : alpha);
+}
+
+- (void)layoutSubviews {
+    %orig;
+    PFBNotifLayoutCell((UITableViewCell*)self);
+}
+
+- (void)dismissButtonWasTapped {
+    // %orig stays out of the function's @try block: either the hide ran, or Twitter's action runs.
+    if (!PFBNotifDismissTapped((UITableViewCell*)self)) {
+        %orig;
+    }
+}
+
+%end
+
+// From Twitter 12.51 the cell is a Swift class with the same three methods.
+%hook _TtC14T1TwitterSwift27URTTimelineNotificationCell
+
+- (void)setAlpha:(CGFloat)alpha {
+    BOOL masked = objc_getAssociatedObject(self, kPFBNotifMaskedKey) != nil;
+    %orig(masked ? 0.0 : alpha);
+}
+
+- (void)layoutSubviews {
+    %orig;
+    PFBNotifLayoutCell((UITableViewCell*)self);
+}
+
+- (void)dismissButtonWasTapped {
+    if (!PFBNotifDismissTapped((UITableViewCell*)self)) {
         %orig;
     }
 }

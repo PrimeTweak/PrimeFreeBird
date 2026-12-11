@@ -354,6 +354,9 @@ static const PFBCompatReq kReqs[] = {
     {PFBCompat_hide_notifications, "T1URTTimelineNotificationCell", "-dismissButtonWasTapped"},
     {PFBCompat_hide_notifications, "T1URTTimelineNotificationCell", "-layoutSubviews"},
     {PFBCompat_hide_notifications, "T1URTTimelineNotificationCell", "-setAlpha:"},
+    {PFBCompat_hide_notifications, "_TtC14T1TwitterSwift27URTTimelineNotificationCell", "-dismissButtonWasTapped"},
+    {PFBCompat_hide_notifications, "_TtC14T1TwitterSwift27URTTimelineNotificationCell", "-layoutSubviews"},
+    {PFBCompat_hide_notifications, "_TtC14T1TwitterSwift27URTTimelineNotificationCell", "-setAlpha:"},
     {PFBCompat_hide_notifications, "TFNDismissButton", "-layoutSubviews"},
     {PFBCompat_hide_notifications, "TFNItemsDataViewController", "-setSections:"},
     {PFBCompat_hide_notifications, "TFNItemsDataViewController", "-setSections:restoreScrollPosition:"},
@@ -1276,7 +1279,7 @@ static const PFBCompatReq kReqs[] = {
     // Ivars read by name, as "$name"; a "|" lists the other names the code accepts.
     {PFBCompat_no_tab_bar_hiding, "XNAVNavigationController", "$appliedConfiguration"},
     // A size the code relies on, as "=name>next:sizes": the bytes from one ivar to the next.
-    {PFBCompat_no_tab_bar_hiding, "XNAVNavigationController", "=appliedConfiguration>columnFABScreen:408"},
+    {PFBCompat_no_tab_bar_hiding, "XNAVNavigationController", "=appliedConfiguration>columnFABScreen:408,416"},
     {PFBCompat_no_tab_bar_hiding, "XNAVNavigationController", "$collapseEngine"},
     {PFBCompat_no_tab_bar_hiding, "_TtC11XNavigation14CollapseEngine", "$collapseProgress"},
     {PFBCompat_no_tab_bar_hiding, "_TtCC11XNavigation17DisplayLinkDriverP33_DC9744A9B855F36B00902ED7FE8B664F5Proxy", "-handleTick:"},
@@ -1819,6 +1822,8 @@ static const PFBCompatName kNames[] = {
     {PFBCompatOptionCount, "Support/FeatureSwitches.x", "sharedHostViewController"},
     {PFBCompat_hide_notifications, "Features/General/HiddenNotifications.x", "deleteItemAtIndexPath:withRowAnimation:"},
     {PFBCompat_hide_notifications, "Features/General/HiddenNotifications.x", "dismissButton"},
+    {PFBCompat_hide_notifications, "Features/General/HiddenNotifications.x", "$__lazy_storage_$_dismissButton"},
+    {PFBCompat_hide_notifications, "Features/General/HiddenNotifications.x", "dismissButtonWasTapped"},
     {PFBCompatOptionCount, "Features/General/HiddenNotifications.x", "fontOfSize:"},
     {PFBCompat_hide_notifications, "Features/General/HiddenNotifications.x", "itemAtIndexPath:"},
     {PFBCompatOptionCount, "Features/General/HiddenNotifications.x", "items"},
