@@ -193,22 +193,6 @@ BOOL PFBTintedLogoWanted(void) {
     return [PFBSettings boolForKey:@"color_twitter_icon_in_top_bar"] && PFBAccentIsActive();
 }
 
-// Twitter's own logo color, read raw so the accent hooks do not repaint it.
-static UIColor* PFBRawLogoColor(void) {
-    PFBBeginRawPaletteRead();
-    id palette = [[[objc_getClass("TAEColorSettings") sharedSettings]
-        currentColorPalette] colorPalette];
-    UIColor* raw = nil;
-    if ([palette respondsToSelector:@selector(navigationBarLogoColor)]) {
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
-        raw = [palette performSelector:@selector(navigationBarLogoColor)];
-#pragma clang diagnostic pop
-    }
-    PFBEndRawPaletteRead();
-    return raw;
-}
-
 static const void* kPFBLogoOriginalKey = &kPFBLogoOriginalKey;
 static const void* kPFBLogoBakedKey = &kPFBLogoBakedKey;
 // Marks a rendered bird, so an original that already is one is not looked up again.
@@ -317,14 +301,14 @@ static void PFBApplyLogoTint(UIImageView* logoView) {
         PFBCOMPAT_OBSERVE(PFBCompat_color_twitter_icon_in_top_bar, @"logo found");
     }
     if (!target) {
-        // Option off: hand the untouched image back and restore the native color.
+        // Option off: hand the untouched image back, in the text color.
         if (current != original) {
             logoView.image = original;
         }
-        UIColor* raw = PFBRawLogoColor() ?: [UIColor labelColor];
+        UIColor* text = [UIColor labelColor];
         if (original.renderingMode == UIImageRenderingModeAlwaysTemplate &&
-            ![logoView.tintColor isEqual:raw]) {
-            logoView.tintColor = raw;
+            ![logoView.tintColor isEqual:text]) {
+            logoView.tintColor = text;
         }
         return;
     }
@@ -1624,10 +1608,6 @@ static void PFBShowRestartReminder(void) {
     UIColor* o = %orig;
     return PFBLogoAccent(o);
 }
-- (UIColor*)navigationBarLogoColor {
-    UIColor* o = %orig;
-    return PFBLogoAccent(o);
-}
 %end
 
 %hook TAELightColorPalette
@@ -1668,10 +1648,6 @@ static void PFBShowRestartReminder(void) {
     UIColor* o = %orig;
     return PFBLogoAccent(o);
 }
-- (UIColor*)navigationBarLogoColor {
-    UIColor* o = %orig;
-    return PFBLogoAccent(o);
-}
 %end
 
 %hook TFNUIDefaultColorPalette
@@ -1679,10 +1655,6 @@ static void PFBShowRestartReminder(void) {
 - (UIColor*)primaryColor {
     UIColor* o = %orig;
     return PFBAccent(o);
-}
-- (UIColor*)navigationBarLogoColor {
-    UIColor* o = %orig;
-    return PFBLogoAccent(o);
 }
 %end
 

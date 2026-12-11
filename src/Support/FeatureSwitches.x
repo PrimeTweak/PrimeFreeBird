@@ -107,7 +107,7 @@ static BOOL pfbSwitchIsAnswered(NSString* key) {
           @"grok_ios_profile_summary_enabled",
           @"post_about_hide_grok_pills_enabled", @"post_about_grok_features_enabled",
           @"xchat_ask_grok_enabled", @"grok_explain_text_selection_ask_grok_enabled",
-          @"xchat_cold_inbox_suggestions_enabled", @"xchat_cold_inbox_find_friends_enabled",
+          @"xchat_cold_inbox_suggestions_count",
           @"home_timeline_non_sticky_tab_on_new_session_enabled",
           @"home_timeline_foreground_refresh_min_background_seconds",
           @"articles_timeline_profile_tab_enabled", @"highlights_tweets_tab_ui_enabled",
@@ -409,14 +409,12 @@ static NSNumber* FeatureSwitchOverrideValueForKey(NSString* key) {
         return nil;
     }
 
-    // The "Suggested" list in an empty Chat inbox and its "Find friends" row, behind
-    // Twitter's own switches, which Chat reads from its own store (hooked below).
-    if ([key isEqualToString:@"xchat_cold_inbox_suggestions_enabled"] ||
-        [key isEqualToString:@"xchat_cold_inbox_find_friends_enabled"]) {
-        BOOL off = [PFBSettings boolForKey:@"hide_suggested_chats"];
-        if (off) {
+    // How many people an empty Chat inbox suggests, read by Chat from its own store
+    // (hooked below).
+    if ([key isEqualToString:@"xchat_cold_inbox_suggestions_count"]) {
+        if ([PFBSettings boolForKey:@"hide_suggested_chats"]) {
             PFBCOMPAT_ACTION(PFBCompat_hide_suggested_chats, @"suggested chats off");
-            return @NO;
+            return @0;
         }
         PFBCOMPAT_OBSERVE(PFBCompat_hide_suggested_chats, @"read by Twitter");
         return nil;
@@ -872,8 +870,7 @@ static BOOL pfbChatStoreKey(NSString* key) {
     static dispatch_once_t once;
     dispatch_once(&once, ^{
       keys = [NSSet setWithArray:@[
-          @"xchat_cold_inbox_suggestions_enabled", @"xchat_cold_inbox_find_friends_enabled",
-          @"xchat_voice_messages_transcription_enabled",
+          @"xchat_cold_inbox_suggestions_count", @"xchat_voice_messages_transcription_enabled",
           @"xchat_liquid_glass_convo_header_enabled", @"xchat_ask_grok_enabled"
       ]];
     });
@@ -885,6 +882,11 @@ static BOOL pfbChatStoreKey(NSString* key) {
 - (BOOL)boolForKey:(NSString*)key {
     NSNumber* override = pfbChatStoreKey(key) ? FeatureSwitchOverrideValueForKey(key) : nil;
     return override ? override.boolValue : %orig;
+}
+
+- (NSInteger)integerForKey:(NSString*)key defaultValue:(NSInteger)fallback {
+    NSNumber* override = pfbChatStoreKey(key) ? FeatureSwitchOverrideValueForKey(key) : nil;
+    return override ? override.integerValue : %orig;
 }
 
 %end
@@ -1603,22 +1605,20 @@ static BOOL pfbShowsSensitiveTweet(BOOL sensitive) {
 
 %end
 
-// Twitter's box still drawn with the option on: the report gets it once, with the views around it.
-%hook T1StatusSensitiveContentView
+// Twitter's box still due with the option on: the report gets it once, with its view model.
+%hook T1StandardStatusSensitiveContentViewAdapter
 
-- (void)layoutSubviews {
-    %orig;
+- (BOOL)shouldBeVisibleForViewModel:(id)model {
+    BOOL visible = %orig;
     static BOOL noted;
-    UIView* box = (UIView*)self;
-    if (noted || !box.window || ![PFBSettings boolForKey:@"disable_sensitive_tweet_warnings"]) {
-        return;
+    if (!visible || noted || ![PFBSettings boolForKey:@"disable_sensitive_tweet_warnings"]) {
+        return visible;
     }
     noted = YES;
-    NSMutableArray<NSString*>* chain = [NSMutableArray array];
-    for (UIView* node = box.superview; node && chain.count < 6; node = node.superview) {
-        [chain addObject:NSStringFromClass([node class])];
-    }
-    PFBCompatMeasure(@"warnings", [NSString stringWithFormat:@"sensitive box still drawn, in %@", [chain componentsJoinedByString:@" < "]], 3);
+    PFBCompatMeasure(@"warnings", [NSString stringWithFormat:@"sensitive box still due, for %@",
+                                                            model ? NSStringFromClass([model class]) : @"no model"],
+                     3);
+    return visible;
 }
 
 %end

@@ -1144,11 +1144,11 @@ static void tourAskCardSwipe(void) {
     [(id<UIGestureRecognizerDelegate>)player gestureRecognizerShouldBegin:pan];
 }
 
-// Whether the full-screen video may shrink into the bottom player, asked the way
-// closing it would; the question has no side effect.
+// Whether the full-screen video may shrink into the bottom player: the screen passes the
+// question to its player, as before docking; it has no side effect.
 static void tourAskDocking(void) {
     UIViewController* player = tourFindController(tourRootController(), @"T1ImmersiveFullScreenViewController");
-    SEL question = NSSelectorFromString(@"_canDockCurrentVideoToBottomSegment");
+    SEL question = NSSelectorFromString(@"isCurrentCardDockEligible");
     if (![player respondsToSelector:question]) {
         PFBCompatTourLog(@"[tour] video full screen: docking not asked, %@",
                          player ? @"question absent" : @"no full-screen player");

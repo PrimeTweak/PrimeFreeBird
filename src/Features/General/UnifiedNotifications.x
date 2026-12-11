@@ -683,8 +683,7 @@ static void PFBUnifiedInstall(UIViewController* screen) {
         return;
     }
     static Class notificationCell;
-    notificationCell = notificationCell ?: (NSClassFromString(@"T1URTTimelineNotificationCell")
-                                                  ?: NSClassFromString(@"T1TwitterSwift.URTTimelineNotificationCell"));
+    notificationCell = notificationCell ?: NSClassFromString(@"T1TwitterSwift.URTTimelineNotificationCell");
     id model = PFBSearchModelAt(self, indexPath);
     id viewModel = notificationCell && [cell isKindOfClass:notificationCell] ? PFBUnifiedObjectIvar(cell, "viewModel") : nil;
     if (viewModel && model) {

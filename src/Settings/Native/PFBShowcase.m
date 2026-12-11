@@ -338,10 +338,10 @@ static const CGFloat kPFBShowcaseButtonPadding = 16.0;
         border = PFBShowcasePaletteColor(@"primaryOutlinedButtonBorderColor", [UIColor separatorColor]);
     } else if (self.style == PFBShowcaseButtonStyleDestructive) {
         ink = PFBSettingsAlertColor();
-        border = PFBShowcasePaletteColor(@"destructiveOutlinedButtonBorderColor", [UIColor separatorColor]);
+        border = [UIColor separatorColor];
     } else if (self.style == PFBShowcaseButtonStyleFilled) {
         ground = PFBShowcasePaletteColor(@"primaryButtonBackgroundColor", [UIColor labelColor]);
-        ink = PFBShowcasePaletteColor(@"primaryButtonTextColor", [UIColor systemBackgroundColor]);
+        ink = [UIColor systemBackgroundColor];
     }
     self.backgroundColor = ground;
     self.layer.borderWidth = border ? 1.0 : 0.0;

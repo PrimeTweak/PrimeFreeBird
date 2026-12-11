@@ -439,17 +439,6 @@ static BOOL pfbInlineVideoHasSound(UIView* view) {
     %orig;
 }
 
-// Closing a full-screen video and a notification opened over it both ask this
-// before docking; a refusal makes Twitter close the video instead.
-- (BOOL)_canDockCurrentVideoToBottomSegment {
-    if ([PFBSettings boolForKey:@"disable_video_docking"]) {
-        PFBCOMPAT_ACTION(PFBCompat_disable_video_docking, @"docking refused");
-        return NO;
-    }
-    PFBCOMPAT_OBSERVE(PFBCompat_disable_video_docking, @"docking question asked");
-    return %orig;
-}
-
 %end
 
 %hook _TtC14T1TwitterSwift24ImmersivePiPDropZoneView

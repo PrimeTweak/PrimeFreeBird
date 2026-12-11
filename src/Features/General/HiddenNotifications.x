@@ -1614,13 +1614,9 @@ static void PFBNotifMaskHiddenCell(UITableViewCell* cell) {
     }
 }
 
-// The cell's dismiss button: Twitter's getter where the cell has one, else the button kept in
-// the Swift cell's lazy field, taken only when it is wired to the cell's dismiss action.
+// The cell's dismiss button, kept in the cell's lazy field, taken only when it is wired to
+// the cell's dismiss action.
 static UIView* PFBNotifDismissButton(UIView* cell) {
-    id found = PFBNotifAsk(cell, NSSelectorFromString(@"dismissButton"));
-    if ([found isKindOfClass:[UIView class]]) {
-        return found;
-    }
     Ivar field = class_getInstanceVariable(object_getClass(cell), "$__lazy_storage_$_dismissButton");
     id button = field ? object_getIvar(cell, field) : nil;
     if (![button isKindOfClass:[UIControl class]]) {
@@ -1729,28 +1725,7 @@ static BOOL PFBNotifDismissTapped(UITableViewCell* cell) {
     return handled;
 }
 
-%hook T1URTTimelineNotificationCell
-
-- (void)setAlpha:(CGFloat)alpha {
-    BOOL masked = objc_getAssociatedObject(self, kPFBNotifMaskedKey) != nil;
-    %orig(masked ? 0.0 : alpha);
-}
-
-- (void)layoutSubviews {
-    %orig;
-    PFBNotifLayoutCell((UITableViewCell*)self);
-}
-
-- (void)dismissButtonWasTapped {
-    // %orig stays out of the function's @try block: either the hide ran, or Twitter's action runs.
-    if (!PFBNotifDismissTapped((UITableViewCell*)self)) {
-        %orig;
-    }
-}
-
-%end
-
-// From Twitter 12.51 the cell is a Swift class with the same three methods.
+// The notification cell, a Swift class in Twitter 12.51.
 %hook _TtC14T1TwitterSwift27URTTimelineNotificationCell
 
 - (void)setAlpha:(CGFloat)alpha {
@@ -1764,6 +1739,7 @@ static BOOL PFBNotifDismissTapped(UITableViewCell* cell) {
 }
 
 - (void)dismissButtonWasTapped {
+    // %orig stays out of the function's @try block: either the hide ran, or Twitter's action runs.
     if (!PFBNotifDismissTapped((UITableViewCell*)self)) {
         %orig;
     }
