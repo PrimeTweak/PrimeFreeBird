@@ -582,32 +582,42 @@ void PFBGlassTabBarStart(void) {
 
 // MARK: - Bottom fade
 
-// Twitter's Liquid Glass tuning, reached by its exported addressor: since 12.44 the tab bar's glass
-// takes a 25 % tint in both themes, at 0x48 and 0x50 of it; 12.42.1 had none.
-static const ptrdiff_t kPFBGlassTabBarTintOffset = 0x48;
-static const double kPFBGlassTwitterBarTint = 0.25;
+// Twitter's Liquid Glass tuning, reached by its exported addressor. Since 12.44 the tab bar's glass
+// takes a tint in both themes (25 % in 12.44, 20 % in 12.51), followed by frost radius 0 and
+// saturation 1 in both themes and edge blur 6: that run of values finds it wherever it sits.
+static const NSUInteger kPFBGlassTuningScanCount = 21;
+// Twitter's own tint for the tab bar and where it sits, read before anything is written.
+static double gPFBGlassTwitterBarTint;
+static ptrdiff_t gPFBGlassTintOffset;
 
-// The tab bar's tint, light then dark; NULL unless the values after it are 12.44's: frost radius 0
-// and saturation 1 in both themes, edge blur 6, edge tint 1, pill blur 2.
+// The tab bar's tint, light then dark; NULL when no run of values matches.
 static double* PFBGlassTabBarTint(void) {
     static double* tint;
     static dispatch_once_t once;
     dispatch_once(&once, ^{
       void* (*shared)(void) = (void* (*)(void))dlsym(RTLD_DEFAULT, "$s11XNavigation17LiquidGlassTuningV6sharedACvau");
-      double* base = shared ? (double*)((uint8_t*)shared() + kPFBGlassTabBarTintOffset) : NULL;
-      if (!base) {
+      double* tuning = shared ? (double*)shared() : NULL;
+      if (!tuning) {
           PFBCompatMeasure(@"bottom fade", @"Twitter's glass tuning not found", 2);
           return;
       }
-      BOOL matches = base[2] == 0.0 && base[3] == 0.0 && base[4] == 1.0 && base[5] == 1.0 && base[6] == 6.0 &&
-                     base[7] == 1.0 && base[8] == 2.0;
-      tint = matches ? base : NULL;
-      if (!matches) {
+      for (NSUInteger i = 0; i < kPFBGlassTuningScanCount && !tint; i++) {
+          double* run = tuning + i;
+          if (run[0] > 0.0 && run[0] < 1.0 && run[1] == run[0] && run[2] == 0.0 && run[3] == 0.0 && run[4] == 1.0 &&
+              run[5] == 1.0 && run[6] == 6.0) {
+              tint = run;
+              gPFBGlassTwitterBarTint = run[0];
+              gPFBGlassTintOffset = (ptrdiff_t)(i * sizeof(double));
+          }
+      }
+      if (!tint) {
+          NSMutableArray<NSString*>* values = [NSMutableArray array];
+          for (NSUInteger i = 0; i < kPFBGlassTuningScanCount + 6; i++) {
+              [values addObject:[NSString stringWithFormat:@"%g", tuning[i]]];
+          }
           PFBCompatMeasure(@"bottom fade",
-                           [NSString stringWithFormat:@"tab bar tuning moved: tint %.2f/%.2f, frost %.1f/%.1f, saturation "
-                                                      @"%.2f/%.2f, edge blur %.1f, edge tint %.2f, pill blur %.1f",
-                                                      base[0], base[1], base[2], base[3], base[4], base[5], base[6], base[7],
-                                                      base[8]],
+                           [NSString stringWithFormat:@"tab bar tint not found in Twitter's glass tuning: %@",
+                                                      [values componentsJoinedByString:@" "]],
                            2);
       }
     });
@@ -635,7 +645,7 @@ static UIView* PFBGlassBarGlass(void) {
 }
 
 // With Bottom fade on, the tab bar's glass gets 12.42.1's untinted glass at its next layout, so a
-// change of the option shows without a relaunch; turned back off, Twitter's 25 % of the background.
+// change of the option shows without a relaunch; turned back off, Twitter's own tint of the background.
 static const void* kPFBGlassBarClearedKey = &kPFBGlassBarClearedKey;
 
 static void PFBGlassTintBarGlass(UIView* glass) {
@@ -651,7 +661,7 @@ static void PFBGlassTintBarGlass(UIView* glass) {
     if (![node isKindOfClass:gPFBGlassBarClass] || show == cleared) {
         return;
     }
-    UIColor* tint = [[PFBPalette currentBackgroundColor] colorWithAlphaComponent:show ? 0.0 : kPFBGlassTwitterBarTint];
+    UIColor* tint = [[PFBPalette currentBackgroundColor] colorWithAlphaComponent:show ? 0.0 : gPFBGlassTwitterBarTint];
     ((void (*)(id, SEL, UIColor*, UIColor*))objc_msgSend)(glass, @selector(setClearTint:scrimColor:), tint, [UIColor clearColor]);
     objc_setAssociatedObject(glass, kPFBGlassBarClearedKey, show ? @YES : nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     if (show) {
@@ -659,7 +669,7 @@ static void PFBGlassTintBarGlass(UIView* glass) {
     }
 }
 
-// Bottom fade gives the bar 12.42.1's look, no tint; off, Twitter's 25 % comes back. Only those
+// Bottom fade gives the bar 12.42.1's look, no tint; off, Twitter's own tint comes back. Only those
 // two values are ever written.
 static void PFBGlassApplyBarTint(void) {
     double* tint = PFBGlassTabBarTint();
@@ -668,16 +678,18 @@ static void PFBGlassApplyBarTint(void) {
     }
     PFBCompatReach(PFBCompatPath_bottom_fade);
     BOOL show = [PFBSettings boolForKey:@"show_bottom_fade"];
-    double wanted = show ? 0.0 : kPFBGlassTwitterBarTint;
+    double wanted = show ? 0.0 : gPFBGlassTwitterBarTint;
     for (NSUInteger i = 0; i < 2; i++) {
-        if (tint[i] != wanted && (tint[i] == 0.0 || tint[i] == kPFBGlassTwitterBarTint)) {
+        if (tint[i] != wanted && (tint[i] == 0.0 || tint[i] == gPFBGlassTwitterBarTint)) {
             tint[i] = wanted;
         }
     }
     if (show) {
-        PFBCOMPAT_ACTION(PFBCompat_show_bottom_fade, @"bottom bar tint removed");
+        PFBCOMPAT_ACTION(PFBCompat_show_bottom_fade, @"bottom bar tint removed, Twitter's %.0f %% at 0x%lx",
+                         gPFBGlassTwitterBarTint * 100, (long)gPFBGlassTintOffset);
     } else {
-        PFBCOMPAT_OBSERVE(PFBCompat_show_bottom_fade, @"bottom bar tint found");
+        PFBCOMPAT_OBSERVE(PFBCompat_show_bottom_fade, @"bottom bar tint found, %.0f %% at 0x%lx",
+                          gPFBGlassTwitterBarTint * 100, (long)gPFBGlassTintOffset);
     }
 }
 
