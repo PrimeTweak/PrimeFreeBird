@@ -503,7 +503,7 @@ static void showReplySent(NSString* statusID) {
 
     // Compose page: hide the promo banners and report the compose box once it is ready
     // (focus follows natively). The box is pinned to the bottom only with the keyboard
-    // down; while typing it scrolls with the tweet, since pinning a focused field floats it.
+    // down; while typing it scrolls with the Tweet, since pinning a focused field floats it.
     [webView evaluateJavaScript:ReplyStyleScript completionHandler:nil];
     [webView evaluateJavaScript:ReplyTapDismissScript completionHandler:nil];
     [webView evaluateJavaScript:ReplyBarPinScript completionHandler:nil];

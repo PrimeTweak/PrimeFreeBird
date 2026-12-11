@@ -1877,7 +1877,7 @@ static NSArray* orderedTabEntries(NSArray* entries) {
 
 %end
 
-// MARK: - Keep tab bar visible
+// MARK: - Always visible
 
 %hook T1TabBarViewController
 

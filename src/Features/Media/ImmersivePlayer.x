@@ -1,10 +1,10 @@
-// Full-screen video: tap to pause, minimal bar, timestamp, no docking, no auto-scroll.
+// Full-screen video: Clean video player, Elapsed time, Disable mini player and Disable auto-scroll.
 
 #import "Debug/PFBDebugger.h"
 #import "Support/HookHelpers.h"
 #import "Support/TwitterChirpFont.h"
 
-// MARK: - Immersive Player Timestamp
+// MARK: - Elapsed time
 
 // The label's mode lives in progressLabelMode, a single byte that starts on the
 // countdown and flips with a tap. The tap handler is not exposed to the runtime,
@@ -414,11 +414,11 @@ static BOOL pfbInlineVideoHasSound(UIView* view) {
 
 %end
 
-// MARK: - Disable video docking
+// MARK: - Disable mini player
 
-// Docking shrinks a full-screen video into the bottom player. The drop zone, the
-// eligibility check and the full-screen controller's can-dock question lead there;
-// refusing all three leaves swipe-to-dismiss and closing working normally.
+// Docking shrinks a full-screen video into the bottom player. The drop zone and the
+// eligibility check Twitter asks during a swipe down lead there; refusing both leaves
+// swipe-to-dismiss and closing working normally.
 
 // The full-screen controller also bounds the sound guards above: they hold from its
 // first card until it starts to leave, and again when a swipe to close is canceled.
@@ -464,7 +464,7 @@ static BOOL pfbInlineVideoHasSound(UIView* view) {
 
 %end
 
-// MARK: - Disable Immersive Feed Scrolling
+// MARK: - Disable auto-scroll
 
 // The card pan drives vertical paging between videos; blocking it lets the
 // swipe-down dismiss gesture take over. Twitter keeps it in a Swift lazy var,
@@ -499,7 +499,7 @@ static BOOL isImmersiveCardPan(id viewController,
 
 %end
 
-// MARK: - Tap to pause
+// MARK: - Clean video player
 
 // A tap toggles playback and the bar follows the state: paused shows the full
 // controls, playing keeps the progress line. The bar's presence is its state, and

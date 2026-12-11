@@ -8,9 +8,9 @@ static UIImage* PFBDownloadGlyph(void) {
                               [UIImage systemImageNamed:@"arrow.down.circle"]);
 }
 
-// MARK: - DM video download
+// MARK: - Chat video download
 
-// DM media messages (ChatConversation.MessageAttachmentView) host a shared media
+// Chat media messages (ChatConversation.MessageAttachmentView) host a shared media
 // view exposing its models through -inlineMediaInfos; the entities are collected
 // from whichever descendant carries them.
 static NSArray* DMVideoEntities(UIView* attachmentView) {
@@ -258,7 +258,7 @@ static const void* kPFBVoiceInteractionKey = &kPFBVoiceInteractionKey;
 }
 %end
 
-// MARK: - Upload custom voice
+// MARK: - Voice note from a video
 
 // The video is copied into the tweak's folder first and only then swapped in for the
 // recording, so a failed copy leaves the recording as it was.

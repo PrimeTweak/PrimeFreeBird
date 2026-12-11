@@ -8,7 +8,7 @@ extern char PFBConfirmGlyphTag;
 extern NSInteger PFBThemeScreenCount;
 extern BOOL PFBAccentIsActive(void);
 
-// MARK: - Restore Twitter terminology
+// MARK: - Twitter wording
 
 // Word replacements come from the bundle's RenameWords.strings, per language, with no
 // fallback to English rules.
@@ -304,7 +304,7 @@ static BOOL PFBTextViewHoldsOwnWords(UIView* view) {
 }
 %end
 
-// MARK: - Label the "new posts" refresh pill
+// MARK: - New Tweets pill text
 
 // The facepile pill variant hardcodes blank text. The label is shipped in the app's
 // terminology and routed through the rename pipeline, so it converts per-language.
@@ -1216,8 +1216,6 @@ static void PFBGlassWatchHost(UIView* host) {
     objc_setAssociatedObject(view, kPFBGlassMorphKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     view.hidden = YES;
     PFBCOMPAT_ACTION(PFBCompat_restore_tweet_button, @"glass Tweet button morph hidden");
-    // Which buttons the morph played on, so a use of it beyond Chat's shows in the sheet.
-    PFBCompatMeasure(@"glass Tweet button morph", [NSString stringWithFormat:@"hidden on \"%@\"", PFBGlassButtonLabel(host)], 6);
 }
 
 - (void)setHidden:(BOOL)hidden {

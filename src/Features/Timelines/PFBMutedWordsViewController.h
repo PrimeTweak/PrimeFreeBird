@@ -5,7 +5,7 @@
 @interface PFBMutedWordsViewController : UITableViewController
 
 // Compact mode drops the Options section and sizes itself for a popover, so
-// the quick-access button on the timeline shows the same add/remove controls
+// the Filters button in Home's top bar shows the same add/remove controls
 // without a second implementation.
 - (instancetype)initCompact;
 

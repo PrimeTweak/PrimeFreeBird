@@ -252,7 +252,7 @@ static NSNumber* FeatureSwitchOverrideValueForKey(NSString* key) {
         return nil;
     }
 
-    // Edit tweet
+    // Edit Tweet
     if ([key isEqualToString:@"edit_tweet_ga_composition_enabled"] ||
         [key isEqualToString:@"edit_tweet_pdp_dialog_enabled"]) {
         PFBCOMPAT_ACTION(PFBCompat_edit_tweet, @"edit allowed");
@@ -352,8 +352,8 @@ static NSNumber* FeatureSwitchOverrideValueForKey(NSString* key) {
         return nil;
     }
 
-    // Grok analyze: every tweet-side show decision gates on this backend switch
-    // before consulting the per-tweet flag.
+    // Grok analyze: every show decision on a Tweet gates on this backend switch
+    // before reading the Tweet's own flag.
     if ([key isEqualToString:
                  @"grok_ios_author_view_analyze_button_via_backend_enabled"]) {
         if ([PFBSettings boolForKey:@"hide_grok_analyze"]) {
@@ -421,7 +421,7 @@ static NSNumber* FeatureSwitchOverrideValueForKey(NSString* key) {
     }
 
     // Which tab Home opens on: the choice natively survives 12 hours, then a new
-    // session snaps back to For You. Answering NO removes the expiry; off, nothing
+    // session snaps back to For you. Answering NO removes the expiry; off, nothing
     // is answered and the native rule applies.
     if ([key isEqualToString:@"home_timeline_non_sticky_tab_on_new_session_enabled"]) {
         if ([PFBSettings boolForKey:@"force_following_tab"]) {
@@ -479,7 +479,7 @@ static NSNumber* FeatureSwitchOverrideValueForKey(NSString* key) {
         return @NO;
     }
 
-    // Conversation / tweet detail: the sort control stays, so a conversation's order can
+    // A Tweet's page: the sort control stays, so a conversation's order can
     // change from the one Sort replies opened it in.
     if ([key isEqualToString:@"reply_sorting_enabled"]) {
         return @YES;
@@ -988,7 +988,7 @@ static BOOL pfbChatStoreKey(NSString* key) {
 
 %end
 
-// MARK: - High quality images
+// MARK: - Full-resolution photos
 
 // Whether auto_highest_load is on. The Compatibility sheet counts an action when it
 // is, and notes the read when it is not.
@@ -1433,7 +1433,7 @@ static NSArray* PFBDashPanelIDs(NSArray* panelIDs) {
 @end
 
 // Twitter's native glass navigation answers the drawer itself. Its list also gives the
-// Customize tabs editor Twitter's panels; the glass bar is built from Twitter's own tab
+// tab editor Twitter's panels; the glass bar is built from Twitter's own tab
 // settings, not from this list.
 %hook _TtC14T1TwitterSwift20XTabbedAppNavigation
 
@@ -1745,7 +1745,7 @@ static void pfbScheduleBlurReveal(UIView* blur) {
 
 %end
 
-// MARK: - Video upload quality
+// MARK: - Full HD video uploads
 
 // Full-HD uploads are gated by three getters on two classes; answering yes to all
 // three lets the composer send 1080p instead of the compressed default.

@@ -583,8 +583,8 @@ void PFBGlassTabBarStart(void) {
 // MARK: - Bottom fade
 
 // Twitter's Liquid Glass tuning, reached by its exported addressor. Since 12.44 the tab bar's glass
-// takes a tint in both themes (25 % in 12.44, 20 % in 12.51), followed by frost radius 0 and
-// saturation 1 in both themes and edge blur 6: that run of values finds it wherever it sits.
+// takes a 25 % tint in both themes, followed by frost radius 0 and saturation 1 in both themes and
+// edge blur 6: that run of values finds it wherever it sits.
 static const NSUInteger kPFBGlassTuningScanCount = 21;
 // Twitter's own tint for the tab bar and where it sits, read before anything is written.
 static double gPFBGlassTwitterBarTint;

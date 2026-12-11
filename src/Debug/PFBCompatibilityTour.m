@@ -1130,33 +1130,6 @@ static void tourShowTwitterSettings(void) {
     }
 }
 
-// The full-screen player's card swipe, asked the question UIKit asks as a swipe starts.
-static void tourAskCardSwipe(void) {
-    UIViewController* player = tourFindController(tourRootController(), @"T1ImmersiveViewController");
-    Class cls = [player class];
-    Ivar ivar = cls ? class_getInstanceVariable(cls, "$__lazy_storage_$_panRecognizer") : NULL;
-    id pan = ivar ? object_getIvar(player, ivar) : nil;
-    if (![pan isKindOfClass:[UIGestureRecognizer class]] ||
-        ![player respondsToSelector:@selector(gestureRecognizerShouldBegin:)]) {
-        PFBCompatTourLog(@"[tour] video full screen: card swipe %@", player ? @"not found" : @"no full-screen player");
-        return;
-    }
-    [(id<UIGestureRecognizerDelegate>)player gestureRecognizerShouldBegin:pan];
-}
-
-// Whether the full-screen video may shrink into the bottom player: the screen passes the
-// question to its player, as before docking; it has no side effect.
-static void tourAskDocking(void) {
-    UIViewController* player = tourFindController(tourRootController(), @"T1ImmersiveFullScreenViewController");
-    SEL question = NSSelectorFromString(@"isCurrentCardDockEligible");
-    if (![player respondsToSelector:question]) {
-        PFBCompatTourLog(@"[tour] video full screen: docking not asked, %@",
-                         player ? @"question absent" : @"no full-screen player");
-        return;
-    }
-    ((BOOL (*)(id, SEL))objc_msgSend)(player, question);
-}
-
 // The handle of the first author on Home who is not the account itself.
 static NSString* tourAuthorHandle(void) {
     id account = tourGetter(UIApplication.sharedApplication.delegate, @"_t1_currentAccount");
@@ -1368,10 +1341,9 @@ static NSString* tourInboxRowButton(UIView* cell) {
     return title;
 }
 
-// What an inbox row is, or nil for a conversation. An empty inbox fills with Twitter's rows
-// for suggested accounts ("Chat"), finding friends ("Sync", which asks for the contacts) and
-// invites; a conversation row has a button only for a call to join. A button with no
-// readable title leaves its row unknown.
+// What an inbox row is, or nil for a conversation. An empty inbox shows Twitter's rows of
+// suggested accounts ("Chat"), friends to find ("Sync", which asks for the contacts) and
+// invites; a conversation row has a button only to join a call, and one without words is unknown.
 static NSString* tourInboxRowKind(UIView* cell) {
     Class conversation = NSClassFromString(@"_TtC20ChatConversationList24ConversationListItemCell");
     if (!conversation) {
@@ -1633,7 +1605,7 @@ static BOOL tourFocusSearchField(void) {
     return YES;
 }
 
-// Twitter's tab editor, opened the way Customize tabs opens it, in a stack of its own.
+// Twitter's tab editor, opened the way the Navigation row opens it, in a stack of its own.
 static void tourShowTabEditor(void) {
     UIViewController* editor = [PFBCustomTabBarUtility editorForAccount:nil];
     if (!editor) {
@@ -2614,24 +2586,14 @@ static NSArray<NSDictionary*>* tourAllSteps(void) {
            })];
     __block __weak UIView* video = nil;
     __block BOOL doubleTapRead = NO;
-    __block NSInteger playerLooks = 0;
     [steps addObject:tourStep(@"video full screen", tourText(@"TOUR_STEP_VIDEO_FULL_SCREEN"), home, ^{
              doubleTapRead = NO;
-             playerLooks = 0;
              video = tourOpenVideo();
            }, ^BOOL(UIViewController* before, UIViewController* after) {
              BOOL open = tourRootController().presentedViewController != nil ||
                          [tourScreenName(after) containsString:@"Immersive"];
              if (open && !doubleTapRead) {
                  doubleTapRead = tourCheckDoubleTapLike();
-             }
-             if (open && ++playerLooks == 5) {
-                 tourAttempt(@"video full screen", @"asking the card swipe", ^{
-                   tourAskCardSwipe();
-                 });
-                 tourAttempt(@"video full screen", @"asking about docking", ^{
-                   tourAskDocking();
-                 });
              }
              return open;
            }, ^{
@@ -2893,7 +2855,7 @@ static NSArray<NSDictionary*>* tourAllSteps(void) {
            }, nil, ^{
              tourPopToRoot();
            }))];
-    // Twitter's tab editor, opened the way Customize tabs opens it.
+    // Twitter's tab editor, opened the way the Navigation row opens it.
     [steps addObject:tourStep(@"tab editor", tourText(@"TOUR_STEP_TAB_EDITOR"), root, ^{
              tourShowTabEditor();
            }, ^BOOL(UIViewController* before, UIViewController* after) {

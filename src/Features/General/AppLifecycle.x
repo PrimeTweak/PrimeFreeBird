@@ -481,7 +481,7 @@ static void PFBNativeGlassSettle(void);
 
 %end
 
-// MARK: - Restore Launch Animation
+// MARK: - Classic launch screen
 
 // The launch animation reveals the app through a growing X-shaped mask
 // (revealMaskLayer / holePathInView); detach it so the logo zoom is kept but

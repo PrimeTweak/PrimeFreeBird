@@ -221,10 +221,10 @@ typedef NS_ENUM(NSInteger, PFBRetweetsChoice) {
 };
 
 // Text filled in after a lookup, such as a plural format, in Twitter's terminology when
-// Restore Twitter terminology is on (Branding.x).
+// Twitter wording is on (Branding.x).
 NSString* PFBTwitterTerminology(NSString* text);
 
-// Brackets a read of the real verified flags, which Hide blue verified otherwise answers
+// Brackets a read of the real verified flags, which Hide paid checkmarks otherwise answers
 // NO for (HideUI.x).
 void PFBBeginRawVerifiedRead(void);
 void PFBEndRawVerifiedRead(void);

@@ -21,7 +21,7 @@ static void ShowConfirmation(PFBCompatOption option, NSString* detail, NSString*
     });
 }
 
-// MARK: - Tweet confirm
+// MARK: - Confirm Tweets
 
 // The compose screen's send paths funnel through this. Some callers send no argument,
 // so the button register can hold garbage and must not be retained.
@@ -55,7 +55,7 @@ static void ShowConfirmation(PFBCompatOption option, NSString* detail, NSString*
 
 %end
 
-// MARK: - Follow confirm
+// MARK: - Confirm follows
 
 // The profile page uses this button, and it also drives unfollow, which Twitter
 // confirms on its own. Only a tap that will follow (state 0 = not following) is
@@ -92,7 +92,7 @@ static void ShowConfirmation(PFBCompatOption option, NSString* detail, NSString*
 
 %end
 
-// MARK: - Like confirm
+// MARK: - Confirm likes
 
 // A BOOL getter's value, read only when the object answers it with a BOOL; NO when it
 // cannot be read.
@@ -174,7 +174,7 @@ static void PFBNoteDoubleTapLikedState(UIView* plugin) {
 
 %end
 
-// MARK: - Undo tweet
+// MARK: - Undo Tweet
 
 // A timeout of 0 disables undo; any positive value is the delay in seconds.
 static BOOL UndoTweetEnabled(void) {

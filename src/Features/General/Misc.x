@@ -305,7 +305,7 @@ static NSURL* PFBTcoExpansionIn(id model, NSURL* url) {
 
 %end
 
-// MARK: - Disable RTL
+// MARK: - Left-to-right text
 
 // CoreText picks direction from the first strong directional character, so the render
 // input's paragraph style is set to left to right.
@@ -702,7 +702,7 @@ static NSURL* PFBOpenedURL(NSURL* url) {
 
 %end
 
-// MARK: - Disable screenshot detection
+// MARK: - Clean screenshots
 
 static BOOL PFBScreenshotSuppressed(void) {
     return [PFBSettings boolForKey:@"no_screenshot_detection"];

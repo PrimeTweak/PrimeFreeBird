@@ -2,7 +2,7 @@
 
 #import "Support/HookHelpers.h"
 
-// MARK: - Hide Blue verified checkmark
+// MARK: - Hide paid checkmarks
 
 // Raised while Hide verified Tweets reads the real flags, which the hooks below would
 // otherwise answer NO for. Main thread, like the timelines it filters.
@@ -95,7 +95,7 @@ static BOOL PFBVerifiedValue(id value) {
 
 %end
 
-// MARK: - No search history
+// MARK: - Disable search history
 
 // Every recent-search write funnels through _tse_setRecentSearch: and every
 // read through recentSearches, recentQueriesAndUserIDs included (it starts
@@ -122,7 +122,7 @@ static BOOL PFBVerifiedValue(id value) {
 
 %end
 
-// MARK: - Hide trending content on the Explore tab
+// MARK: - Hide all tabs
 
 // Trending content lives in the child URT chrome view controller, whose property
 // has no ObjC getter, so it is found among the children. The page tab strip
@@ -177,7 +177,7 @@ static char kPFBExploreContentHiddenKey;
 
 %end
 
-// MARK: - No Subscribe button
+// MARK: - Hide Subscribe button
 
 // Every Subscribe surface shows only when the relationship's eligible state is 1,
 // so reporting 2 keeps the plain Follow button everywhere. An actively
@@ -202,11 +202,10 @@ static char kPFBExploreContentHiddenKey;
 
 %end
 
-// MARK: - Hide Follow button on Tweets
+// MARK: - Hide Follow button, Hide Message button
 
-// The conversation focal tweet and the immersive player both render their
-// author row through TTAStatusAuthorView, so forcing the flag here covers every
-// surface.
+// The conversation's focal Tweet and the full-screen player both draw their author
+// row through TTAStatusAuthorView, so the answers given here cover every surface.
 
 static char kPFBMessageButtonHiddenKey;
 

@@ -68,7 +68,7 @@
 }
 
 // Empty state: the text stands alone, with air above and below, using the
-// dimensions of the Hide thread screen. With rows, everything returns to the
+// dimensions of the hidden conversations list. With rows, everything returns to the
 // normal two-line layout.
 - (void)applyEmptyLayout:(BOOL)empty {
     if (!self.snippetBottom) {

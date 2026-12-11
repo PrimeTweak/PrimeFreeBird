@@ -1070,19 +1070,6 @@ static void PFBNotifReadChatEmpty(UIView* empty) {
     }
     gPFBChatEmptyLayout = layout;
     [[NSUserDefaults standardUserDefaults] setObject:layout forKey:kPFBChatEmptyLayoutKey];
-    UIFont* titleKept = PFBNotifFontFromParts(layout[@"titleFont"], nil);
-    UIFont* bodyKept = PFBNotifFontFromParts(layout[@"bodyFont"], nil);
-    PFBCompatMeasure(@"hidden notifications",
-                     [NSString stringWithFormat:@"Chat's empty state read: glyph %.1fx%.1f (image %.0fx%.0f, mode %ld%@), title %@ %@ %.1f "
-                                                @"(kept as %@ %.1f), body %@ %@ %.1f (kept as %@ %.1f), from the screen's middle: glyph %.1f, "
-                                                @"title baseline %.1f, line %.1f under it, wrap %.1f",
-                                                CGRectGetWidth(box), CGRectGetHeight(box), glyph.image.size.width,
-                                                glyph.image.size.height, (long)glyph.contentMode, template ? @", template" : @"",
-                                                NSStringFromClass(title.class), titleFont.fontName, titleFont.pointSize, titleKept.fontName ?: @"none",
-                                                titleKept.pointSize, NSStringFromClass(body.class), bodyFont.fontName, bodyFont.pointSize,
-                                                bodyKept.fontName ?: @"none", bodyKept.pointSize, CGRectGetMidY(box) - middle, titleBase - middle,
-                                                bodyBase - titleLast, wrap],
-                     6);
 }
 
 %hook _TtC6ChatUI18ChatEmptyStateView
@@ -1364,7 +1351,7 @@ reconfigureItemIdentifiers:(id)identifiers
 
 %end
 
-// MARK: - Quick access, the pattern shared with muted words
+// MARK: - Hidden list popover, built as the Filters one
 
 // Presents the hidden list as a popover from the eye, which the
 // T1TabNavigationController hook below places on the notifications screen.

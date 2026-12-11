@@ -180,13 +180,10 @@ static void PFBLookUpStreamSizes(NSURL* url, BOOL hasMP4,
             PFBCompatTourLog(@"[dlvideo] dry run: no playable variant read");
             return;
         }
-        double duration = [media.videoInfo respondsToSelector:@selector(duration)] ? media.videoInfo.duration : 0;
         NSString* found = mp4URLs.count
-                              ? [NSString stringWithFormat:@"best of %lu MP4s: %@, duration %.1f (dry run)",
-                                                           (unsigned long)mp4URLs.count,
-                                                           [PFBManager getVideoQuality:PFBLargestVideo(mp4URLs).absoluteString],
-                                                           duration]
-                              : [NSString stringWithFormat:@"HLS only, no MP4, duration %.1f (dry run)", duration];
+                              ? [NSString stringWithFormat:@"best of %lu MP4s: %@ (dry run)", (unsigned long)mp4URLs.count,
+                                                           [PFBManager getVideoQuality:PFBLargestVideo(mp4URLs).absoluteString]]
+                              : @"HLS only, no MP4 (dry run)";
         PFBCOMPAT_OBSERVE(PFBCompat_download_highest_quality, @"%@", found);
         PFBCOMPAT_OBSERVE(PFBCompat_direct_save, @"download path read (dry run)");
         return;

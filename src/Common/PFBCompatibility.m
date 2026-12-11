@@ -1760,9 +1760,6 @@ static const PFBCompatName kNames[] = {
     {PFBCompatOptionCount, "Debug/PFBCompatibilityTour.m", "showSettings"},
     {PFBCompatOptionCount, "Debug/PFBCompatibilityTour.m", "T1ProfileHeaderViewController"},
     {PFBCompatOptionCount, "Debug/PFBCompatibilityTour.m", "profileMoreActionsBaseActionItemsWithSender:"},
-    {PFBCompatOptionCount, "Debug/PFBCompatibilityTour.m", "T1ImmersiveViewController"},
-    {PFBCompatOptionCount, "Debug/PFBCompatibilityTour.m", "T1ImmersiveFullScreenViewController"},
-    {PFBCompatOptionCount, "Debug/PFBCompatibilityTour.m", "isCurrentCardDockEligible"},
     {PFBCompatOptionCount, "Debug/PFBCompatibilityTour.m", "T1UnifiedCardView"},
     {PFBCompatOptionCount, "Debug/PFBCompatibilityTour.m", "TAEColorSettings"},
     {PFBCompatOptionCount, "Debug/PFBCompatibilityTour.m", "sharedSettings"},
@@ -4179,7 +4176,7 @@ static BOOL optionEnabled(const PFBCompatMeta* meta) {
             return PFBThemedTabBarWanted();
         case PFBCompat_color_twitter_icon_in_top_bar:
             return PFBTintedLogoWanted();
-        // Videos keep their sound off as long as tap to pause starts them muted.
+        // Videos keep their sound off as long as Clean video player starts them muted.
         case PFBCompat_no_auto_unmute:
             return [PFBSettings boolForKey:@"tap_to_pause"] && [PFBSettings boolForKey:@"video_starts_muted"];
         case PFBCompat_dark_mode_style:

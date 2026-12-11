@@ -113,7 +113,7 @@
     [cell applyEmptyLayout:NO];
 
     if (!self.rows.count) {
-        // Dimensions of the Hide thread screen: the row label at Chirp 16.5,
+        // Dimensions of the hidden conversations list: the row label at Chirp 16.5,
         // in full secondary color rather than reduced opacity, centered.
         cell.snippet.text =
             [[PFBBundle sharedBundle] localizedStringForKey:@"HIDDEN_NOTIFS_EXAMPLE"];
@@ -166,7 +166,7 @@
 // MARK: - the pinned bar (count + clear all)
 
 // A subview of the table constrained to its frameLayoutGuide, the same construction
-// as Quick access: it stays put, and no gesture on the rows can reach it. A table
+// as the Filters popover: it stays put, and no gesture on the rows can reach it. A table
 // footer would scroll with the list.
 
 static const CGFloat kPFBNotifBarHeight = 57.0;

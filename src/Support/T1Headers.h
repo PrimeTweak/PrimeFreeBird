@@ -6,7 +6,7 @@
 #import <WebKit/WebKit.h>
 #import "Support/TFNHeaders.h"
 
-// The "new posts" pill shown at the top of the timeline
+// The New Tweets pill at the top of the timeline.
 @interface TUIUpdateIndicator : UIViewController
 @property (nonatomic, strong) TFNPillControl* pillControl;
 @end
@@ -135,7 +135,7 @@
 
 @class PFBDownloadInlineButton;
 
-// DM media message container (ChatConversation.MessageAttachmentView).
+// Chat media message container (ChatConversation.MessageAttachmentView).
 @interface _TtC16ChatConversation21MessageAttachmentView : UIView
 @property (nonatomic, strong) UIContextMenuInteraction* pfbDownloadMenuInteraction;
 @property (nonatomic, strong) PFBDownloadInlineButton* pfbDownloadHandler;

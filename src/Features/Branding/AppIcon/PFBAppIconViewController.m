@@ -95,7 +95,7 @@ static UIImage* AppIconThumbnail(PFBAppIconItem* item, UITraitCollection* tc) {
 @property (nonatomic, strong) UIActivityIndicatorView* loadingIndicator;
 @end
 
-// The icon's widest, 109 pt on Twitter's Premium page.
+// The icon's widest, about the 109 pt of Twitter's Premium page.
 static const CGFloat kAppIconMaxWidth = 110.0;
 static const CGFloat kAppIconSideInset = 18.0;
 

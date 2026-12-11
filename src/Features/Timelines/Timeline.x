@@ -108,7 +108,7 @@ static void SyncHomeAddTabButton(id container, BOOL hidden) {
 
 %end
 
-// MARK: - Force tweet images to full frame
+// MARK: - Uncropped photos
 
 %hook T1StandardStatusAttachmentViewAdapter
 
@@ -653,7 +653,7 @@ static BOOL ItemIsBookmarked(id viewModel) {
 }
 
 // Set when a reply is only on the feed because a followed account replied to
-// someone else's tweet.
+// someone else's Tweet.
 static BOOL ItemIsReplyWithSocialContext(id viewModel) {
     return ItemRespondsAndInvokesBOOL(viewModel, @selector(isReplyAndShouldShowSocialContext));
 }
@@ -662,7 +662,7 @@ static BOOL ItemIsConversationThreadReply(id viewModel) {
     return [ItemEntryID(viewModel) containsString:@"conversationthread"];
 }
 
-// The tweet's author and who it's directly replying to, for recognizing an
+// The Tweet's author and who it's directly replying to, for recognizing an
 // exchange between the thread's own author and a verified user. Real user IDs
 // are never 0, so that doubles as "unknown/unsupported".
 static long long ItemRepresentedFromUserID(id viewModel) {
@@ -695,7 +695,7 @@ static BOOL PFBShouldHideVerifiedItem(id viewModel, BOOL inConversation,
         return NO;
     }
 
-    // The real flag: Hide blue verified answers NO for it everywhere else.
+    // The real flag: Hide paid checkmarks answers NO for it everywhere else.
     PFBBeginRawVerifiedRead();
     BOOL verified = ((BOOL (*)(id, SEL))objc_msgSend)(viewModel, verifiedSelector);
     PFBEndRawVerifiedRead();
@@ -1023,7 +1023,7 @@ static BOOL PFBItemIsMuted(id viewModel) {
         return NO;
     }
     // A retweet's view model carries the original's author and text, so a retweet is
-    // filtered only with Include retweets on.
+    // filtered only with Include Retweets on.
     BOOL retweet = ItemRespondsAndInvokesBOOL(viewModel, NSSelectorFromString(@"isRetweet"));
     if (retweet && !gPFBMutedIncludeReposts) {
         return NO;
@@ -1269,7 +1269,7 @@ static BOOL ShouldHideTimelineItem(id item, const PFBTimelinePass* pass) {
 }
 
 // Verdicts are kept per entry: evaluating every item again on each pass slows the app
-// down a lot when hide verified scans every reply. A verdict also depends on whether the
+// down a lot when Hide verified Tweets scans every reply. A verdict also depends on whether the
 // author is followed and the Tweet bookmarked, so both are part of its key.
 static BOOL MemoizedShouldHideTimelineItem(id item, const PFBTimelinePass* pass) {
     static NSCache<NSString*, NSNumber*>* cache;
@@ -2124,7 +2124,7 @@ static NSString* const kPFBRefreshFadeAnimationKey = @"pfbRefreshFade";
 static const CFTimeInterval kPFBRefreshFadeDuration = 0.3;
 
 // At launch, the fade's animation is taken off one frame in (measured), which cut the fade. The still's layer
-// keeps it until its end, and notes each time it did.
+// keeps it until its end.
 @interface PFBRefreshFadeLayer : CALayer
 @property (nonatomic) BOOL pfbFadeEnded;
 @end
@@ -2135,8 +2135,6 @@ static const CFTimeInterval kPFBRefreshFadeDuration = 0.3;
     if (self.pfbFadeEnded || ![self animationForKey:kPFBRefreshFadeAnimationKey]) {
         return NO;
     }
-    CALayer* shown = self.presentationLayer ?: self;
-    PFBCompatMeasure(@"smooth refresh", [NSString stringWithFormat:@"fade kept at %.1f when its animation was taken off", shown.opacity], 3);
     return YES;
 }
 

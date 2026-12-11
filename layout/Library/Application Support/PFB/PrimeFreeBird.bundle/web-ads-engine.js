@@ -1037,8 +1037,8 @@ function pfbWebAdsEngine(data) {
             return [];
         }
     };
-    // The outermost positioned layer around a node that holds the words and little else. TVA's holds 1,861
-    // characters, against 76,361 for its page (measured).
+    // The outermost positioned layer around a node that holds the words and little else: a wall's text is
+    // a small part of its page's.
     const wallOf = (node, limit) => {
         let wall = null;
         let length = 0;
@@ -1124,7 +1124,7 @@ function pfbWebAdsEngine(data) {
     };
     // An empty ad space is a block named for ads, by its id or classes, that shows no words, picture or frame;
     // it is folded with the empty blocks that only held it. A height made of padding is kept: it makes room for
-    // a fixed header or a picture still loading. TVA's and the Journal de Montréal's top slots are so (measured).
+    // a fixed header or a picture still loading.
     const adNames = /^(ad|ads|adv|advert|adverts|advertising|advertisement|adslot|adunit|adbox|adcontainer|adwrapper|gpt|dfp|pub|pubs|publicite|publicites|banner|banners|sponsor|sponsored|teads|outbrain|taboola|prebid|bigbox|leaderboard|billboard|halfpage)$/;
     const adWord = (node) => {
         const names = (node.id + " " + (typeof node.className === "string" ? node.className : "")).toLowerCase();

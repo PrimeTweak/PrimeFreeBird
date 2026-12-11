@@ -4,7 +4,7 @@
 #import "Support/PFBTwitterPopups.h"
 #import "Debug/PFBDebugger.h"
 
-// MARK: - Copy profile info
+// MARK: - Copy profile details
 
 static char kCopyProviderKey;
 
@@ -349,7 +349,7 @@ static void pfbMatchNeighborStyle(UIButton* ours, UIView* neighbor) {
 
 %end
 
-// MARK: - Hide premium offer
+// MARK: - Hide Premium prompts
 
 %hook T1ProfileSummaryView
 
@@ -364,7 +364,7 @@ static void pfbMatchNeighborStyle(UIButton* ours, UIView* neighbor) {
 
 %end
 
-// MARK: - Show unrounded follower, following and post counts
+// MARK: - Unrounded counts
 
 // Where the abbreviated count sits in text, with the full number to put there;
 // NSNotFound when the count is too small to be abbreviated or the app's abbreviation
