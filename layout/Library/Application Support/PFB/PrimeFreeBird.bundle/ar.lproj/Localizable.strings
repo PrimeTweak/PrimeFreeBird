@@ -137,6 +137,13 @@
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "إزالة القوائم والمجتمعات المثبّتة من تبويبات الرئيسية، وزر الإضافة.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "أصوات التحديث";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "تشغيل الأصوات الكلاسيكية عند السحب للتحديث.";
+"REFRESH_PULL_SOUND_TITLE" = "صوت السحب";
+"REFRESH_PULL_SOUND_DETAIL" = "يُشغَّل عند الإفلات للتحديث.";
+"REFRESH_END_SOUND_TITLE" = "صوت الانتهاء";
+"REFRESH_END_SOUND_DETAIL" = "يُشغَّل عند وصول التغريدات الجديدة.";
+"REFRESH_SOUND_CLASSIC" = "كلاسيكي";
+"REFRESH_SOUND_REMOVE_CONFIRM_TITLE" = "إزالة هذا الصوت";
+"REFRESH_SOUND_REMOVE_CONFIRM_MESSAGE" = "يُحذف الصوت المستورد. يعود الصوت الكلاسيكي.";
 
 "HIDE_VERIFIED_TWEETS_TITLE" = "إخفاء التغريدات الموثقة";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "إزالة تغريدات الحسابات الموثقة التي لا تتابعها. تبقى في الملفات الشخصية والبحث.";
@@ -795,6 +802,8 @@
 "KEEP_READING_POSITION_TITLE" = "الاحتفاظ بمكانك عند إعادة التحميل";
 "CLASSIC_TWEET_DETAIL_TITLE" = "صفحة التغريدة الكلاسيكية";
 "WEB_LOGIN_TITLE" = "تسجيل الدخول عبر الويب";
+"WEB_LOGIN_NOT_READY_TITLE" = "لم يتم تسجيل الدخول بعد";
+"WEB_LOGIN_NOT_READY_MESSAGE" = "أكمل تسجيل الدخول في الصفحة أولًا.";
 "SETTINGS_ENTRY_TITLE" = "PrimeFreeBird في الإعدادات";
 "BAR_REPAIRS_TITLE" = "إصلاحات الشريط العلوي";
 "LEFT_ALIGNED_ALERTS_TITLE" = "تنبيهات بمحاذاة اليسار";

@@ -137,6 +137,13 @@
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Прибирає з вкладок «Головної» закріплені списки та спільноти, а також кнопку «Додати».";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Звуки оновлення";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "Відтворює класичні звуки, коли ви тягнете для оновлення.";
+"REFRESH_PULL_SOUND_TITLE" = "Звук потягування";
+"REFRESH_PULL_SOUND_DETAIL" = "Звучить, коли ви відпускаєте для оновлення.";
+"REFRESH_END_SOUND_TITLE" = "Звук завершення";
+"REFRESH_END_SOUND_DETAIL" = "Звучить, коли нові твіти завантажено.";
+"REFRESH_SOUND_CLASSIC" = "Класичний";
+"REFRESH_SOUND_REMOVE_CONFIRM_TITLE" = "Видалити цей звук";
+"REFRESH_SOUND_REMOVE_CONFIRM_MESSAGE" = "Імпортований звук буде видалено. Знову звучатиме класичний звук.";
 
 "HIDE_VERIFIED_TWEETS_TITLE" = "Приховати твіти верифікованих";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "Прибирає твіти верифікованих акаунтів, які ви не відстежуєте. Профілі та пошук їх зберігають.";
@@ -795,6 +802,8 @@
 "KEEP_READING_POSITION_TITLE" = "Зберігати місце під час перезавантаження";
 "CLASSIC_TWEET_DETAIL_TITLE" = "Класична сторінка твіта";
 "WEB_LOGIN_TITLE" = "Вебвхід";
+"WEB_LOGIN_NOT_READY_TITLE" = "Вхід ще не виконано";
+"WEB_LOGIN_NOT_READY_MESSAGE" = "Спершу завершіть вхід на сторінці.";
 "SETTINGS_ENTRY_TITLE" = "PrimeFreeBird у Параметрах";
 "BAR_REPAIRS_TITLE" = "Виправлення верхньої панелі";
 "LEFT_ALIGNED_ALERTS_TITLE" = "Сповіщення вирівняні ліворуч";

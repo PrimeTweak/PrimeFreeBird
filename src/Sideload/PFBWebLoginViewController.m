@@ -5,6 +5,7 @@
 #import "Common/PFBBundle.h"
 #import "Support/TwitterChirpFont.h"
 #import "Support/HookHelpers.h"
+#import "Support/PFBTwitterPopups.h"
 
 // The flow entry directly, not twitter.com/login: that route bounces through the x.com
 // landing before reaching the same flow, and each hop is wait time.
@@ -31,6 +32,7 @@ static UIImage* pfbLoginBirdImage(CGSize size) {
 @property (nonatomic, strong) UIActivityIndicatorView* spinner;
 @property (nonatomic, strong) UILabel* statusLabel;
 @property (nonatomic, strong) UIButton* retryButton;
+@property (nonatomic, strong) UIButton* doneButton;
 @property (nonatomic, strong) UILabel* connectingLabel;
 @property (nonatomic, weak) UIView* switchingOverlay;
 @property (nonatomic, assign) BOOL sawAuth;
@@ -205,7 +207,52 @@ static UIImage* pfbLoginBirdImage(CGSize size) {
             [close.heightAnchor constraintEqualToConstant:36]
         ]];
     }
+    // Done, Twitter's pill: the page's session is read at once, for a sign-in the page finished
+    // without loading a new page.
+    UIButtonConfiguration* look = [UIButtonConfiguration filledButtonConfiguration];
+    look.cornerStyle = UIButtonConfigurationCornerStyleCapsule;
+    look.baseBackgroundColor = [UIColor labelColor];
+    look.baseForegroundColor = [UIColor systemBackgroundColor];
+    look.contentInsets = NSDirectionalEdgeInsetsMake(0, 16, 0, 16);
+    look.title = [[PFBBundle sharedBundle] localizedTwitterStringForKey:@"DONE_ACTION_LABEL"];
+    UIFont* doneFont = PFBScaledFont([TwitterChirpFont(TwitterFontStyleBold) fontWithSize:15]);
+    look.titleTextAttributesTransformer = ^NSDictionary<NSAttributedStringKey, id>*(
+        NSDictionary<NSAttributedStringKey, id>* attributes) {
+      NSMutableDictionary* styled = [attributes mutableCopy];
+      styled[NSFontAttributeName] = doneFont;
+      return styled;
+    };
+    UIButton* done = [UIButton buttonWithConfiguration:look primaryAction:nil];
+    done.translatesAutoresizingMaskIntoConstraints = NO;
+    [done addTarget:self action:@selector(doneTapped) forControlEvents:UIControlEventTouchUpInside];
+    [header addSubview:done];
+    self.doneButton = done;
+    [c addObjectsFromArray:@[
+        [done.trailingAnchor constraintEqualToAnchor:header.trailingAnchor constant:-12],
+        [done.centerYAnchor constraintEqualToAnchor:header.topAnchor constant:26],
+        [done.heightAnchor constraintEqualToConstant:32]
+    ]];
+    PFBCompatReach(PFBCompatPath_login_done);
     [NSLayoutConstraint activateConstraints:c];
+}
+
+- (void)doneTapped {
+    self.doneButton.enabled = NO;
+    [self checkSessionAsked:YES];
+}
+
+// Done before the page holds a session: the tweak's pop-up says so, and Done works again.
+- (void)showNotSignedIn {
+    PFBBundle* bundle = [PFBBundle sharedBundle];
+    UIAlertController* alert =
+        [UIAlertController alertControllerWithTitle:[bundle localizedStringForKey:@"WEB_LOGIN_NOT_READY_TITLE"]
+                                            message:[bundle localizedStringForKey:@"WEB_LOGIN_NOT_READY_MESSAGE"]
+                                     preferredStyle:UIAlertControllerStyleAlert];
+    __weak typeof(self) weakSelf = self;
+    PFBAlertAddAction(alert, [bundle localizedTwitterStringForKey:@"OK_ACTION_LABEL"], UIAlertActionStyleDefault, YES, ^{
+        weakSelf.doneButton.enabled = YES;
+    });
+    PFBAlertPresent(alert, self, YES, nil);
 }
 
 - (void)viewWillAppear:(BOOL)animated {
@@ -376,15 +423,20 @@ static UIImage* pfbLoginBirdImage(CGSize size) {
     decisionHandler(WKNavigationResponsePolicyAllow);
 }
 
-// After every page settles, the cookie jar is read; the first whole session (auth_token,
-// ct0 and the twid naming the account) starts the bridge.
+// After every page settles, the cookie jar is read for a session.
 - (void)webView:(WKWebView*)webView didFinishNavigation:(WKNavigation*)navigation {
     // Reveal only once the login flow itself is up, not the brief x.com landing
     // ("Log in / Sign up") the redirect passes through first.
     if ([webView.URL.absoluteString containsString:@"i/flow"]) {
         [self revealWebIfNeeded];
     }
-    WKHTTPCookieStore* store = webView.configuration.websiteDataStore.httpCookieStore;
+    [self checkSessionAsked:NO];
+}
+
+// The cookie jar, read for a whole session: auth_token, ct0 and the twid naming the account.
+// The first one found opens the account; asked from Done, a jar without one says so.
+- (void)checkSessionAsked:(BOOL)asked {
+    WKHTTPCookieStore* store = self.webView.configuration.websiteDataStore.httpCookieStore;
     [store getAllCookies:^(NSArray<NSHTTPCookie*>* cookies) {
       NSString* authVal = nil;
       NSString* csrfVal = nil;
@@ -404,7 +456,14 @@ static UIImage* pfbLoginBirdImage(CGSize size) {
               uid = [[[dec componentsSeparatedByString:@"="] lastObject] longLongValue];
           }
       }
-      if (authVal.length && csrfVal.length && uid > 0 && !self.sawAuth) {
+      BOOL whole = authVal.length && csrfVal.length && uid > 0;
+      if (asked) {
+          PFBCOMPAT_ACTION(PFBCompat_web_login, @"%@", whole ? @"Done found the session" : @"Done tapped before signing in");
+      }
+      if (!whole && asked) {
+          [self showNotSignedIn];
+      }
+      if (whole && !self.sawAuth) {
           self.sawAuth = YES;
           [self showSwitchingOverlay];
           // Seed the shared cookie jar with this session so the read injection and

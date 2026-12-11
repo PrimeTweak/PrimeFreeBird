@@ -133,6 +133,13 @@
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Retire des onglets de l’Accueil les Listes et Communautés épinglées, et le bouton Ajouter.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Sons lors de l’actualisation";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "Joue les sons classiques quand vous tirez pour actualiser.";
+"REFRESH_PULL_SOUND_TITLE" = "Son du tirage";
+"REFRESH_PULL_SOUND_DETAIL" = "Joué quand vous relâchez pour actualiser.";
+"REFRESH_END_SOUND_TITLE" = "Son de fin";
+"REFRESH_END_SOUND_DETAIL" = "Joué quand les nouveaux Tweets sont arrivés.";
+"REFRESH_SOUND_CLASSIC" = "Classique";
+"REFRESH_SOUND_REMOVE_CONFIRM_TITLE" = "Retirer ce son";
+"REFRESH_SOUND_REMOVE_CONFIRM_MESSAGE" = "Le son importé est supprimé. Le son classique revient.";
 
 "HIDE_VERIFIED_TWEETS_TITLE" = "Masquer les Tweets certifiés";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "Retire les Tweets des comptes certifiés non suivis, sauf dans les profils et la recherche.";
@@ -791,6 +798,8 @@
 "KEEP_READING_POSITION_TITLE" = "Garder votre place au rechargement";
 "CLASSIC_TWEET_DETAIL_TITLE" = "Page de Tweet classique";
 "WEB_LOGIN_TITLE" = "Connexion web";
+"WEB_LOGIN_NOT_READY_TITLE" = "Pas encore connecté";
+"WEB_LOGIN_NOT_READY_MESSAGE" = "Terminez d’abord la connexion sur la page.";
 "SETTINGS_ENTRY_TITLE" = "PrimeFreeBird dans les réglages";
 "BAR_REPAIRS_TITLE" = "Réparations de la barre du haut";
 "LEFT_ALIGNED_ALERTS_TITLE" = "Alertes alignées à gauche";

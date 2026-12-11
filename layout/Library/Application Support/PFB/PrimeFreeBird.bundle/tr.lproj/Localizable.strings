@@ -137,6 +137,13 @@
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Anasayfa sekmelerinden sabitlenmiş Listeleri ve Toplulukları, ayrıca Ekle düğmesini kaldır.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Yenileme sesleri";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "Yenilemek için çektiğinde klasik sesleri çal.";
+"REFRESH_PULL_SOUND_TITLE" = "Çekme sesi";
+"REFRESH_PULL_SOUND_DETAIL" = "Yenilemek için bıraktığında çalar.";
+"REFRESH_END_SOUND_TITLE" = "Bitiş sesi";
+"REFRESH_END_SOUND_DETAIL" = "Yeni Tweetler geldiğinde çalar.";
+"REFRESH_SOUND_CLASSIC" = "Klasik";
+"REFRESH_SOUND_REMOVE_CONFIRM_TITLE" = "Bu sesi kaldır";
+"REFRESH_SOUND_REMOVE_CONFIRM_MESSAGE" = "İçe aktarılan ses silinir. Klasik ses yeniden çalar.";
 
 "HIDE_VERIFIED_TWEETS_TITLE" = "Onaylı Tweetleri gizle";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "Takip etmediğin onaylı hesapların Tweetlerini kaldır. Profiller ve arama onları gösterir.";
@@ -795,6 +802,8 @@
 "KEEP_READING_POSITION_TITLE" = "Yeniden yüklemede yerini koru";
 "CLASSIC_TWEET_DETAIL_TITLE" = "Klasik Tweet sayfası";
 "WEB_LOGIN_TITLE" = "Web girişi";
+"WEB_LOGIN_NOT_READY_TITLE" = "Henüz giriş yapılmadı";
+"WEB_LOGIN_NOT_READY_MESSAGE" = "Önce sayfada girişi tamamla.";
 "SETTINGS_ENTRY_TITLE" = "Ayarlar’da PrimeFreeBird";
 "BAR_REPAIRS_TITLE" = "Üst çubuk onarımları";
 "LEFT_ALIGNED_ALERTS_TITLE" = "Sola hizalı uyarılar";

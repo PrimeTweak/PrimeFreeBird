@@ -137,6 +137,13 @@
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Hapus Daftar dan Komunitas yang disematkan dari tab Beranda, serta tombol Tambah.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Suara tarik untuk menyegarkan";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "Putar suara klasik saat Anda menarik untuk menyegarkan.";
+"REFRESH_PULL_SOUND_TITLE" = "Suara tarik";
+"REFRESH_PULL_SOUND_DETAIL" = "Diputar saat Anda melepas untuk menyegarkan.";
+"REFRESH_END_SOUND_TITLE" = "Suara akhir";
+"REFRESH_END_SOUND_DETAIL" = "Diputar saat Tweet baru sudah masuk.";
+"REFRESH_SOUND_CLASSIC" = "Klasik";
+"REFRESH_SOUND_REMOVE_CONFIRM_TITLE" = "Hapus suara ini";
+"REFRESH_SOUND_REMOVE_CONFIRM_MESSAGE" = "Suara yang diimpor dihapus. Suara klasik diputar lagi.";
 
 "HIDE_VERIFIED_TWEETS_TITLE" = "Sembunyikan Tweet terverifikasi";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "Hapus Tweet dari akun terverifikasi yang tidak Anda ikuti. Profil dan pencarian tetap menampilkannya.";
@@ -795,6 +802,8 @@
 "KEEP_READING_POSITION_TITLE" = "Tetap di posisi saat memuat ulang";
 "CLASSIC_TWEET_DETAIL_TITLE" = "Halaman Tweet klasik";
 "WEB_LOGIN_TITLE" = "Masuk web";
+"WEB_LOGIN_NOT_READY_TITLE" = "Belum masuk";
+"WEB_LOGIN_NOT_READY_MESSAGE" = "Selesaikan dulu proses masuk di halaman.";
 "SETTINGS_ENTRY_TITLE" = "PrimeFreeBird di Pengaturan";
 "BAR_REPAIRS_TITLE" = "Perbaikan bilah atas";
 "LEFT_ALIGNED_ALERTS_TITLE" = "Peringatan rata kiri";

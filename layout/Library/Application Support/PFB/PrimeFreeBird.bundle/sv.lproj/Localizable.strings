@@ -137,6 +137,13 @@
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Ta bort fastnålade listor och grupper från flikarna på Hem, samt Lägg till-knappen.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Ljud vid uppdatering";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "Spela de klassiska ljuden när du drar för att uppdatera.";
+"REFRESH_PULL_SOUND_TITLE" = "Dragljud";
+"REFRESH_PULL_SOUND_DETAIL" = "Spelas när du släpper för att uppdatera.";
+"REFRESH_END_SOUND_TITLE" = "Slutljud";
+"REFRESH_END_SOUND_DETAIL" = "Spelas när nya Tweets har kommit.";
+"REFRESH_SOUND_CLASSIC" = "Klassiskt";
+"REFRESH_SOUND_REMOVE_CONFIRM_TITLE" = "Ta bort det här ljudet";
+"REFRESH_SOUND_REMOVE_CONFIRM_MESSAGE" = "Det importerade ljudet raderas. Det klassiska ljudet spelas igen.";
 
 "HIDE_VERIFIED_TWEETS_TITLE" = "Dölj verifierade Tweets";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "Ta bort Tweets från verifierade konton du inte följer. Profiler och sökning behåller dem.";
@@ -795,6 +802,8 @@
 "KEEP_READING_POSITION_TITLE" = "Behåll din plats vid omladdning";
 "CLASSIC_TWEET_DETAIL_TITLE" = "Klassisk Tweet-sida";
 "WEB_LOGIN_TITLE" = "Webbinloggning";
+"WEB_LOGIN_NOT_READY_TITLE" = "Inte inloggad än";
+"WEB_LOGIN_NOT_READY_MESSAGE" = "Slutför inloggningen på sidan först.";
 "SETTINGS_ENTRY_TITLE" = "PrimeFreeBird i Inställningar";
 "BAR_REPAIRS_TITLE" = "Reparationer av toppfältet";
 "LEFT_ALIGNED_ALERTS_TITLE" = "Vänsterjusterade aviseringsrutor";

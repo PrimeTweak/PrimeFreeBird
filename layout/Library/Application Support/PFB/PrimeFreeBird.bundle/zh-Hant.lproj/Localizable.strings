@@ -137,6 +137,13 @@
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "從首頁分頁移除已釘選的列表和社群，以及新增按鈕。";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "重新整理音效";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "下拉重新整理時播放經典音效。";
+"REFRESH_PULL_SOUND_TITLE" = "下拉音效";
+"REFRESH_PULL_SOUND_DETAIL" = "放開以重新整理時播放。";
+"REFRESH_END_SOUND_TITLE" = "完成音效";
+"REFRESH_END_SOUND_DETAIL" = "新推文載入後播放。";
+"REFRESH_SOUND_CLASSIC" = "經典";
+"REFRESH_SOUND_REMOVE_CONFIRM_TITLE" = "移除此音效";
+"REFRESH_SOUND_REMOVE_CONFIRM_MESSAGE" = "匯入的音效會被刪除。改回播放經典音效。";
 
 "HIDE_VERIFIED_TWEETS_TITLE" = "隱藏已驗證推文";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "移除你未跟隨的已驗證帳號的推文。個人資料和搜尋仍會顯示。";
@@ -795,6 +802,8 @@
 "KEEP_READING_POSITION_TITLE" = "重新載入時保留閱讀位置";
 "CLASSIC_TWEET_DETAIL_TITLE" = "經典推文頁面";
 "WEB_LOGIN_TITLE" = "網頁登入";
+"WEB_LOGIN_NOT_READY_TITLE" = "尚未登入";
+"WEB_LOGIN_NOT_READY_MESSAGE" = "請先在頁面上完成登入。";
 "SETTINGS_ENTRY_TITLE" = "設定中的 PrimeFreeBird";
 "BAR_REPAIRS_TITLE" = "頂部列修正";
 "LEFT_ALIGNED_ALERTS_TITLE" = "靠左對齊的提示";

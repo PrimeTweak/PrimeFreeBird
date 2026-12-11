@@ -137,6 +137,13 @@
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "홈 탭에서 고정한 리스트와 커뮤니티, 추가 버튼을 제거합니다.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "새로고침 사운드";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "당겨서 새로고침할 때 클래식 사운드를 재생합니다.";
+"REFRESH_PULL_SOUND_TITLE" = "당기기 사운드";
+"REFRESH_PULL_SOUND_DETAIL" = "손을 떼서 새로고침할 때 재생됩니다.";
+"REFRESH_END_SOUND_TITLE" = "완료 사운드";
+"REFRESH_END_SOUND_DETAIL" = "새 트윗이 들어오면 재생됩니다.";
+"REFRESH_SOUND_CLASSIC" = "클래식";
+"REFRESH_SOUND_REMOVE_CONFIRM_TITLE" = "이 사운드 제거";
+"REFRESH_SOUND_REMOVE_CONFIRM_MESSAGE" = "가져온 사운드가 삭제됩니다. 클래식 사운드가 다시 재생됩니다.";
 
 "HIDE_VERIFIED_TWEETS_TITLE" = "인증된 트윗 숨기기";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "팔로우하지 않는 인증 계정의 트윗을 제거합니다. 프로필과 검색에서는 그대로 보입니다.";
@@ -795,6 +802,8 @@
 "KEEP_READING_POSITION_TITLE" = "새로고침 시 위치 유지";
 "CLASSIC_TWEET_DETAIL_TITLE" = "클래식 트윗 화면";
 "WEB_LOGIN_TITLE" = "웹 로그인";
+"WEB_LOGIN_NOT_READY_TITLE" = "아직 로그인하지 않았습니다";
+"WEB_LOGIN_NOT_READY_MESSAGE" = "먼저 페이지에서 로그인을 완료하세요.";
 "SETTINGS_ENTRY_TITLE" = "설정의 PrimeFreeBird";
 "BAR_REPAIRS_TITLE" = "상단 바 수리";
 "LEFT_ALIGNED_ALERTS_TITLE" = "왼쪽 정렬 알림창";

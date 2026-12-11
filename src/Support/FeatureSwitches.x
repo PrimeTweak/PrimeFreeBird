@@ -76,6 +76,7 @@ static BOOL pfbSwitchIsAnswered(NSString* key) {
       keys = [NSSet setWithArray:@[
           @"app_customization_custom_primary_color_enabled",
           @"ios_liquid_glass_redesign_enabled", @"xchat_liquid_glass_convo_header_enabled",
+          @"ios_liquid_glass_tab_bar_no_highlights_enabled",
           @"hometimeline_pinned_tabs_topics_enabled",
           @"hometimeline_pinned_tabs_generic_timelines_enabled",
           @"hometimeline_pinned_tabs_limit",
@@ -194,6 +195,13 @@ static NSNumber* FeatureSwitchOverrideValueForKey(NSString* key) {
     if ([key isEqualToString:@"ios_liquid_glass_redesign_enabled"] ||
         [key isEqualToString:@"xchat_liquid_glass_convo_header_enabled"]) {
         return [PFBSettings boolForKey:@"enable_liquid_glass"] ? @YES : nil;
+    }
+
+    // From Twitter 12.50, this switch takes the highlights off the Liquid Glass tab bar,
+    // and the accent color with them. It stays off.
+    if ([key isEqualToString:@"ios_liquid_glass_tab_bar_no_highlights_enabled"]) {
+        PFBCOMPAT_ACTION(PFBCompat_accent_color, @"glass tab highlights kept");
+        return @NO;
     }
 
     // Grok Bot, a separate app, is promoted from the side menu, the home timeline, the
@@ -1570,6 +1578,27 @@ static BOOL pfbShowsSensitiveTweet(BOOL sensitive) {
 - (BOOL)isPossiblySensitiveViewModelForAccount:(id)account {
     BOOL sensitive = %orig;
     return pfbShowsSensitiveTweet(sensitive) ? NO : sensitive;
+}
+
+%end
+
+// Twitter's own "show sensitive media" setting, which also decides the warning screen of a
+// sensitive account. With the option on, it reads as on.
+%hook TFSTwitterSettings
+
+- (BOOL)showSensitiveMedia {
+    BOOL shown = %orig;
+    PFBCompatReach(PFBCompatPath_sensitive_setting);
+    if (![PFBSettings boolForKey:@"disable_sensitive_tweet_warnings"]) {
+        PFBCOMPAT_OBSERVE(PFBCompat_disable_sensitive_tweet_warnings, @"Twitter's setting read: %@", shown ? @"on" : @"off");
+        return shown;
+    }
+    if (shown) {
+        PFBCOMPAT_OBSERVE(PFBCompat_disable_sensitive_tweet_warnings, @"Twitter's setting already on");
+        return YES;
+    }
+    PFBCOMPAT_ACTION(PFBCompat_disable_sensitive_tweet_warnings, @"Twitter's setting turned on");
+    return YES;
 }
 
 %end

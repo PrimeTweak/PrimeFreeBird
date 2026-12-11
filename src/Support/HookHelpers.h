@@ -15,6 +15,7 @@
 #import "Features/Appearance/CustomTabBar/PFBCustomTabBarUtility.h"
 #import "Common/PFBCompatibility.h"
 #import "Features/Media/PFBDownloadInlineButton.h"
+#import "Support/PFBImportedSounds.h"
 
 // Recursive view traversal (HookHelpers.m)
 void PFBEnumerateSubviewsRecursively(UIView* view,
@@ -202,14 +203,6 @@ void PFBSeedReplyWebViewCookies(WKWebView* webView, void (^done)(void));
 // subdomain, never a substring, so x.com.example.net does not pass.
 BOOL PFBIsXDomain(NSString* domainOrHost);
 
-// Whether a send sound is stored, and the name of the file it was imported from (SendSound.x).
-BOOL PFBSendSoundIsSet(void);
-NSString* PFBSendSoundName(void);
-// Stores an audio file of at most 7 s as the send sound, off the main thread; the completion
-// runs on the main thread with nil, or the string key of the reason it was refused.
-void PFBSendSoundImport(NSURL* source, void (^completion)(NSString* failureKey));
-// Deletes the stored send sound and its name.
-void PFBSendSoundRemove(void);
 
 // Sort replies as stored; a stored YES (1) reads as Recent (ReplySorting.x).
 typedef NS_ENUM(NSInteger, PFBReplySortChoice) {

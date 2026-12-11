@@ -1,6 +1,7 @@
 // A settings page: builds its rows from PFBSettings and handles their actions.
 
 #import "Settings/PFBModernSettingsPageViewController.h"
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #import "Common/PFBBundle.h"
 #import "Common/PFBSettings.h"
 #import "Settings/PFBModernSettingsCells.h"
@@ -16,6 +17,9 @@
 #import "Settings/Native/PFBNativeSettingsPageRows.h"
 #import "Settings/Native/PFBShowcase.h"
 #import "Support/PFBTwitterPopups.h"
+
+// The picker a sound's Import opens carries the slot it fills.
+static char kPFBSoundPickerSlotKey;
 
 @interface PFBModernSettingsPageViewController ()
 @property (nonatomic, copy) NSString* registryPageKey;
@@ -322,6 +326,20 @@ NSURL* PFBAccountAvatarURL(TFNTwitterAccount* account) {
         [cell addDestructiveTarget:self action:@selector(sessionClearTapped:)];
         return cell;
     }
+    // An imported sound's row: its name on the right, or the entry's word for none; the
+    // buttons of the row below change it.
+    if ([type isEqualToString:@"sound"]) {
+        PFBModernSettingsCompactButtonCell* cell =
+            [tableView dequeueReusableCellWithIdentifier:@"CompactButtonCell"
+                                            forIndexPath:indexPath];
+        [cell configureWithTitle:[self localizedTitleForEntry:toggleData]
+                        subtitle:[self soundValueForEntry:toggleData]
+                          detail:[self localizedDetailForKey:toggleData[@"key"]]];
+        [cell setShowsChevron:NO];
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+        [self attachMenuIfNeeded:cell entry:toggleData];
+        return cell;
+    }
     if ([type isEqualToString:@"buttonPair"]) {
         PFBModernSettingsButtonPairCell* cell =
             [tableView dequeueReusableCellWithIdentifier:@"ButtonPairCell"
@@ -333,6 +351,11 @@ NSURL* PFBAccountAvatarURL(TFNTwitterAccount* account) {
         [cell setSecondDestructive:[toggleData[@"secondDestructive"] boolValue]];
         [cell addFirstTarget:self action:NSSelectorFromString(toggleData[@"firstAction"])];
         [cell addSecondTarget:self action:NSSelectorFromString(toggleData[@"secondAction"])];
+        // Under a sound, Remove waits for a sound to remove.
+        NSNumber* slot = toggleData[@"soundSlot"];
+        if (slot) {
+            [cell setSecondEnabled:PFBImportedSoundIsSet(slot.integerValue)];
+        }
         return cell;
     }
     if ([type isEqualToString:@"compactButton"]) {
@@ -443,8 +466,8 @@ NSURL* PFBAccountAvatarURL(TFNTwitterAccount* account) {
     }
     NSDictionary* data = self.visibleToggles[indexPath.row];
     NSString* type = data[@"type"];
-    if (([type isEqualToString:@"button"] ||
-         [type isEqualToString:@"compactButton"]) &&
+    if (([type isEqualToString:@"button"] || [type isEqualToString:@"compactButton"] ||
+         [type isEqualToString:@"sound"]) &&
         data[@"action"] == nil) {
         return NO;
     }
@@ -831,6 +854,11 @@ NSURL* PFBAccountAvatarURL(TFNTwitterAccount* account) {
     if (!url) {
         return;
     }
+    NSNumber* slot = objc_getAssociatedObject(controller, &kPFBSoundPickerSlotKey);
+    if (slot) {
+        [self storePickedSound:url inSlot:slot.integerValue];
+        return;
+    }
     BOOL scoped = [url startAccessingSecurityScopedResource];
     NSData* data = [NSData dataWithContentsOfURL:url];
     if (scoped) {
@@ -860,6 +888,94 @@ NSURL* PFBAccountAvatarURL(TFNTwitterAccount* account) {
                           [weakSelf applyImportedSettings:settings];
                       });
     PFBAlertPresent(confirm, self, self.newLook, nil);
+}
+
+// MARK: - Imported sounds
+
+// The imported sound's name, or the entry's word for no sound. The file on disk decides, since
+// the stored name can outlive it.
+- (NSString*)soundValueForEntry:(NSDictionary*)entry {
+    PFBSoundSlot slot = [entry[@"soundSlot"] integerValue];
+    NSString* name = PFBImportedSoundIsSet(slot) ? PFBImportedSoundName(slot) : nil;
+    return name.length ? name : [[PFBBundle sharedBundle] localizedStringForKey:entry[@"emptyKey"]];
+}
+
+// The entry of the row holding a control, from where the control sits in the list.
+- (NSDictionary*)entryOfControl:(UIView*)control {
+    CGPoint point = [control convertPoint:CGPointMake(CGRectGetMidX(control.bounds), CGRectGetMidY(control.bounds))
+                                   toView:self.tableView];
+    NSIndexPath* path = [self.tableView indexPathForRowAtPoint:point];
+    return path && path.row < (NSInteger)self.visibleToggles.count ? self.visibleToggles[path.row] : nil;
+}
+
+- (void)importSound:(UIButton*)sender {
+    NSNumber* slot = [self entryOfControl:sender][@"soundSlot"];
+    if (!slot) {
+        return;
+    }
+    UIDocumentPickerViewController* picker =
+        [[UIDocumentPickerViewController alloc] initForOpeningContentTypes:@[ UTTypeAudio ] asCopy:YES];
+    picker.delegate = self;
+    objc_setAssociatedObject(picker, &kPFBSoundPickerSlotKey, slot, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    [self presentViewController:picker animated:YES completion:nil];
+}
+
+- (void)removeSound:(UIButton*)sender {
+    NSDictionary* entry = [self entryOfControl:sender];
+    NSNumber* slot = entry[@"soundSlot"];
+    if (!slot) {
+        return;
+    }
+    PFBBundle* bundle = [PFBBundle sharedBundle];
+    UIAlertController* confirm =
+        [UIAlertController alertControllerWithTitle:[bundle localizedStringForKey:entry[@"removeTitleKey"]]
+                                            message:[bundle localizedStringForKey:entry[@"removeMessageKey"]]
+                                     preferredStyle:UIAlertControllerStyleAlert];
+    PFBAlertAddAction(confirm, [bundle localizedStringForKey:@"CANCEL_ACTION"], UIAlertActionStyleCancel, self.newLook,
+                      nil);
+    __weak typeof(self) weakSelf = self;
+    PFBAlertAddAction(confirm, [bundle localizedStringForKey:@"SEND_SOUND_REMOVE_ACTION"], UIAlertActionStyleDestructive,
+                      self.newLook, ^{
+                          PFBRemoveImportedSound(slot.integerValue);
+                          [weakSelf reloadSoundRows:slot.integerValue];
+                      });
+    PFBAlertPresent(confirm, self, self.newLook, nil);
+}
+
+- (void)storePickedSound:(NSURL*)url inSlot:(PFBSoundSlot)slot {
+    __weak typeof(self) weakSelf = self;
+    PFBImportSound(slot, url, ^(NSString* failureKey) {
+        // The picker handed over a copy, no longer needed once read.
+        [[NSFileManager defaultManager] removeItemAtURL:url error:nil];
+        [weakSelf reloadSoundRows:slot];
+        if (failureKey) {
+            [weakSelf showSoundFailure:failureKey];
+        }
+    });
+}
+
+// The name row and the Remove button both follow the stored sound.
+- (void)reloadSoundRows:(PFBSoundSlot)slot {
+    NSMutableArray<NSIndexPath*>* paths = [NSMutableArray array];
+    [self.visibleToggles enumerateObjectsUsingBlock:^(NSDictionary* entry, NSUInteger row, BOOL* stop) {
+        NSNumber* entrySlot = entry[@"soundSlot"];
+        if (entrySlot && entrySlot.integerValue == slot) {
+            [paths addObject:[NSIndexPath indexPathForRow:(NSInteger)row inSection:0]];
+        }
+    }];
+    if (paths.count) {
+        [self.tableView reloadRowsAtIndexPaths:paths withRowAnimation:UITableViewRowAnimationNone];
+    }
+}
+
+- (void)showSoundFailure:(NSString*)messageKey {
+    PFBBundle* bundle = [PFBBundle sharedBundle];
+    UIAlertController* alert =
+        [UIAlertController alertControllerWithTitle:[bundle localizedStringForKey:@"SEND_SOUND_FAILED_TITLE"]
+                                            message:[bundle localizedStringForKey:messageKey]
+                                     preferredStyle:UIAlertControllerStyleAlert];
+    PFBAlertAddAction(alert, [bundle localizedStringForKey:@"OK_ACTION"], UIAlertActionStyleDefault, self.newLook, nil);
+    PFBAlertPresent(alert, self, self.newLook, nil);
 }
 
 - (void)applyImportedSettings:(NSDictionary*)settings {
@@ -897,11 +1013,13 @@ NSURL* PFBAccountAvatarURL(TFNTwitterAccount* account) {
     PFBAlertPresent(confirm, self, self.newLook, nil);
 }
 
-// As on a new install: no stored option, filter, color, tab, send sound, hidden notification
+// As on a new install: no stored option, filter, color, tab, imported sound, hidden notification
 // or hidden conversation, and Twitter's own accent option and the app icon back to Twitter's.
 - (void)applyResetSettings {
     [PFBSettingsBackup applySettings:@{}];
-    PFBSendSoundRemove();
+    for (PFBSoundSlot slot = PFBSoundSlotSend; slot <= PFBSoundSlotRefreshEnd; slot++) {
+        PFBRemoveImportedSound(slot);
+    }
     [[PFBNativeTabSelectionStore sharedStore] removeAllSelections];
     NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
     for (NSString* key in @[ @"pfb_hidden_notifs", @"pfb_hidden_threads", @"T1ColorSettingsPrimaryColorOptionKey" ]) {

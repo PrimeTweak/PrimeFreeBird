@@ -1,4 +1,5 @@
-// Classic pull-to-refresh sounds: a psst on release, a pop when that refresh ends.
+// Classic pull-to-refresh sounds: a psst on release, a pop when that refresh ends. A sound
+// imported in its place plays instead.
 
 #import "Support/HookHelpers.h"
 
@@ -51,7 +52,9 @@ static const CGFloat kPFBPullToRefreshThreshold = -100.0;
         PFBCOMPAT_OBSERVE(PFBCompat_restore_refresh_sounds, @"pull to refresh seen");
         return;
     }
-    if (PFBPlayRefreshSound(@"psst2.caf")) {
+    if (PFBPlayImportedSound(PFBSoundSlotRefreshPull)) {
+        PFBCOMPAT_ACTION(PFBCompat_restore_refresh_sounds, @"imported pull sound played");
+    } else if (PFBPlayRefreshSound(@"psst2.caf")) {
         PFBCOMPAT_ACTION(PFBCompat_restore_refresh_sounds, @"sound played");
     }
 }
@@ -86,7 +89,9 @@ static const CGFloat kPFBPullToRefreshThreshold = -100.0;
         PFBCOMPAT_OBSERVE(PFBCompat_restore_refresh_sounds, @"refresh end seen");
         return;
     }
-    if (PFBPlayRefreshSound(@"pop.caf")) {
+    if (PFBPlayImportedSound(PFBSoundSlotRefreshEnd)) {
+        PFBCOMPAT_ACTION(PFBCompat_restore_refresh_sounds, @"imported end sound played");
+    } else if (PFBPlayRefreshSound(@"pop.caf")) {
         PFBCOMPAT_ACTION(PFBCompat_restore_refresh_sounds, @"pop played");
     }
 }

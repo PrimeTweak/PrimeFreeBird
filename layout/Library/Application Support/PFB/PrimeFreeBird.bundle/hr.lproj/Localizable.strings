@@ -137,6 +137,13 @@
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Ukloni prikvačene popise i zajednice s kartica Naslovnice, kao i gumb Dodaj.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Zvukovi osvježavanja";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "Reproduciraj klasične zvukove kad povučeš za osvježavanje.";
+"REFRESH_PULL_SOUND_TITLE" = "Zvuk povlačenja";
+"REFRESH_PULL_SOUND_DETAIL" = "Svira kad pustiš za osvježavanje.";
+"REFRESH_END_SOUND_TITLE" = "Završni zvuk";
+"REFRESH_END_SOUND_DETAIL" = "Svira kad stignu novi Tweetovi.";
+"REFRESH_SOUND_CLASSIC" = "Klasični";
+"REFRESH_SOUND_REMOVE_CONFIRM_TITLE" = "Ukloni ovaj zvuk";
+"REFRESH_SOUND_REMOVE_CONFIRM_MESSAGE" = "Uvezeni zvuk se briše. Klasični zvuk ponovno svira.";
 
 "HIDE_VERIFIED_TWEETS_TITLE" = "Sakrij potvrđene tweetove";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "Ukloni tweetove potvrđenih računa koje ne pratiš. Profili i pretraživanje ih zadržavaju.";
@@ -795,6 +802,8 @@
 "KEEP_READING_POSITION_TITLE" = "Zadrži mjesto pri ponovnom učitavanju";
 "CLASSIC_TWEET_DETAIL_TITLE" = "Klasična stranica tweeta";
 "WEB_LOGIN_TITLE" = "Web-prijava";
+"WEB_LOGIN_NOT_READY_TITLE" = "Još nisi prijavljen";
+"WEB_LOGIN_NOT_READY_MESSAGE" = "Najprije dovrši prijavu na stranici.";
 "SETTINGS_ENTRY_TITLE" = "PrimeFreeBird u Postavkama";
 "BAR_REPAIRS_TITLE" = "Popravci gornje trake";
 "LEFT_ALIGNED_ALERTS_TITLE" = "Upozorenja poravnata ulijevo";

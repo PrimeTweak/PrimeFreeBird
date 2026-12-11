@@ -8,7 +8,7 @@ static const NSInteger kPFBBackupVersion = 1;
 
 // Keys stored outside the registry: page-local picks, color and font state, muted words,
 // kept languages. Left out: the daily counter and migration flags, which describe this
-// install, and the send sound's name, whose file the backup does not carry.
+// install, and the imported sounds' names, whose files the backup does not carry.
 static NSArray<NSString*>* PFBBackupExtraKeys(void) {
     return @[
         @"enable_liquid_glass", @"dark_mode_style", @"profile_initial_tab",

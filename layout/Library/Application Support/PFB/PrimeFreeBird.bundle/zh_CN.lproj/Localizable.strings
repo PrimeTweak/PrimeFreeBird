@@ -137,6 +137,13 @@
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "从主页标签中移除置顶的列表和社群，以及添加按钮。";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "刷新音效";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "下拉刷新时播放经典音效。";
+"REFRESH_PULL_SOUND_TITLE" = "下拉音效";
+"REFRESH_PULL_SOUND_DETAIL" = "松开刷新时播放。";
+"REFRESH_END_SOUND_TITLE" = "完成音效";
+"REFRESH_END_SOUND_DETAIL" = "新推文加载后播放。";
+"REFRESH_SOUND_CLASSIC" = "经典";
+"REFRESH_SOUND_REMOVE_CONFIRM_TITLE" = "移除此音效";
+"REFRESH_SOUND_REMOVE_CONFIRM_MESSAGE" = "导入的音效将被删除。恢复播放经典音效。";
 
 "HIDE_VERIFIED_TWEETS_TITLE" = "隐藏已认证推文";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "移除你未关注的已认证账号的推文。个人资料和搜索仍会显示。";
@@ -795,6 +802,8 @@
 "KEEP_READING_POSITION_TITLE" = "重新加载时保留阅读位置";
 "CLASSIC_TWEET_DETAIL_TITLE" = "经典推文页面";
 "WEB_LOGIN_TITLE" = "网页登录";
+"WEB_LOGIN_NOT_READY_TITLE" = "尚未登录";
+"WEB_LOGIN_NOT_READY_MESSAGE" = "请先在页面上完成登录。";
 "SETTINGS_ENTRY_TITLE" = "设置中的 PrimeFreeBird";
 "BAR_REPAIRS_TITLE" = "顶部栏修复";
 "LEFT_ALIGNED_ALERTS_TITLE" = "左对齐的提示框";

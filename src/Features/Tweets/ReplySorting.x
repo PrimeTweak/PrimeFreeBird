@@ -1,4 +1,5 @@
 // Sort replies: the order replies open in; Twitter's own sort control still changes it.
+// Replies sorted by likes keep the thread above them in order.
 
 #import <mach-o/dyld.h>
 #import <mach-o/loader.h>
@@ -225,6 +226,178 @@ static void PFBRebindReplySortingInit(const struct mach_header* header, intptr_t
         });
     }
 }
+
+// MARK: - Replies sorted by likes
+
+// Sorted by likes, the Tweets above the opened one can come back out of thread order. They get
+// their slots and sort indexes back oldest first, parent above reply.
+
+static NSDictionary* PFBJSONObject(id value) {
+    return [value isKindOfClass:[NSDictionary class]] ? value : nil;
+}
+
+// A Tweet ID made of digits only, or nil.
+static NSString* PFBDigits(id value) {
+    if (![value isKindOfClass:[NSString class]] || [value length] == 0) {
+        return nil;
+    }
+    NSString* text = value;
+    if (text.length > 1 && [text hasPrefix:@"0"]) {
+        return nil;
+    }
+    NSCharacterSet* other = [NSCharacterSet characterSetWithCharactersInString:@"0123456789"].invertedSet;
+    return [text rangeOfCharacterFromSet:other].location == NSNotFound ? text : nil;
+}
+
+// Two IDs compared as numbers: the longer is larger, equal lengths compare as text.
+static NSComparisonResult PFBCompareIDs(NSString* a, NSString* b) {
+    if (a.length != b.length) {
+        return a.length < b.length ? NSOrderedAscending : NSOrderedDescending;
+    }
+    return [a compare:b options:NSLiteralSearch];
+}
+
+// The ID of the Tweet an entry replies to, when the page gives it.
+static NSString* PFBRepliedToID(NSDictionary* entry) {
+    NSDictionary* content = PFBJSONObject(entry[@"content"]);
+    NSDictionary* item = PFBJSONObject(content[@"content"] ?: content[@"itemContent"]);
+    NSDictionary* results = PFBJSONObject(item[@"tweet_results"] ?: item[@"tweetResults"]);
+    NSDictionary* result = PFBJSONObject(results[@"result"]);
+    NSDictionary* tweet = PFBJSONObject(result[@"tweet"]) ?: result;
+    return PFBDigits(PFBJSONObject(tweet[@"reply_to_results"])[@"rest_id"])
+               ?: PFBDigits(PFBJSONObject(tweet[@"legacy"])[@"in_reply_to_status_id_str"]);
+}
+
+// The opened Tweet and those above it, put back oldest first in the slots they hold. Only a
+// plain chain moves; YES when an entry changed.
+static BOOL PFBRepairThread(NSMutableArray* entries, NSString* focalID) {
+    NSMutableDictionary<NSString*, NSDictionary*>* posts = [NSMutableDictionary dictionary];
+    NSMutableIndexSet* slots = [NSMutableIndexSet indexSet];
+    NSMutableArray<NSString*>* sortIndexes = [NSMutableArray array];
+    for (NSUInteger i = 0; i < entries.count; i++) {
+        NSDictionary* entry = PFBJSONObject(entries[i]);
+        id entryID = entry[@"entry_id"] ?: entry[@"entryId"];
+        if (![entryID isKindOfClass:[NSString class]] || ![entryID hasPrefix:@"tweet-"]) {
+            continue;
+        }
+        NSString* statusID = PFBDigits([entryID substringFromIndex:6]);
+        if (!statusID || PFBCompareIDs(statusID, focalID) == NSOrderedDescending) {
+            continue;
+        }
+        NSString* sortIndex = PFBDigits(entry[@"sort_index"] ?: entry[@"sortIndex"]);
+        if (!sortIndex || posts[statusID]) {
+            return NO;
+        }
+        posts[statusID] = entry;
+        [slots addIndex:i];
+        [sortIndexes addObject:sortIndex];
+    }
+    if (posts.count < 2) {
+        return NO;
+    }
+    NSArray<NSString*>* oldestFirst = [posts.allKeys sortedArrayUsingComparator:^NSComparisonResult(NSString* a, NSString* b) {
+      return PFBCompareIDs(a, b);
+    }];
+    for (NSUInteger i = 1; i < oldestFirst.count; i++) {
+        NSString* parent = PFBRepliedToID(posts[oldestFirst[i]]);
+        if (parent && ![parent isEqualToString:oldestFirst[i - 1]]) {
+            return NO;
+        }
+    }
+    // The highest sort index shows first.
+    [sortIndexes sortUsingComparator:^NSComparisonResult(NSString* a, NSString* b) {
+      return PFBCompareIDs(b, a);
+    }];
+    BOOL changed = NO;
+    NSUInteger slot = slots.firstIndex;
+    for (NSUInteger i = 0; i < oldestFirst.count; i++) {
+        NSDictionary* post = posts[oldestFirst[i]];
+        NSString* key = post[@"sort_index"] ? @"sort_index" : @"sortIndex";
+        if (entries[slot] != post || ![post[key] isEqual:sortIndexes[i]]) {
+            NSMutableDictionary* moved = [post mutableCopy];
+            moved[key] = sortIndexes[i];
+            entries[slot] = moved;
+            changed = YES;
+        }
+        slot = [slots indexGreaterThanIndex:slot];
+    }
+    return changed;
+}
+
+// A GraphQL request's variables, from its address or its body.
+static NSDictionary* PFBRequestVariables(NSURLRequest* request) {
+    NSURLComponents* parts = [NSURLComponents componentsWithURL:request.URL resolvingAgainstBaseURL:NO];
+    for (NSURLQueryItem* item in parts.queryItems) {
+        NSData* data = [item.name isEqualToString:@"variables"] ? [item.value dataUsingEncoding:NSUTF8StringEncoding] : nil;
+        NSDictionary* json = data.length ? PFBJSONObject([NSJSONSerialization JSONObjectWithData:data options:0 error:nil]) : nil;
+        if (json) {
+            return json;
+        }
+    }
+    NSData* body = request.HTTPBody;
+    NSDictionary* json = body.length ? PFBJSONObject([NSJSONSerialization JSONObjectWithData:body options:0 error:nil]) : nil;
+    return PFBJSONObject(json[@"variables"]) ?: json;
+}
+
+// A conversation page sorted by likes, with its thread back in order; nil when nothing moves.
+static NSData* PFBThreadInOrder(NSData* data, NSURLRequest* request) {
+    NSDictionary* variables = PFBRequestVariables(request);
+    id order = variables[@"ranking_mode"] ?: variables[@"rankingMode"];
+    NSString* focalID = PFBDigits(variables[@"focal_tweet_id"] ?: variables[@"focalTweetId"]);
+    if (![order isEqual:@"Likes"] || !focalID) {
+        return nil;
+    }
+    PFBCompatReach(PFBCompatPath_liked_order);
+    NSDictionary* response = PFBJSONObject([NSJSONSerialization JSONObjectWithData:data
+                                                                           options:NSJSONReadingMutableContainers
+                                                                             error:nil]);
+    NSDictionary* page = PFBJSONObject(response[@"data"]);
+    NSDictionary* conversation = PFBJSONObject(page[@"threaded_conversation_with_injections_v2"]
+                                                   ?: page[@"threadedConversationWithInjectionsV2"]);
+    NSArray* instructions = conversation[@"instructions"];
+    if (![instructions isKindOfClass:[NSArray class]]) {
+        NSString* keys = [[page.allKeys sortedArrayUsingSelector:@selector(compare:)] componentsJoinedByString:@", "];
+        PFBCompatMeasure(@"reply order", [NSString stringWithFormat:@"page sorted by likes without a thread: %@", keys ?: @"no data"], 2);
+        return nil;
+    }
+    BOOL changed = NO;
+    for (id value in instructions) {
+        NSDictionary* instruction = PFBJSONObject(value);
+        NSMutableArray* entries = instruction[@"entries"];
+        if ([(instruction[@"type"] ?: instruction[@"__typename"]) isEqual:@"TimelineAddEntries"] &&
+            [entries isKindOfClass:[NSMutableArray class]]) {
+            changed |= PFBRepairThread(entries, focalID);
+        }
+    }
+    if (!changed) {
+        PFBCOMPAT_OBSERVE(PFBCompat_reply_sorting, @"thread above replies by likes already in order");
+        return nil;
+    }
+    NSData* repaired = [NSJSONSerialization dataWithJSONObject:response options:0 error:nil];
+    if (repaired) {
+        PFBCOMPAT_ACTION(PFBCompat_reply_sorting, @"thread above replies by likes put back in order");
+    }
+    return repaired;
+}
+
+%hook TNLResponseInfo
+
+- (instancetype)initWithFinalURLRequest:(NSURLRequest*)request
+                            URLResponse:(NSURLResponse*)response
+                                 source:(NSInteger)source
+                                   data:(NSData*)data
+                     temporarySavedFile:(id)temporarySavedFile {
+    NSURL* url = [request isKindOfClass:[NSURLRequest class]] ? request.URL : nil;
+    BOOL graphQL = data.length && [url.path containsString:@"/graphql/"] && PFBIsXDomain(url.host);
+    NSString* operation = graphQL ? url.lastPathComponent : nil;
+    if (![operation isEqualToString:@"TweetDetail"] && ![operation isEqualToString:@"ConversationTimeline"]) {
+        return %orig;
+    }
+    NSData* page = PFBThreadInOrder(data, request);
+    return page ? %orig(request, response, source, page, temporarySavedFile) : %orig;
+}
+
+%end
 
 %ctor {
     %init;

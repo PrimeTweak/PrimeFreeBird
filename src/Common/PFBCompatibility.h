@@ -290,6 +290,10 @@ typedef NS_ENUM(NSInteger, PFBCompatPath) {
     PFBCompatPath_glass_tweet_morph,
     PFBCompatPath_glass_collapse,
     PFBCompatPath_chat_elsewhere,
+    PFBCompatPath_sensitive_setting,
+    PFBCompatPath_liked_order,
+    PFBCompatPath_download_playlist,
+    PFBCompatPath_login_done,
     PFBCompatPathCount,
 };
 

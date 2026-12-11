@@ -137,6 +137,13 @@
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Убирает из вкладок «Главной» закреплённые списки и сообщества, а также кнопку «Добавить».";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Звуки обновления";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "Воспроизводит классические звуки, когда вы тянете для обновления.";
+"REFRESH_PULL_SOUND_TITLE" = "Звук потягивания";
+"REFRESH_PULL_SOUND_DETAIL" = "Звучит, когда вы отпускаете для обновления.";
+"REFRESH_END_SOUND_TITLE" = "Звук завершения";
+"REFRESH_END_SOUND_DETAIL" = "Звучит, когда новые твиты загружены.";
+"REFRESH_SOUND_CLASSIC" = "Классический";
+"REFRESH_SOUND_REMOVE_CONFIRM_TITLE" = "Удалить этот звук";
+"REFRESH_SOUND_REMOVE_CONFIRM_MESSAGE" = "Импортированный звук будет удалён. Снова будет звучать классический звук.";
 
 "HIDE_VERIFIED_TWEETS_TITLE" = "Скрыть твиты верифицированных";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "Убирает твиты верифицированных аккаунтов, которые вы не читаете. Профили и поиск их сохраняют.";
@@ -795,6 +802,8 @@
 "KEEP_READING_POSITION_TITLE" = "Сохранять место при перезагрузке";
 "CLASSIC_TWEET_DETAIL_TITLE" = "Классическая страница твита";
 "WEB_LOGIN_TITLE" = "Веб-вход";
+"WEB_LOGIN_NOT_READY_TITLE" = "Вход ещё не выполнен";
+"WEB_LOGIN_NOT_READY_MESSAGE" = "Сначала завершите вход на странице.";
 "SETTINGS_ENTRY_TITLE" = "PrimeFreeBird в Настройках";
 "BAR_REPAIRS_TITLE" = "Исправления верхней панели";
 "LEFT_ALIGNED_ALERTS_TITLE" = "Выравнивание оповещений влево";

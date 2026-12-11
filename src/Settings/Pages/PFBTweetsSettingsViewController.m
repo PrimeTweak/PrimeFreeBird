@@ -1,12 +1,10 @@
 // The Tweets settings page.
 
 #import "Settings/Pages/PFBTweetsSettingsViewController.h"
-#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #import "Common/PFBBundle.h"
 #import "Common/PFBSettings.h"
 #import "Support/HookHelpers.h"
 #import "Settings/PFBModernSettingsCells.h"
-#import "Support/PFBTwitterPopups.h"
 
 // Off, then Twitter's three orders under its own names, in the order its menu lists them.
 static NSArray<NSArray*>* PFBReplySortingChoices(void) {
@@ -47,26 +45,6 @@ static NSArray<NSArray*>* PFBReplySortingChoices(void) {
                         subtitle:[self replySortingSubtitle]
                           detail:[self localizedDetailForKey:@"reply_sorting"]];
         [self attachMenuIfNeeded:cell entry:settingData];
-        return cell;
-    }
-    // The sound's name sits on the right; the buttons below the row change it.
-    if ([settingData[@"key"] isEqualToString:@"send_sound"]) {
-        PFBModernSettingsCompactButtonCell* cell =
-            [tableView dequeueReusableCellWithIdentifier:@"CompactButtonCell"
-                                            forIndexPath:indexPath];
-        NSString* title = [[PFBBundle sharedBundle] localizedStringForKey:settingData[@"titleKey"]];
-        [cell configureWithTitle:title
-                        subtitle:[self sendSoundSubtitle]
-                          detail:[self localizedDetailForKey:@"send_sound"]];
-        [cell setShowsChevron:NO];
-        cell.selectionStyle = UITableViewCellSelectionStyleNone;
-        [self attachMenuIfNeeded:cell entry:settingData];
-        return cell;
-    }
-    if ([settingData[@"key"] isEqualToString:@"send_sound_actions"]) {
-        PFBModernSettingsButtonPairCell* cell =
-            (PFBModernSettingsButtonPairCell*)[super tableView:tableView cellForRowAtIndexPath:indexPath];
-        [cell setSecondEnabled:PFBSendSoundIsSet()];
         return cell;
     }
     return [super tableView:tableView cellForRowAtIndexPath:indexPath];
@@ -138,86 +116,6 @@ static NSArray<NSArray*>* PFBReplySortingChoices(void) {
     }
     return [UIMenu menuWithTitle:[bundle localizedTwitterStringForKey:@"TIMELINE_SORT_REPLIES_TITLE"]
                         children:actions];
-}
-
-// MARK: - Send sound
-
-// The imported sound's name, or None. The file on disk decides, since the stored name
-// can outlive it.
-- (NSString*)sendSoundSubtitle {
-    NSString* name = PFBSendSoundIsSet() ? PFBSendSoundName() : nil;
-    return name.length ? name : [[PFBBundle sharedBundle] localizedStringForKey:@"SEND_SOUND_NONE"];
-}
-
-- (void)importSendSound:(UIButton*)sender {
-    UIDocumentPickerViewController* picker =
-        [[UIDocumentPickerViewController alloc] initForOpeningContentTypes:@[ UTTypeAudio ] asCopy:YES];
-    picker.delegate = self;
-    objc_setAssociatedObject(picker, @"pickerType", @"sendSound", OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    [self presentViewController:picker animated:YES completion:nil];
-}
-
-- (void)removeSendSound:(UIButton*)sender {
-    PFBBundle* bundle = [PFBBundle sharedBundle];
-    UIAlertController* confirm =
-        [UIAlertController alertControllerWithTitle:[bundle localizedStringForKey:@"SEND_SOUND_REMOVE_CONFIRM_TITLE"]
-                                            message:[bundle localizedStringForKey:@"SEND_SOUND_REMOVE_CONFIRM_MESSAGE"]
-                                     preferredStyle:UIAlertControllerStyleAlert];
-    PFBAlertAddAction(confirm, [bundle localizedStringForKey:@"CANCEL_ACTION"], UIAlertActionStyleCancel, self.newLook,
-                      nil);
-    __weak typeof(self) weakSelf = self;
-    PFBAlertAddAction(confirm, [bundle localizedStringForKey:@"SEND_SOUND_REMOVE_ACTION"], UIAlertActionStyleDestructive,
-                      self.newLook, ^{
-                          PFBSendSoundRemove();
-                          [weakSelf reloadSendSoundRows];
-                      });
-    PFBAlertPresent(confirm, self, self.newLook, nil);
-}
-
-// The sound picker's file becomes the send sound; any other picker is the settings import.
-- (void)documentPicker:(UIDocumentPickerViewController*)controller
-    didPickDocumentsAtURLs:(NSArray<NSURL*>*)urls {
-    if (![objc_getAssociatedObject(controller, @"pickerType") isEqualToString:@"sendSound"]) {
-        [super documentPicker:controller didPickDocumentsAtURLs:urls];
-        return;
-    }
-    NSURL* url = urls.firstObject;
-    if (!url) {
-        return;
-    }
-    __weak typeof(self) weakSelf = self;
-    PFBSendSoundImport(url, ^(NSString* failureKey) {
-        // The picker handed over a copy, no longer needed once read.
-        [[NSFileManager defaultManager] removeItemAtURL:url error:nil];
-        [weakSelf reloadSendSoundRows];
-        if (failureKey) {
-            [weakSelf showSendSoundFailure:failureKey];
-        }
-    });
-}
-
-// The name row and the Remove button both follow the stored sound.
-- (void)reloadSendSoundRows {
-    NSMutableArray<NSIndexPath*>* paths = [NSMutableArray array];
-    [self.visibleToggles enumerateObjectsUsingBlock:^(NSDictionary* entry, NSUInteger row, BOOL* stop) {
-        NSString* key = entry[@"key"];
-        if ([key isEqualToString:@"send_sound"] || [key isEqualToString:@"send_sound_actions"]) {
-            [paths addObject:[NSIndexPath indexPathForRow:(NSInteger)row inSection:0]];
-        }
-    }];
-    if (paths.count) {
-        [self.tableView reloadRowsAtIndexPaths:paths withRowAnimation:UITableViewRowAnimationNone];
-    }
-}
-
-- (void)showSendSoundFailure:(NSString*)messageKey {
-    PFBBundle* bundle = [PFBBundle sharedBundle];
-    UIAlertController* alert =
-        [UIAlertController alertControllerWithTitle:[bundle localizedStringForKey:@"SEND_SOUND_FAILED_TITLE"]
-                                            message:[bundle localizedStringForKey:messageKey]
-                                     preferredStyle:UIAlertControllerStyleAlert];
-    PFBAlertAddAction(alert, [bundle localizedStringForKey:@"OK_ACTION"], UIAlertActionStyleDefault, self.newLook, nil);
-    PFBAlertPresent(alert, self, self.newLook, nil);
 }
 
 @end

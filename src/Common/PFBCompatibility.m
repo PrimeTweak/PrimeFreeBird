@@ -261,6 +261,10 @@ static const PFBCompatPathMeta kPaths[] = {
     {PFBCompatPath_glass_tweet_morph, PFBCompat_restore_tweet_button, "feather morph"},
     {PFBCompatPath_glass_collapse, PFBCompat_restore_tab_labels, "collapse"},
     {PFBCompatPath_chat_elsewhere, PFBCompat_lock_chat, "Chat outside its tab"},
+    {PFBCompatPath_sensitive_setting, PFBCompat_disable_sensitive_tweet_warnings, "Twitter's sensitive media setting"},
+    {PFBCompatPath_liked_order, PFBCompat_reply_sorting, "replies sorted by likes"},
+    {PFBCompatPath_download_playlist, PFBCompat_download_videos, "video sizes listed"},
+    {PFBCompatPath_login_done, PFBCompat_web_login, "Done on the sign-in screen"},
 };
 static const size_t kPathCount = sizeof(kPaths) / sizeof(kPaths[0]);
 
@@ -611,6 +615,7 @@ static const PFBCompatReq kReqs[] = {
     {PFBCompat_hide_promoted, "_TtC14T1TwitterSwift21ImmersiveCardHostView", "-layoutSubviews"},
     {PFBCompat_hide_promoted, "TNLResponseInfo", "-initWithFinalURLRequest:URLResponse:source:data:temporarySavedFile:"},
     {PFBCompat_hide_videos_for_you, "TNLResponseInfo", "-initWithFinalURLRequest:URLResponse:source:data:temporarySavedFile:"},
+    {PFBCompat_reply_sorting, "TNLResponseInfo", "-initWithFinalURLRequest:URLResponse:source:data:temporarySavedFile:"},
     {PFBCompat_hide_promoted, "TFSFeatureSwitches", "-boolForKey:"},
     {PFBCompat_hide_promoted, "TFSFeatureSwitches", "-hasNonDefaultValueForKey:"},
     {PFBCompat_hide_promoted, "TFSFeatureSwitches", "-integerForKey:"},
@@ -761,6 +766,7 @@ static const PFBCompatReq kReqs[] = {
     {PFBCompat_disable_sensitive_tweet_warnings, "URTTimelineStatusItemViewModel", "-isPossiblySensitiveViewModelForAccount:"},
     {PFBCompat_disable_sensitive_tweet_warnings, "TFNTwitterStatus", "-imageInterstitial"},
     {PFBCompat_disable_sensitive_tweet_warnings, "TFNTwitterStatus", "-innerImageInterstitial"},
+    {PFBCompat_disable_sensitive_tweet_warnings, "TFSTwitterSettings", "-showSensitiveMedia"},
     {PFBCompat_disable_sensitive_tweet_warnings, "HFSensitiveTweetBlurredInterstitialView", "-didMoveToWindow"},
     {PFBCompat_disable_sensitive_tweet_warnings, "HFSensitiveTweetBlurredInterstitialView", "-layoutSubviews"},
     {PFBCompat_disable_sensitive_tweet_warnings, "HFSensitiveTweetBlurredInterstitialView", "-setBlurViewIsHidden:"},
@@ -2220,6 +2226,7 @@ static const PFBCompatName kNames[] = {
     {PFBCompat_tap_to_pause, "Features/Media/ImmersivePlayer.x", "sound"},
     {PFBCompat_tap_to_pause, "Features/Media/ImmersivePlayer.x", "sound_off"},
     {PFBCompat_download_videos, "Features/Media/PFBDownloadInlineButton.m", "arrow_down_circle_stroke"},
+    {PFBCompat_download_videos, "Features/Media/PFBDownloadInlineButton.m", "duration"},
     {PFBCompat_muted_words, "Features/Timelines/PFBMutedTermCell.m", "close_circle_fill"},
     {PFBCompat_advanced_search, "Features/Search/PFBAdvDateCell.m", "close_circle_fill"},
     {PFBCompat_advanced_search, "Features/Search/PFBAdvancedSearchViewController.m", "close_nomargin"},
@@ -2296,6 +2303,7 @@ static const PFBCompatName kNames[] = {
     {PFBCompat_new_twitter_settings, "Settings/Native/PFBNativeSettingsSheetController.m", "close_nomargin"},
     {PFBCompat_new_twitter_settings, "Settings/Native/PFBNativeSettingsSheetController.m", "CLOSE_ACTION_LABEL"},
     {PFBCompat_new_twitter_settings, "Settings/Native/PFBNativeSettingsSheetController.m", "DONE_ACTION_LABEL"},
+    {PFBCompat_web_login, "Sideload/PFBWebLoginViewController.m", "DONE_ACTION_LABEL"},
     {PFBCompat_new_twitter_settings, "Settings/Native/PFBNativeSettingsSheetController.m", "chevron_left"},
     {PFBCompat_new_twitter_settings, "Settings/Native/PFBNativeSettingsSheetController.m", "BACK_ACTION_ACCESSIBILITY_LABEL"},
     {PFBCompat_new_twitter_settings, "Settings/Native/PFBNativeSettingsSheetController.m", "SAVE_ACTION_LABEL"},
@@ -2775,6 +2783,7 @@ static const PFBCompatPathStation kPathStations[] = {
     {PFBCompatPath_refresh_logo, "tab home"},
     {PFBCompatPath_refresh_animation, "launch"},
     {PFBCompatPath_tab_editor_page, "tab editor"},
+    {PFBCompatPath_login_done, "add account"},
 };
 static const size_t kPathStationCount = sizeof(kPathStations) / sizeof(kPathStations[0]);
 
@@ -4131,7 +4140,7 @@ static BOOL optionEnabled(const PFBCompatMeta* meta) {
         case PFBCompat_undo_tweet_timeout:
             return [PFBSettings integerForKey:key] > 0;
         case PFBCompat_send_sound:
-            return PFBSendSoundIsSet();
+            return PFBImportedSoundIsSet(PFBSoundSlotSend);
         case PFBCompat_custom_fonts:
             return [PFBSettings boolForKey:key] &&
                    ([defaults stringForKey:@"pfb_font_1"].length > 0 ||

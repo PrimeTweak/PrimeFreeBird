@@ -137,6 +137,13 @@
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Remove pinned Lists and Communities from the Home tabs, and the Add button.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Pull-to-refresh sounds";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "Play the classic sounds when you pull to refresh.";
+"REFRESH_PULL_SOUND_TITLE" = "Pull sound";
+"REFRESH_PULL_SOUND_DETAIL" = "Played when you let go to refresh.";
+"REFRESH_END_SOUND_TITLE" = "End sound";
+"REFRESH_END_SOUND_DETAIL" = "Played when the new Tweets are in.";
+"REFRESH_SOUND_CLASSIC" = "Classic";
+"REFRESH_SOUND_REMOVE_CONFIRM_TITLE" = "Remove this sound";
+"REFRESH_SOUND_REMOVE_CONFIRM_MESSAGE" = "The imported sound is deleted. The classic sound plays again.";
 
 "HIDE_VERIFIED_TWEETS_TITLE" = "Hide verified Tweets";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "Remove Tweets from verified accounts you don’t follow. Profiles and search keep them.";
@@ -795,6 +802,8 @@
 "KEEP_READING_POSITION_TITLE" = "Keep your place on reload";
 "CLASSIC_TWEET_DETAIL_TITLE" = "Classic Tweet page";
 "WEB_LOGIN_TITLE" = "Web login";
+"WEB_LOGIN_NOT_READY_TITLE" = "Not signed in yet";
+"WEB_LOGIN_NOT_READY_MESSAGE" = "Finish signing in on the page first.";
 "SETTINGS_ENTRY_TITLE" = "PrimeFreeBird in Settings";
 "BAR_REPAIRS_TITLE" = "Top bar repairs";
 "LEFT_ALIGNED_ALERTS_TITLE" = "Left-aligned alerts";

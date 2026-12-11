@@ -2,6 +2,7 @@
 
 #import "Common/PFBSettings.h"
 #import "Support/PFBManager.h"
+#import "Support/PFBImportedSounds.h"
 
 NSArray<NSString*>* PFBExploreTabKeys(void) {
     static NSArray<NSString*>* keys;
@@ -225,17 +226,22 @@ static NSDictionary<NSString*, NSDictionary*>* PFBSettingsPages(void) {
                     },
                     @{
                         @"key": @"send_sound",
-                        @"type": @"button",
-                        @"titleKey": @"SEND_SOUND_TITLE"
+                        @"type": @"sound",
+                        @"titleKey": @"SEND_SOUND_TITLE",
+                        @"soundSlot": @(PFBSoundSlotSend),
+                        @"emptyKey": @"SEND_SOUND_NONE"
                     },
                     @{
                         @"type": @"buttonPair",
                         @"key": @"send_sound_actions",
                         @"firstKey": @"SEND_SOUND_IMPORT_ACTION",
                         @"secondKey": @"SEND_SOUND_REMOVE_ACTION",
-                        @"firstAction": @"importSendSound:",
-                        @"secondAction": @"removeSendSound:",
-                        @"secondDestructive": @YES
+                        @"firstAction": @"importSound:",
+                        @"secondAction": @"removeSound:",
+                        @"secondDestructive": @YES,
+                        @"soundSlot": @(PFBSoundSlotSend),
+                        @"removeTitleKey": @"SEND_SOUND_REMOVE_CONFIRM_TITLE",
+                        @"removeMessageKey": @"SEND_SOUND_REMOVE_CONFIRM_MESSAGE"
                     },
                     @{@"type": @"header", @"titleKey": @"TWEETS_GROUP_INTERACTIONS", @"icon": @"heart_stroke"},
                     @{@"key": @"like_confirm",
@@ -491,6 +497,48 @@ static NSDictionary<NSString*, NSDictionary*>* PFBSettingsPages(void) {
                     @{
                         @"key": @"restore_refresh_sounds",
                         @"default": @NO
+                    },
+                    @{
+                        @"key": @"refresh_pull_sound",
+                        @"type": @"sound",
+                        @"titleKey": @"REFRESH_PULL_SOUND_TITLE",
+                        @"soundSlot": @(PFBSoundSlotRefreshPull),
+                        @"emptyKey": @"REFRESH_SOUND_CLASSIC",
+                        @"parentKey": @"restore_refresh_sounds"
+                    },
+                    @{
+                        @"type": @"buttonPair",
+                        @"key": @"refresh_pull_sound_actions",
+                        @"firstKey": @"SEND_SOUND_IMPORT_ACTION",
+                        @"secondKey": @"SEND_SOUND_REMOVE_ACTION",
+                        @"firstAction": @"importSound:",
+                        @"secondAction": @"removeSound:",
+                        @"secondDestructive": @YES,
+                        @"soundSlot": @(PFBSoundSlotRefreshPull),
+                        @"removeTitleKey": @"REFRESH_SOUND_REMOVE_CONFIRM_TITLE",
+                        @"removeMessageKey": @"REFRESH_SOUND_REMOVE_CONFIRM_MESSAGE",
+                        @"parentKey": @"restore_refresh_sounds"
+                    },
+                    @{
+                        @"key": @"refresh_end_sound",
+                        @"type": @"sound",
+                        @"titleKey": @"REFRESH_END_SOUND_TITLE",
+                        @"soundSlot": @(PFBSoundSlotRefreshEnd),
+                        @"emptyKey": @"REFRESH_SOUND_CLASSIC",
+                        @"parentKey": @"restore_refresh_sounds"
+                    },
+                    @{
+                        @"type": @"buttonPair",
+                        @"key": @"refresh_end_sound_actions",
+                        @"firstKey": @"SEND_SOUND_IMPORT_ACTION",
+                        @"secondKey": @"SEND_SOUND_REMOVE_ACTION",
+                        @"firstAction": @"importSound:",
+                        @"secondAction": @"removeSound:",
+                        @"secondDestructive": @YES,
+                        @"soundSlot": @(PFBSoundSlotRefreshEnd),
+                        @"removeTitleKey": @"REFRESH_SOUND_REMOVE_CONFIRM_TITLE",
+                        @"removeMessageKey": @"REFRESH_SOUND_REMOVE_CONFIRM_MESSAGE",
+                        @"parentKey": @"restore_refresh_sounds"
                     },
                     @{
                         @"titleKey": @"APP_ICON_TITLE",

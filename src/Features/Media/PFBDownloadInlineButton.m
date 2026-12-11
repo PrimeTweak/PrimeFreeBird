@@ -93,6 +93,71 @@ static NSURL* PFBLargestMP4(TFSTwitterEntityMedia* media) {
     return urls.count ? PFBLargestVideo(urls) : nil;
 }
 
+// The sizes a stream's master playlist lists, or nil when one of its variants gives none.
+static NSArray<NSString*>* PFBPlaylistSizes(NSString* playlist) {
+    static NSRegularExpression* attribute;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+      attribute = [NSRegularExpression
+          regularExpressionWithPattern:@"^#EXT-X-STREAM-INF:(?:[A-Z0-9-]+=(?:\"[^\"]*\"|[^\",]+),)*"
+                                       @"RESOLUTION=([1-9][0-9]*x[1-9][0-9]*)(?:,|$)"
+                               options:0
+                                 error:NULL];
+    });
+    NSMutableArray<NSString*>* sizes = [NSMutableArray new];
+    for (NSString* line in [playlist componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet]) {
+        if (![line hasPrefix:@"#EXT-X-STREAM-INF:"]) {
+            continue;
+        }
+        NSTextCheckingResult* match = [attribute firstMatchInString:line options:0 range:NSMakeRange(0, line.length)];
+        if (!match) {
+            return nil;
+        }
+        [sizes addObject:[line substringWithRange:[match rangeAtIndex:1]]];
+    }
+    return sizes.count ? sizes : nil;
+}
+
+// A stream's sizes, read from its master playlist within 5 seconds. FFprobe opens the stream
+// only when the playlist gives none; it also gives the duration. Probed says which one answered.
+static void PFBLookUpStreamSizes(NSURL* url, BOOL hasMP4,
+                                 void (^done)(NSArray<NSString*>* sizes, double durationMs, BOOL probed)) {
+    static NSURLSession* session;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+      NSURLSessionConfiguration* configuration = NSURLSessionConfiguration.ephemeralSessionConfiguration;
+      configuration.timeoutIntervalForRequest = 5;
+      configuration.timeoutIntervalForResource = 5;
+      session = [NSURLSession sessionWithConfiguration:configuration];
+    });
+    void (^answer)(NSData*, NSURLResponse*, NSError*) = ^(NSData* data, NSURLResponse* response, NSError* error) {
+      NSString* playlist = nil;
+      if (!error && [response isKindOfClass:[NSHTTPURLResponse class]] &&
+          ((NSHTTPURLResponse*)response).statusCode / 100 == 2 && data.length) {
+          playlist = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+      }
+      BOOL received = [playlist hasPrefix:@"#EXTM3U"];
+      NSArray<NSString*>* sizes = received ? PFBPlaylistSizes(playlist) : nil;
+      if (sizes || (!received && hasMP4)) {
+          done(sizes ?: @[], 0, NO);
+          return;
+      }
+      dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        MediaInformation* info = [PFBManager getM3U8Information:url];
+        NSMutableArray<NSString*>* probedSizes = [NSMutableArray new];
+        for (StreamInformation* stream in [info getStreams]) {
+            NSNumber* width = [stream getWidth];
+            NSNumber* height = [stream getHeight];
+            if (width != nil && height != nil) {
+                [probedSizes addObject:[NSString stringWithFormat:@"%@x%@", width, height]];
+            }
+        }
+        done(probedSizes, [info getDuration].doubleValue * 1000.0, YES);
+      });
+    };
+    [[session dataTaskWithURL:url completionHandler:answer] resume];
+}
+
 @implementation PFBDownloadInlineButton
 
 #pragma mark - Dry run
@@ -115,10 +180,13 @@ static NSURL* PFBLargestMP4(TFSTwitterEntityMedia* media) {
             PFBCompatTourLog(@"[dlvideo] dry run: no playable variant read");
             return;
         }
+        double duration = [media.videoInfo respondsToSelector:@selector(duration)] ? media.videoInfo.duration : 0;
         NSString* found = mp4URLs.count
-                              ? [NSString stringWithFormat:@"best of %lu MP4s: %@ (dry run)", (unsigned long)mp4URLs.count,
-                                                           [PFBManager getVideoQuality:PFBLargestVideo(mp4URLs).absoluteString]]
-                              : @"HLS only, no MP4 (dry run)";
+                              ? [NSString stringWithFormat:@"best of %lu MP4s: %@, duration %.1f (dry run)",
+                                                           (unsigned long)mp4URLs.count,
+                                                           [PFBManager getVideoQuality:PFBLargestVideo(mp4URLs).absoluteString],
+                                                           duration]
+                              : [NSString stringWithFormat:@"HLS only, no MP4, duration %.1f (dry run)", duration];
         PFBCOMPAT_OBSERVE(PFBCompat_download_highest_quality, @"%@", found);
         PFBCOMPAT_OBSERVE(PFBCompat_direct_save, @"download path read (dry run)");
         return;
@@ -154,7 +222,7 @@ static NSURL* PFBLargestMP4(TFSTwitterEntityMedia* media) {
         };
 
         // Every download runs through FFmpeg (mp4s copied, GIFs palette-encoded, HLS-only sizes
-        // re-encoded); progress is processed time over probed duration. A collect block gets the
+        // re-encoded); progress is processed time over the video's duration. A collect block gets the
         // file instead of a save, nil on failure; finished runs only after FFmpeg succeeds.
         NSString* downloadingText = [[PFBBundle sharedBundle]
             localizedTwitterStringForKey:@"DOWNLOAD_LIVE_ACTIVITY_DOWNLOADING"];
@@ -268,15 +336,16 @@ static NSURL* PFBLargestMP4(TFSTwitterEntityMedia* media) {
                              }];
         };
 
-        // videoInfo.variants backs both video and GIF; photos carry none. Probing
-        // the playlist supplies the duration and any HLS-only resolutions. mp4
-        // variants win at equal resolution, and media without a playlist skips it.
+        // videoInfo.variants backs both video and GIF; photos carry none. The MP4 sizes come
+        // from the Tweet, the stream's other sizes from its playlist; an MP4 wins at equal size.
         void (^buildVariantItems)(TFSTwitterEntityMedia*, void (^)(NSString*, NSArray*)) = ^(
             TFSTwitterEntityMedia* media, void (^done)(NSString*, NSArray*)) {
+            TFSTwitterEntityMediaVideoInfo* videoInfo = media.videoInfo;
+            double tweetDurationMs =
+                [videoInfo respondsToSelector:@selector(duration)] ? videoInfo.duration * 1000.0 : 0;
             NSMutableArray<NSURL*>* mp4URLs = [NSMutableArray new];
             NSURL* m3u8URL = nil;
-            for (TFSTwitterEntityMediaVideoVariant* variant in media.videoInfo
-                     .variants) {
+            for (TFSTwitterEntityMediaVideoVariant* variant in videoInfo.variants) {
                 NSURL* url =
                     variant.url.length ? [NSURL URLWithString:variant.url] : nil;
                 if (!url)
@@ -309,53 +378,48 @@ static NSURL* PFBLargestMP4(TFSTwitterEntityMedia* media) {
 
             // A GIF offers two formats, a video its qualities.
             NSString* titleKey = media.mediaType == 2 ? @"DOWNLOAD_PICK_FORMAT_TITLE" : @"DOWNLOAD_MENU_TITLE";
-            NSMutableArray* items = [NSMutableArray new];
-            NSMutableSet<NSString*>* offered = [NSMutableSet new];
-            void (^appendMP4Items)(double) = ^(double durationMs) {
+            void (^offerVariants)(NSArray<NSString*>*, double) = ^(NSArray<NSString*>* streamSizes, double durationMs) {
+                NSMutableArray* items = [NSMutableArray new];
+                NSMutableSet<NSString*>* offered = [NSMutableSet new];
                 BOOL isGIF = media.mediaType == 2;
                 for (NSURL* url in mp4URLs) {
+                    NSString* quality = [PFBManager getVideoQuality:url.absoluteString];
                     NSString* itemTitle =
-                        isGIF ? [[PFBBundle sharedBundle]
-                                    localizedStringForKey:@"DOWNLOAD_AS_MP4_OPTION_TITLE"]
-                              : [PFBManager getVideoQuality:url.absoluteString];
-                    [offered addObject:[PFBManager getVideoQuality:url.absoluteString]];
+                        isGIF ? [[PFBBundle sharedBundle] localizedStringForKey:@"DOWNLOAD_AS_MP4_OPTION_TITLE"] : quality;
+                    [offered addObject:quality];
                     [items addObject:makeMP4Item(url, durationMs, itemTitle)];
                     if (isGIF)
                         [items addObject:makeGIFItem(url, durationMs)];
                 }
+                for (NSString* size in streamSizes) {
+                    if ([offered containsObject:size])
+                        continue;
+
+                    [offered addObject:size];
+                    [items addObject:makeHLSItem(m3u8URL, size, durationMs)];
+                }
+                done(titleKey, items);
             };
 
             if (!m3u8URL) {
-                appendMP4Items(0);
-                done(titleKey, items);
+                offerVariants(@[], tweetDurationMs);
                 return;
             }
 
+            // An answer that comes after its HUD was replaced opens nothing.
             showHUD([[PFBBundle sharedBundle]
                 localizedStringForKey:@"FETCHING_PROGRESS_TITLE"]);
-            dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
-                MediaInformation* info = [PFBManager getM3U8Information:m3u8URL];
-                double durationMs = [info getDuration].doubleValue * 1000.0;
-
-                dispatch_async(dispatch_get_main_queue(), ^{
-                    dismissHUD();
-                    appendMP4Items(durationMs);
-                    for (StreamInformation* stream in [info getStreams]) {
-                        NSNumber* width = [stream getWidth];
-                        NSNumber* height = [stream getHeight];
-                        if (width == nil || height == nil)
-                            continue;
-
-                        NSString* resolution =
-                            [NSString stringWithFormat:@"%@x%@", width, height];
-                        if ([offered containsObject:resolution])
-                            continue;
-
-                        [offered addObject:resolution];
-                        [items addObject:makeHLSItem(m3u8URL, resolution, durationMs)];
-                    }
-                    done(titleKey, items);
-                });
+            TFNHUD* fetchingHUD = self.hud;
+            PFBLookUpStreamSizes(m3u8URL, mp4URLs.count > 0, ^(NSArray<NSString*>* sizes, double durationMs, BOOL probed) {
+              dispatch_async(dispatch_get_main_queue(), ^{
+                [fetchingHUD hide];
+                PFBCompatReach(PFBCompatPath_download_playlist);
+                PFBCOMPAT_ACTION(PFBCompat_download_videos, @"%@", probed ? @"video sizes probed in the stream"
+                                                                          : @"video sizes read from the playlist");
+                if (self.hud == fetchingHUD) {
+                    offerVariants(sizes, durationMs > 0 ? durationMs : tweetDurationMs);
+                }
+              });
             });
         };
 

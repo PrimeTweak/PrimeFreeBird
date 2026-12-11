@@ -137,6 +137,13 @@
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "ホームのタブから固定したリストとコミュニティ、「追加」ボタンを削除します。";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "更新時のサウンド";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "引っ張って更新するときにクラシックなサウンドを鳴らします。";
+"REFRESH_PULL_SOUND_TITLE" = "引っ張るときの音";
+"REFRESH_PULL_SOUND_DETAIL" = "指を離して更新するときに鳴ります。";
+"REFRESH_END_SOUND_TITLE" = "終了時の音";
+"REFRESH_END_SOUND_DETAIL" = "新しいツイートが届いたときに鳴ります。";
+"REFRESH_SOUND_CLASSIC" = "クラシック";
+"REFRESH_SOUND_REMOVE_CONFIRM_TITLE" = "このサウンドを削除";
+"REFRESH_SOUND_REMOVE_CONFIRM_MESSAGE" = "読み込んだサウンドは削除されます。クラシックなサウンドに戻ります。";
 
 "HIDE_VERIFIED_TWEETS_TITLE" = "認証済みのツイートを非表示";
 "HIDE_VERIFIED_TWEETS_DETAIL" = "フォローしていない認証済みアカウントのツイートを取り除きます。プロフィールと検索には残ります。";
@@ -795,6 +802,8 @@
 "KEEP_READING_POSITION_TITLE" = "再読み込み時に位置を維持";
 "CLASSIC_TWEET_DETAIL_TITLE" = "クラシックなツイート画面";
 "WEB_LOGIN_TITLE" = "ウェブログイン";
+"WEB_LOGIN_NOT_READY_TITLE" = "まだログインしていません";
+"WEB_LOGIN_NOT_READY_MESSAGE" = "先にページでログインを完了してください。";
 "SETTINGS_ENTRY_TITLE" = "設定にPrimeFreeBird";
 "BAR_REPAIRS_TITLE" = "トップバーの修正";
 "LEFT_ALIGNED_ALERTS_TITLE" = "アラートを左揃え";
