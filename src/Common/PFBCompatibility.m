@@ -198,6 +198,8 @@ static const PFBCompatPathMeta kPaths[] = {
     {PFBCompatPath_web_pages, PFBCompat_web_session, "Twitter web pages"},
     {PFBCompatPath_web_tweets, PFBCompat_web_session, "Tweets sent"},
     {PFBCompatPath_web_media, PFBCompat_web_session, "media uploads"},
+    {PFBCompatPath_web_settings, PFBCompat_web_session, "account settings"},
+    {PFBCompatPath_web_profile, PFBCompat_web_session, "extended profile"},
     {PFBCompatPath_tab_badges, PFBCompat_enable_liquid_glass, "tab badges"},
     {PFBCompatPath_starts_muted, PFBCompat_tap_to_pause, "starts muted"},
     {PFBCompatPath_replies_by_date, PFBCompat_reply_sorting, "replies by date"},

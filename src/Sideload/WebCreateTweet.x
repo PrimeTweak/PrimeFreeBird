@@ -1,6 +1,6 @@
-// Signs CreateTweet with the web session (auth_token, ct0, a fresh transaction id) and
-// rebuilds the Periscope token, mute list and Grok requests as the web client sends them.
-// Reply in web view takes only replies off this path, before they are sent.
+// Signs CreateTweet with the web session (auth_token, ct0, a fresh transaction id) and rebuilds
+// the requests the native path refuses as the web client sends them. Reply in web view takes
+// only replies off this path, before they are sent.
 
 #import "Support/HookHelpers.h"
 #import "Debug/PFBDebugger.h"
@@ -992,6 +992,23 @@ static BOOL isGrokURL(NSURL* url) {
            PFBIsXDomain(url.host);
 }
 
+// The account's settings and a profile's extended data are refused too (404); sent as the web
+// client sends them, on the same host, they are answered. The path proved for each, or none.
+static BOOL isAccountReadURL(NSURL* url, PFBCompatPath* path) {
+    if (![url.scheme isEqualToString:@"https"] || !PFBIsXDomain(url.host)) {
+        return NO;
+    }
+    if ([url.path hasSuffix:@"/1.1/account/settings.json"]) {
+        *path = PFBCompatPath_web_settings;
+        return YES;
+    }
+    if ([url.path hasSuffix:@"/1.1/users/extended_profile.json"]) {
+        *path = PFBCompatPath_web_profile;
+        return YES;
+    }
+    return NO;
+}
+
 // A request the native path refuses, rebuilt as the web client sends it: web bearer,
 // the session's cookies and a transaction id for its own path, native identity
 // headers stripped. A fresh csrf token costs one request to x.com.
@@ -1035,8 +1052,8 @@ static NSMutableURLRequest* webPathRequest(NSURLRequest* request, NSString* host
     return outgoing;
 }
 
-// A web-authenticated copy of a request the native path refuses (CreateTweet, the
-// Periscope token, mute lists, Grok), or nil for any other request.
+// A web-authenticated copy of a request the native path refuses (CreateTweet, the Periscope
+// token, mute lists, Grok, account settings, extended profiles), or nil for any other request.
 static NSMutableURLRequest* webRequestFromNativeSend(NSURLRequest* request) {
     // A request already rebuilt carries the web auth type: it is not rebuilt twice.
     if ([[request valueForHTTPHeaderField:@"x-twitter-auth-type"] isEqualToString:@"OAuth2Session"]) {
@@ -1072,6 +1089,18 @@ static NSMutableURLRequest* webRequestFromNativeSend(NSURLRequest* request) {
             PFBCOMPAT_ACTION(PFBCompat_web_session, @"Grok request rerouted to the web session");
         } else {
             PFBCOMPAT_OBSERVE(PFBCompat_web_session, @"Grok request seen, no web session");
+        }
+        return outgoing;
+    }
+    PFBCompatPath readPath;
+    if (isAccountReadURL(request.URL, &readPath)) {
+        NSString* what = readPath == PFBCompatPath_web_settings ? @"account settings" : @"extended profile";
+        NSMutableURLRequest* outgoing = webPathRequest(request, request.URL.host, request.URL.path, NO);
+        if (outgoing) {
+            PFBCompatReach(readPath);
+            PFBCOMPAT_ACTION(PFBCompat_web_session, @"%@ rerouted to the web session", what);
+        } else {
+            PFBCOMPAT_OBSERVE(PFBCompat_web_session, @"%@ seen, no web session", what);
         }
         return outgoing;
     }

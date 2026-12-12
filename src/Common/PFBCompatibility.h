@@ -227,6 +227,8 @@ typedef NS_ENUM(NSInteger, PFBCompatPath) {
     PFBCompatPath_web_pages,
     PFBCompatPath_web_tweets,
     PFBCompatPath_web_media,
+    PFBCompatPath_web_settings,
+    PFBCompatPath_web_profile,
     PFBCompatPath_tab_badges,
     PFBCompatPath_starts_muted,
     PFBCompatPath_replies_by_date,

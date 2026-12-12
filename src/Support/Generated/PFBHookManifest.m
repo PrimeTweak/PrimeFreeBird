@@ -26,11 +26,9 @@ const PFBHookRecord PFBHookRecords[] = {
     {"NSString", "tfs_labelTextShouldBeRenderedFromRight", "Features/General/Misc.x"},
     {"NSString", "tfs_plainTextShouldBeRenderedFromRight", "Features/General/Misc.x"},
     {"NSString", "tfs_statusTextShouldBeRenderedFromRight", "Features/General/Misc.x"},
-    {"NSURLSession", "dataTaskWithRequest:", "Debug/OptionsProbe.x"},
     {"NSURLSession", "dataTaskWithRequest:", "Sideload/PFBLoginBridge.x"},
     {"NSURLSession", "dataTaskWithRequest:", "Sideload/WebCreateTweet.x"},
     {"NSURLSession", "dataTaskWithRequest:completionHandler:", "Debug/NetworkJournal.x"},
-    {"NSURLSession", "dataTaskWithRequest:completionHandler:", "Debug/OptionsProbe.x"},
     {"NSURLSession", "dataTaskWithRequest:completionHandler:", "Sideload/PFBLoginBridge.x"},
     {"NSURLSession", "dataTaskWithRequest:completionHandler:", "Sideload/WebCreateTweet.x"},
     {"NSURLSession", "sessionWithConfiguration:delegate:delegateQueue:", "Debug/NetworkJournal.x"},
@@ -793,6 +791,6 @@ const PFBOptionFingerprint PFBOptionFingerprints[] = {
     {"voice_note_from_video", "d3833d69"},
     {"voice_transcription", "1e1e27d6"},
     {"web_login", "a64d21b8"},
-    {"web_session", "2ced58ef"},
+    {"web_session", "b86f581c"},
 };
 const size_t PFBOptionFingerprintCount = sizeof(PFBOptionFingerprints) / sizeof(PFBOptionFingerprints[0]);
