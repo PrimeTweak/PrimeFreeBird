@@ -627,14 +627,14 @@ static void paintWindowForSplash(UIView* view) {
 }
 %end
 
-// Twitter's own Liquid Glass opens only when its switch and a second account value
-// agree. The value is given under Liquid Glass, unless two launches in a row ended
-// within 10 s; choosing Liquid Glass again in the settings clears that count.
+// Twitter's own Liquid Glass opens on its redesign switch. The switch is on under Liquid
+// Glass, unless two launches in a row ended within 10 s; choosing Liquid Glass again in the
+// settings clears that count.
 static BOOL gPFBNativeGlassAsked;
 static NSInteger gPFBNativeGlassExitsAtLaunch;
 NSString* const PFBNativeGlassEarlyExitsKey = @"native_glass_early_exits";
 
-// Counted when the value is first given in a launch, which only a launch that builds
+// Counted when the switch is first given in a launch, which only a launch that builds
 // its screens reaches, and written at once so that an exit right after keeps it.
 static void PFBNativeGlassCountLaunch(void) {
     static dispatch_once_t once;
@@ -663,17 +663,16 @@ BOOL PFBNativeGlassAsked(void) {
     return gPFBNativeGlassAsked;
 }
 
-%hook TFNTwitterAccount
-- (BOOL)isDummyTest1FeatureEnabled {
+// The redesign switch's value: on under Liquid Glass, off under Classic and in safe mode.
+BOOL PFBNativeGlassSwitchValue(void) {
     if (gPFBNativeGlassAsked) {
         PFBNativeGlassCountLaunch();
         PFBCOMPAT_ACTION(PFBCompat_enable_liquid_glass, @"native glass gate value given");
         return YES;
     }
     PFBCOMPAT_OBSERVE(PFBCompat_enable_liquid_glass, @"native glass gate read");
-    return %orig;
+    return NO;
 }
-%end
 
 void PFBAppLifecycleStart(void) {
     // enable_liquid_glass is read straight from NSUserDefaults, here and in the

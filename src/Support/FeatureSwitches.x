@@ -190,12 +190,11 @@ static NSNumber* FeatureSwitchOverrideValueForKey(NSString* key) {
         return @YES;
     }
 
-    // Twitter carries its own Liquid Glass redesign behind this switch, with the bar
-    // geometry that goes with it. Asking for it beats lying to UIKit, which leaves the
-    // app laying out for a design it was never told of.
+    // Twitter's own Liquid Glass redesign, with its bar geometry, opens on this switch
+    // alone: it follows Visual style, so Classic keeps it closed.
     if ([key isEqualToString:@"ios_liquid_glass_redesign_enabled"] ||
         [key isEqualToString:@"xchat_liquid_glass_convo_header_enabled"]) {
-        return [PFBSettings boolForKey:@"enable_liquid_glass"] ? @YES : nil;
+        return PFBNativeGlassSwitchValue() ? @YES : @NO;
     }
 
     // From Twitter 12.50, this switch takes the highlights off the Liquid Glass tab bar,

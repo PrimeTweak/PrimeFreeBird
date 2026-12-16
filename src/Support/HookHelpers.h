@@ -102,10 +102,11 @@ void PFBMaybeHandleHarvestWebView(__unsafe_unretained id webViewController);
 // The mobile Safari user agent presented by the web views and web requests (HookHelpers.m).
 FOUNDATION_EXPORT NSString* const PFBMobileSafariUserAgent;
 
-// Twitter's own Liquid Glass: whether its second gate value is given at this launch, and the
-// key counting launches that ended early with it given (AppLifecycle.x).
+// Twitter's own Liquid Glass: whether it is asked for at this launch, its redesign switch's
+// value, and the key counting launches that ended early with it asked for (AppLifecycle.x).
 FOUNDATION_EXPORT NSString* const PFBNativeGlassEarlyExitsKey;
 FOUNDATION_EXPORT BOOL PFBNativeGlassAsked(void);
+FOUNDATION_EXPORT BOOL PFBNativeGlassSwitchValue(void);
 // YES when a usable web session (auth_token + ct0) is available (WebCreateTweet.x).
 BOOL PFBHasUsableWebCredentials(void);
 // A GET signed with the web session, with its path's transaction id when one is ready; nil
