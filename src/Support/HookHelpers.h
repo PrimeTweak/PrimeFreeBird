@@ -28,6 +28,9 @@ void PFBWalkAllSubviews(UIView* view, NSInteger maxDepth, void (^block)(UIView* 
 // TFNDataViewItem unwrapping for timeline section filtering (HookHelpers.m)
 id PFBUnwrapDataViewItem(id item);
 
+// An object's value from its own getter for key, nil without one (HookHelpers.m)
+id PFBGetterValue(id object, NSString* key);
+
 // A bar material pinned behind a view's contents, invisible until something
 // scrolls under it.
 UIVisualEffectView* PFBMaterialBehind(UIView* host);

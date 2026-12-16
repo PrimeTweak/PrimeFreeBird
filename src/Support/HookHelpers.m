@@ -47,6 +47,24 @@ void PFBWalkAllSubviews(UIView* view, NSInteger maxDepth, void (^block)(UIView* 
 // Module content reaches the section arrays wrapped in TFNDataViewItem (the
 // real view model is its -item); standalone timeline items are the view model
 // directly.
+// Never key-value coding: for a key with no getter it reads the ivar itself, and a Swift
+// ivar with no Objective-C type crashes it.
+id PFBGetterValue(id object, NSString* key) {
+    SEL getter = key.length ? NSSelectorFromString(key) : NULL;
+    if (!object || !getter || ![object respondsToSelector:getter]) {
+        return nil;
+    }
+    NSMethodSignature* signature = [object methodSignatureForSelector:getter];
+    if (signature.numberOfArguments != 2 || signature.methodReturnType[0] != '@') {
+        return nil;
+    }
+    @try {
+        return ((id (*)(id, SEL))objc_msgSend)(object, getter);
+    } @catch (__unused NSException* exception) {
+        return nil;
+    }
+}
+
 id PFBUnwrapDataViewItem(id item) {
     if ([item isKindOfClass:objc_getClass("TFNDataViewItem")] &&
         [item respondsToSelector:@selector(item)]) {

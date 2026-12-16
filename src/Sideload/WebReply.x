@@ -17,22 +17,12 @@ static TFNTwitterStatus* statusFromObject(id object) {
         return (TFNTwitterStatus*)object;
     }
 
-    @try {
-        id tweet = [object valueForKey:@"tweet"];
-        if ([tweet isKindOfClass:%c(TFNTwitterStatus)]) {
-            return (TFNTwitterStatus*)tweet;
+    for (NSString* key in @[ @"tweet", @"status" ]) {
+        id candidate = PFBGetterValue(object, key);
+        if ([candidate isKindOfClass:%c(TFNTwitterStatus)]) {
+            return (TFNTwitterStatus*)candidate;
         }
-    } @catch (__unused NSException* exception) {
     }
-
-    @try {
-        id status = [object valueForKey:@"status"];
-        if ([status isKindOfClass:%c(TFNTwitterStatus)]) {
-            return (TFNTwitterStatus*)status;
-        }
-    } @catch (__unused NSException* exception) {
-    }
-
     return nil;
 }
 

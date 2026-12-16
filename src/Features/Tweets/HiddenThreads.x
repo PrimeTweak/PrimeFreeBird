@@ -190,12 +190,9 @@ static id PFBStatusFromModel(id model) {
         return model;
     }
     for (NSString* key in @[ @"status", @"tweet", @"canonicalStatus" ]) {
-        @try {
-            id candidate = [model valueForKey:key];
-            if (PFBRespondsToStatusValue(candidate)) {
-                return candidate;
-            }
-        } @catch (__unused NSException* exception) {
+        id candidate = PFBGetterValue(model, key);
+        if (PFBRespondsToStatusValue(candidate)) {
+            return candidate;
         }
     }
     unsigned int count = 0;
@@ -350,13 +347,7 @@ static id PFBStatusUpFrom(UIView* button, BOOL conversationOnly) {
     UIView* node = button;
     NSInteger depth = 0;
     while (node && depth < 14) {
-        id model = nil;
-        @try {
-            model = [node valueForKey:@"viewModel"];
-        } @catch (__unused NSException* exception) {
-            model = nil;
-        }
-        id status = PFBStatusFromModel(model);
+        id status = PFBStatusFromModel(PFBGetterValue(node, @"viewModel"));
         if (status && (!conversationOnly || PFBModelIsConversation(status))) {
             return status;
         }
