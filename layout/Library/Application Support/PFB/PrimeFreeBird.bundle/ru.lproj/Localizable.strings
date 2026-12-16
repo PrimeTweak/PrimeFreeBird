@@ -197,6 +197,8 @@
 "MODERN_SETTINGS_MEDIA_SUBTITLE" = "Скачивание, воспроизведение, качество и отображение.";
 "DOWNLOAD_VIDEOS_TITLE" = "Видео и GIF";
 "DOWNLOAD_VIDEOS_DETAIL" = "Сохраняет видео или GIF из его меню долгого нажатия.";
+"DOWNLOAD_AUDIO_TITLE" = "Аудио";
+"DOWNLOAD_AUDIO_DETAIL" = "Сохраняет звук видео из его меню долгого нажатия.";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "Лучшее качество";
 "DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Пропускает меню качества и сохраняет лучшее видео.";
 "DIRECT_SAVE_TITLE" = "Сохранять в Фото";

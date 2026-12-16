@@ -197,6 +197,8 @@
 "MODERN_SETTINGS_MEDIA_SUBTITLE" = "İndirmeler, oynatma, kalite ve düzen.";
 "DOWNLOAD_VIDEOS_TITLE" = "Videolar ve GIF’ler";
 "DOWNLOAD_VIDEOS_DETAIL" = "Bir videoyu veya GIF’i, üzerine uzun basınca açılan menüden kaydet.";
+"DOWNLOAD_AUDIO_TITLE" = "Ses";
+"DOWNLOAD_AUDIO_DETAIL" = "Bir videonun sesini, üzerine uzun basınca açılan menüden kaydet.";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "En iyi kalite";
 "DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Kalite menüsünü atla ve en iyi videoyu kaydet.";
 "DIRECT_SAVE_TITLE" = "Fotoğraflara kaydet";

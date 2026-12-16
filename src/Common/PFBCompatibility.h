@@ -52,6 +52,7 @@ typedef NS_ENUM(NSInteger, PFBCompatOption) {
     PFBCompat_reply_sorting,
     PFBCompat_restore_reply_context,
     PFBCompat_download_videos,
+    PFBCompat_download_audio,
     PFBCompat_download_highest_quality,
     PFBCompat_direct_save,
     PFBCompat_tweet_to_image,

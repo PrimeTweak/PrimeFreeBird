@@ -193,6 +193,8 @@
 "MODERN_SETTINGS_MEDIA_SUBTITLE" = "Téléchargements, lecture, qualité et mise en page.";
 "DOWNLOAD_VIDEOS_TITLE" = "Vidéos et GIF";
 "DOWNLOAD_VIDEOS_DETAIL" = "Enregistre une vidéo ou un GIF depuis son menu d’appui long.";
+"DOWNLOAD_AUDIO_TITLE" = "Audio";
+"DOWNLOAD_AUDIO_DETAIL" = "Enregistre le son d’une vidéo depuis son menu d’appui long.";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "Meilleure qualité";
 "DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Saute le menu de qualité et enregistre la meilleure vidéo.";
 "DIRECT_SAVE_TITLE" = "Enregistrer dans Photos";

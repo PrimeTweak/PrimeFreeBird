@@ -197,6 +197,8 @@
 "MODERN_SETTINGS_MEDIA_SUBTITLE" = "Pobieranie, odtwarzanie, jakość i układ.";
 "DOWNLOAD_VIDEOS_TITLE" = "Filmy i GIF-y";
 "DOWNLOAD_VIDEOS_DETAIL" = "Zapisuje film lub GIF z menu po jego przytrzymaniu.";
+"DOWNLOAD_AUDIO_TITLE" = "Dźwięk";
+"DOWNLOAD_AUDIO_DETAIL" = "Zapisuje dźwięk filmu z menu po jego przytrzymaniu.";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "Najlepsza jakość";
 "DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Pomija menu jakości i zapisuje najlepszy film.";
 "DIRECT_SAVE_TITLE" = "Zapisuj w Zdjęciach";

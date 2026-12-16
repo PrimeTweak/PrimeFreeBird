@@ -197,6 +197,8 @@
 "MODERN_SETTINGS_MEDIA_SUBTITLE" = "Downloads, Wiedergabe, Qualität und Layout.";
 "DOWNLOAD_VIDEOS_TITLE" = "Videos und GIFs";
 "DOWNLOAD_VIDEOS_DETAIL" = "Speichert ein Video oder GIF über das Menü, das sich bei langem Drücken darauf öffnet.";
+"DOWNLOAD_AUDIO_TITLE" = "Audio";
+"DOWNLOAD_AUDIO_DETAIL" = "Speichert den Ton eines Videos über das Menü, das sich bei langem Drücken darauf öffnet.";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "Beste Qualität";
 "DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Überspringt das Qualitätsmenü und speichert das beste Video.";
 "DIRECT_SAVE_TITLE" = "In „Fotos“ speichern";

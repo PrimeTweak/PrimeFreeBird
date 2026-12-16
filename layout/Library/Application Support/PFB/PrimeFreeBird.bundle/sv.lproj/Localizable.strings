@@ -197,6 +197,8 @@
 "MODERN_SETTINGS_MEDIA_SUBTITLE" = "Nedladdningar, uppspelning, kvalitet och layout.";
 "DOWNLOAD_VIDEOS_TITLE" = "Videor och GIF:ar";
 "DOWNLOAD_VIDEOS_DETAIL" = "Spara en video eller GIF från menyn när du trycker länge på den.";
+"DOWNLOAD_AUDIO_TITLE" = "Ljud";
+"DOWNLOAD_AUDIO_DETAIL" = "Spara ljudet från en video via menyn när du trycker länge på den.";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "Bästa kvalitet";
 "DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Hoppa över kvalitetsmenyn och spara den bästa videon.";
 "DIRECT_SAVE_TITLE" = "Spara till Bilder";

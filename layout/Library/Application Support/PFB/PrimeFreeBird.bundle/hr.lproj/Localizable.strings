@@ -197,6 +197,8 @@
 "MODERN_SETTINGS_MEDIA_SUBTITLE" = "Preuzimanja, reprodukcija, kvaliteta i prikaz.";
 "DOWNLOAD_VIDEOS_TITLE" = "Videozapisi i GIF-ovi";
 "DOWNLOAD_VIDEOS_DETAIL" = "Spremi videozapis ili GIF iz izbornika dugog pritiska na njega.";
+"DOWNLOAD_AUDIO_TITLE" = "Zvuk";
+"DOWNLOAD_AUDIO_DETAIL" = "Spremi zvuk videozapisa iz izbornika dugog pritiska na njega.";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "Najbolja kvaliteta";
 "DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Preskoči izbornik kvalitete i spremi najbolji videozapis.";
 "DIRECT_SAVE_TITLE" = "Spremi u Fotografije";

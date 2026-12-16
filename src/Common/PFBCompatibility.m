@@ -107,6 +107,7 @@ static const PFBCompatMeta kMeta[] = {
     {PFBCompat_disable_sensitive_tweet_warnings, "disable_sensitive_tweet_warnings", "DISABLE_SENSITIVE_TWEET_WARNINGS_TITLE", "MODERN_SETTINGS_TWEETS_TITLE"},
     {PFBCompat_bypass_age_verification, "bypass_age_verification", "BYPASS_AGE_VERIFICATION_TITLE", "MODERN_SETTINGS_TWEETS_TITLE"},
     {PFBCompat_download_videos, "download_videos", "DOWNLOAD_VIDEOS_TITLE", "MODERN_SETTINGS_MEDIA_TITLE"},
+    {PFBCompat_download_audio, "download_audio", "DOWNLOAD_AUDIO_TITLE", "MODERN_SETTINGS_MEDIA_TITLE"},
     {PFBCompat_download_highest_quality, "download_highest_quality", "DOWNLOAD_HIGHEST_QUALITY_TITLE", "MODERN_SETTINGS_MEDIA_TITLE"},
     {PFBCompat_direct_save, "direct_save", "DIRECT_SAVE_TITLE", "MODERN_SETTINGS_MEDIA_TITLE"},
     {PFBCompat_tweet_to_image, "tweet_to_image", "TWEET_TO_IMAGE_TITLE", "MODERN_SETTINGS_MEDIA_TITLE"},
@@ -836,6 +837,10 @@ static const PFBCompatReq kReqs[] = {
     {PFBCompat_download_videos, "_TtC16ChatConversation21MessageAttachmentView", "-layoutSubviews"},
     {PFBCompat_download_videos, "UIActivityViewController", "-initWithActivityItems:applicationActivities:"},
     {PFBCompat_download_videos, "UIMenu", "-menuByReplacingChildren:"},
+    {PFBCompat_download_audio, "UIMenu", "+menuWithTitle:children:"},
+    {PFBCompat_download_audio, "UIMenu", "-menuByReplacingChildren:"},
+    {PFBCompat_download_audio, "_TtC16ChatConversation21MessageAttachmentView", "-layoutSubviews"},
+    {PFBCompat_download_audio, "UIActivityViewController", "-initWithActivityItems:applicationActivities:"},
     {PFBCompat_tweet_to_image, "TTAStatusInlineShareButton", "-didLongPressActionButton:"},
     {PFBCompat_tap_to_pause, "T1InlineVideoView", "-handleTapWithTapRecognizer:"},
     {PFBCompat_tap_to_pause, "TAVPlayer", "-play"},
@@ -1235,6 +1240,11 @@ static const PFBCompatReq kReqs[] = {
     {PFBCompat_download_videos, "TFNHUD", "-initWithText:"},
     {PFBCompat_download_videos, "TFNActiveTextItem", "-initWithTextModel:activeRanges:"},
     {PFBCompat_download_videos, "UIImage", "+tfn_vectorImageNamed:fitsSize:fillColor:"},
+    {PFBCompat_download_audio, "TFSTwitterEntityMedia", "-videoInfo"},
+    {PFBCompat_download_audio, "TFSTwitterEntityMedia", "-mediaType"},
+    {PFBCompat_download_audio, "TFSTwitterEntityMediaVideoInfo", "-variants"},
+    {PFBCompat_download_audio, "TFSTwitterEntityMediaVideoVariant", "-url"},
+    {PFBCompat_download_audio, "TFSTwitterEntityMediaVideoVariant", "-contentType"},
     {PFBCompat_download_highest_quality, "TFSTwitterEntityMedia", "-videoInfo"},
     {PFBCompat_download_highest_quality, "TFSTwitterEntityMedia", "-mediaType"},
     {PFBCompat_download_highest_quality, "TFSTwitterEntityMediaVideoInfo", "-variants"},
@@ -1947,6 +1957,7 @@ static const PFBCompatName kNames[] = {
     {PFBCompat_copy_profile_info, "Features/Profiles/Profile.x", "userID"},
     {PFBCompat_disable_immersive_scroll, "Features/Media/ImmersivePlayer.x", "$__lazy_storage_$_panRecognizer"},
     {PFBCompat_download_videos, "Features/Media/MediaDownloads.x", "entities"},
+    {PFBCompat_download_audio, "Features/Media/MediaDownloads.x", "entities"},
     {PFBCompat_download_videos, "Features/Media/MediaDownloads.x", "title"},
     {PFBCompat_enable_liquid_glass, "Features/Appearance/Theme.x", "badgeColor"},
     {PFBCompat_enable_liquid_glass, "Features/Appearance/Theme.x", "badgeCount"},
@@ -2221,6 +2232,7 @@ static const PFBCompatName kNames[] = {
     {PFBCompat_tap_to_pause, "Features/Media/ImmersivePlayer.x", "sound_off"},
     {PFBCompat_download_videos, "Features/Media/PFBDownloadInlineButton.m", "arrow_down_circle_stroke"},
     {PFBCompat_download_videos, "Features/Media/PFBDownloadInlineButton.m", "duration"},
+    {PFBCompat_download_audio, "Features/Media/PFBDownloadInlineButton.m", "duration"},
     {PFBCompat_muted_words, "Features/Timelines/PFBMutedTermCell.m", "close_circle_fill"},
     {PFBCompat_advanced_search, "Features/Search/PFBAdvDateCell.m", "close_circle_fill"},
     {PFBCompat_advanced_search, "Features/Search/PFBAdvancedSearchViewController.m", "close_nomargin"},
@@ -2304,6 +2316,7 @@ static const PFBCompatName kNames[] = {
     {PFBCompatOptionCount, "Sideload/PFBReplyWebViewController.m", "VIEW_ACTION_LABEL"},
     {PFBCompat_direct_save, "Features/Media/PFBDownloadInlineButton.m", "DOWNLOAD_TOAST_MESSAGE"},
     {PFBCompat_download_videos, "Features/Media/PFBDownloadInlineButton.m", "DOWNLOAD_ERROR_TOAST_MESSAGE"},
+    {PFBCompat_download_audio, "Features/Media/PFBDownloadInlineButton.m", "DOWNLOAD_ERROR_TOAST_MESSAGE"},
     {PFBCompat_direct_save, "Features/Media/PFBDownloadInlineButton.m", "PHOTO_LIBRARY_EXPORT_ERROR_TOAST_MESSAGE"},
     {PFBCompatOptionCount, "Debug/PFBCompatibilityReportViewController.m", "bulleted_list"},
     {PFBCompatOptionCount, "Debug/PFBCompatibilityReportViewController.m", "skip_forward"},
@@ -2667,6 +2680,7 @@ static const PFBCompatContract kContract[] = {
     {PFBCompat_unified_notifications, "tab ntab", NULL},
     {PFBCompat_notif_search_bar, "tab ntab", NULL},
     {PFBCompat_download_videos, "video long press", NULL},
+    {PFBCompat_download_audio, "video long press", NULL},
     {PFBCompat_download_highest_quality, "video long press", NULL},
     {PFBCompat_direct_save, "video long press", NULL},
     {PFBCompat_tweet_to_image, "Tweet buttons", NULL},
@@ -4204,6 +4218,7 @@ static BOOL optionEnabled(const PFBCompatMeta* meta) {
         case PFBCompat_disable_auto_translate:
             // An inverted switch: shown On while the stored key is off.
             return ![PFBSettings boolForKey:key];
+        case PFBCompat_download_audio:
         case PFBCompat_download_highest_quality:
         case PFBCompat_direct_save:
             return [PFBSettings boolForKey:key] && [PFBSettings boolForKey:@"download_videos"];

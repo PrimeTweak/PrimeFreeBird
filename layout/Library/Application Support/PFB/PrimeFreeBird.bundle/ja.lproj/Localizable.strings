@@ -197,6 +197,8 @@
 "MODERN_SETTINGS_MEDIA_SUBTITLE" = "ダウンロード、再生、画質、レイアウト。";
 "DOWNLOAD_VIDEOS_TITLE" = "動画とGIF";
 "DOWNLOAD_VIDEOS_DETAIL" = "動画やGIFを長押しメニューから保存します。";
+"DOWNLOAD_AUDIO_TITLE" = "音声";
+"DOWNLOAD_AUDIO_DETAIL" = "動画の音声を長押しメニューから保存します。";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "最高画質";
 "DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "画質メニューを飛ばして最高画質の動画を保存します。";
 "DIRECT_SAVE_TITLE" = "写真に保存";

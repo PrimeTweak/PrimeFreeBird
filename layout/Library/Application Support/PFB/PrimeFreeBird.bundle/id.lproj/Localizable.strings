@@ -197,6 +197,8 @@
 "MODERN_SETTINGS_MEDIA_SUBTITLE" = "Unduhan, pemutaran, kualitas, dan tata letak.";
 "DOWNLOAD_VIDEOS_TITLE" = "Video dan GIF";
 "DOWNLOAD_VIDEOS_DETAIL" = "Simpan video atau GIF dari menu yang muncul saat ditekan lama.";
+"DOWNLOAD_AUDIO_TITLE" = "Audio";
+"DOWNLOAD_AUDIO_DETAIL" = "Simpan suara video dari menu yang muncul saat ditekan lama.";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "Kualitas terbaik";
 "DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Lewati menu kualitas dan simpan video terbaik.";
 "DIRECT_SAVE_TITLE" = "Simpan ke Foto";

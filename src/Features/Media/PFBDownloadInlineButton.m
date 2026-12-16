@@ -185,6 +185,8 @@ static void PFBLookUpStreamSizes(NSURL* url, BOOL hasMP4,
                                                            [PFBManager getVideoQuality:PFBLargestVideo(mp4URLs).absoluteString]]
                               : @"HLS only, no MP4 (dry run)";
         PFBCOMPAT_OBSERVE(PFBCompat_download_highest_quality, @"%@", found);
+        PFBCOMPAT_OBSERVE(PFBCompat_download_audio, @"%@",
+                          mp4URLs.count ? @"sound source read (dry run)" : @"HLS only, no sound to copy (dry run)");
         PFBCOMPAT_OBSERVE(PFBCompat_direct_save, @"download path read (dry run)");
         return;
     }
@@ -192,7 +194,26 @@ static void PFBLookUpStreamSizes(NSURL* url, BOOL hasMP4,
 }
 
 #pragma mark - Download handler
++ (BOOL)hasAudioInMediaEntities:(NSArray*)mediaEntities {
+    for (TFSTwitterEntityMedia* media in mediaEntities) {
+        if ([media isKindOfClass:objc_getClass("TFSTwitterEntityMedia")] && media.mediaType == 3 &&
+            PFBLargestMP4(media)) {
+            return YES;
+        }
+    }
+    return NO;
+}
+
 - (void)presentDownloadOptionsForMediaEntities:(NSArray*)mediaEntities {
+    [self presentOptionsForMediaEntities:mediaEntities audio:NO];
+}
+
+- (void)downloadAudioForMediaEntities:(NSArray*)mediaEntities {
+    [self presentOptionsForMediaEntities:mediaEntities audio:YES];
+}
+
+// The video's own downloads, or its sound alone.
+- (void)presentOptionsForMediaEntities:(NSArray*)mediaEntities audio:(BOOL)audio {
     @try {
         // The first item of a sheet is its title; the leading line break spaces it from
         // the sheet's top edge.
@@ -337,18 +358,15 @@ static void PFBLookUpStreamSizes(NSURL* url, BOOL hasMP4,
                              }];
         };
 
-        // A video's sound, copied out of an MP4 as is.
-        TFNActionItem* (^makeAudioItem)(NSURL*, double) = ^TFNActionItem*(NSURL* url, double durationMs) {
-            return [objc_getClass("TFNActionItem")
-                actionItemWithTitle:[[PFBBundle sharedBundle] localizedStringForKey:@"DOWNLOAD_AUDIO_OPTION_TITLE"]
-                          imageName:@"arrow_down_circle_stroke"
-                             action:^{
-                                 ffmpegDownload([NSString stringWithFormat:@"-i %@ -map 0:a:0 -vn -c:a copy -f mp4",
-                                                                           url.absoluteString],
-                                                @"m4a", durationMs, nil, ^{
-                                                    PFBCOMPAT_ACTION(PFBCompat_download_videos, @"audio downloaded");
-                                                });
-                             }];
+        // A video's sound, copied out of its largest MP4 as is.
+        void (^downloadAudio)(TFSTwitterEntityMedia*) = ^(TFSTwitterEntityMedia* media) {
+            TFSTwitterEntityMediaVideoInfo* videoInfo = media.videoInfo;
+            double durationMs = [videoInfo respondsToSelector:@selector(duration)] ? videoInfo.duration * 1000.0 : 0;
+            ffmpegDownload([NSString stringWithFormat:@"-i %@ -map 0:a:0 -vn -c:a copy -f mp4",
+                                                      PFBLargestMP4(media).absoluteString],
+                           @"m4a", durationMs, nil, ^{
+                               PFBCOMPAT_ACTION(PFBCompat_download_audio, @"audio downloaded");
+                           });
         };
 
         // videoInfo.variants backs both video and GIF; photos carry none. The MP4 sizes come
@@ -413,10 +431,6 @@ static void PFBLookUpStreamSizes(NSURL* url, BOOL hasMP4,
                     [offered addObject:size];
                     [items addObject:makeHLSItem(m3u8URL, size, durationMs)];
                 }
-                // A GIF has no sound; a video's comes from its largest MP4.
-                if (!isGIF && mp4URLs.count > 0) {
-                    [items addObject:makeAudioItem(PFBLargestVideo(mp4URLs), durationMs)];
-                }
                 done(titleKey, items);
             };
 
@@ -443,14 +457,19 @@ static void PFBLookUpStreamSizes(NSURL* url, BOOL hasMP4,
         };
 
         // Videos and GIFs only, so the choice of one or all counts the videos, not
-        // every media of the Tweet.
+        // every media of the Tweet. A sound comes only from a video with an MP4.
         NSMutableArray<TFSTwitterEntityMedia*>* videoEntities =
             [NSMutableArray new];
         for (TFSTwitterEntityMedia* media in mediaEntities) {
-            if ((media.mediaType == 2 || media.mediaType == 3) &&
-                media.videoInfo.variants.count > 0) {
+            BOOL offered = audio ? media.mediaType == 3 && PFBLargestMP4(media)
+                                 : (media.mediaType == 2 || media.mediaType == 3) && media.videoInfo.variants.count > 0;
+            if (offered) {
                 [videoEntities addObject:media];
             }
+        }
+        if (audio && videoEntities.count == 0) {
+            PFBShowDownloadFailure(@"UNKNOWN_ERROR");
+            return;
         }
 
         // Twitter's Tray once what opened it has closed, so a video's qualities can follow the
@@ -489,13 +508,17 @@ static void PFBLookUpStreamSizes(NSURL* url, BOOL hasMP4,
                                               (unsigned long)idx + 1]
                                             imageName:@"arrow_down_circle_stroke"
                                                action:^{
-                                                   buildVariantItems(media, presentSheet);
+                                                   if (audio) {
+                                                       downloadAudio(media);
+                                                   } else {
+                                                       buildVariantItems(media, presentSheet);
+                                                   }
                                                }]];
             }];
 
             // One entry saves the largest mp4 of every video. The downloads run one
             // after the other, as they share the HUD, then are saved together.
-            BOOL allVideos = YES;
+            BOOL allVideos = !audio;
             for (TFSTwitterEntityMedia* media in videoEntities) {
                 allVideos = allVideos && media.mediaType == 3;
             }
@@ -546,6 +569,8 @@ static void PFBLookUpStreamSizes(NSURL* url, BOOL hasMP4,
                              atIndex:0];
             }
             presentSheet(@"DOWNLOAD_PICK_VIDEO_TITLE", groups);
+        } else if (audio) {
+            downloadAudio(videoEntities.firstObject);
         } else {
             buildVariantItems(videoEntities.firstObject, presentSheet);
         }

@@ -197,6 +197,8 @@
 "MODERN_SETTINGS_MEDIA_SUBTITLE" = "التنزيلات والتشغيل والجودة وطريقة العرض.";
 "DOWNLOAD_VIDEOS_TITLE" = "الفيديوهات وصور GIF";
 "DOWNLOAD_VIDEOS_DETAIL" = "احفظ الفيديو أو صورة GIF من قائمة الضغط المطوّل.";
+"DOWNLOAD_AUDIO_TITLE" = "الصوت";
+"DOWNLOAD_AUDIO_DETAIL" = "احفظ صوت الفيديو من قائمة الضغط المطوّل.";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "أفضل جودة";
 "DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "تخطي قائمة الجودة وحفظ أفضل فيديو.";
 "DIRECT_SAVE_TITLE" = "حفظ في الصور";

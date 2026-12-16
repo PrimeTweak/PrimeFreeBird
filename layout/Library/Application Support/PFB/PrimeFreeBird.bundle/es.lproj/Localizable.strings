@@ -197,6 +197,8 @@
 "MODERN_SETTINGS_MEDIA_SUBTITLE" = "Descargas, reproducción, calidad y diseño.";
 "DOWNLOAD_VIDEOS_TITLE" = "Videos y GIF";
 "DOWNLOAD_VIDEOS_DETAIL" = "Guarda un video o GIF desde el menú que aparece al mantenerlo pulsado.";
+"DOWNLOAD_AUDIO_TITLE" = "Audio";
+"DOWNLOAD_AUDIO_DETAIL" = "Guarda el sonido de un video desde el menú que aparece al mantenerlo pulsado.";
 "DOWNLOAD_HIGHEST_QUALITY_TITLE" = "Mejor calidad";
 "DOWNLOAD_HIGHEST_QUALITY_DETAIL" = "Omite el menú de calidad y guarda el mejor video.";
 "DIRECT_SAVE_TITLE" = "Guardar en Fotos";

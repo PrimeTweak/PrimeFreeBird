@@ -8,6 +8,16 @@ static UIImage* PFBDownloadGlyph(void) {
                               [UIImage systemImageNamed:@"arrow.down.circle"]);
 }
 
+// The entry that saves a video's sound, set under the video's own download entry.
+static UIAction* PFBAudioAction(NSString* identifier, void (^save)(void)) {
+    return [UIAction actionWithTitle:[[PFBBundle sharedBundle] localizedStringForKey:@"DOWNLOAD_AUDIO_OPTION_TITLE"]
+                               image:PFBDownloadGlyph()
+                          identifier:identifier
+                             handler:^(__kindof UIAction* _Nonnull action) {
+                                 save();
+                             }];
+}
+
 // MARK: - Chat video download
 
 // Chat media messages (ChatConversation.MessageAttachmentView) host a shared media
@@ -240,6 +250,10 @@ static const void* kPFBVoiceInteractionKey = &kPFBVoiceInteractionKey;
                     previewProvider:nil
                      actionProvider:^UIMenu* _Nullable(
                          NSArray<UIMenuElement*>* _Nonnull suggestedActions) {
+                         if (self.pfbDownloadHandler == nil) {
+                             self.pfbDownloadHandler = [%c(PFBDownloadInlineButton) new];
+                         }
+                         PFBDownloadInlineButton* handler = self.pfbDownloadHandler;
                          UIAction* saveAction = [UIAction
                              actionWithTitle:
                                  [[PFBBundle sharedBundle]
@@ -247,13 +261,18 @@ static const void* kPFBVoiceInteractionKey = &kPFBVoiceInteractionKey;
                                        image:PFBDownloadGlyph()
                                   identifier:nil
                                      handler:^(__kindof UIAction* _Nonnull action) {
-                                         if (self.pfbDownloadHandler == nil) {
-                                             self.pfbDownloadHandler = [%c(PFBDownloadInlineButton) new];
-                                         }
-                                         [self.pfbDownloadHandler
-                                             presentDownloadOptionsForMediaEntities:videoEntities];
+                                         [handler presentDownloadOptionsForMediaEntities:videoEntities];
                                      }];
-                         return [UIMenu menuWithTitle:@"" children:@[saveAction]];
+                         NSMutableArray* entries = [NSMutableArray arrayWithObject:saveAction];
+                         if (![PFBSettings boolForKey:@"download_audio"]) {
+                             PFBCOMPAT_OBSERVE(PFBCompat_download_audio, @"chat media menu found");
+                         } else if ([PFBDownloadInlineButton hasAudioInMediaEntities:videoEntities]) {
+                             PFBCOMPAT_ACTION(PFBCompat_download_audio, @"audio entry on chat media");
+                             [entries addObject:PFBAudioAction(nil, ^{
+                                          [handler downloadAudioForMediaEntities:videoEntities];
+                                      })];
+                         }
+                         return [UIMenu menuWithTitle:@"" children:entries];
                      }];
 }
 %end
@@ -445,9 +464,10 @@ static BOOL gPFBShareStartTaken;
 // since no entry is better than the wrong media.
 static const NSTimeInterval kPFBVMDFreshness = 3.0;
 
-// The added entry is told apart by identifier: the app's own entry can carry the
+// The added entries are told apart by identifier: the app's own entry can carry the
 // very same title.
 static NSString* const kPFBVMDActionIdentifier = @"com.primetweak.primefreebird.download-video";
+static NSString* const kPFBVMDAudioIdentifier = @"com.primetweak.primefreebird.download-audio";
 
 static id                    gPFBVMDStatus;        // tweet under the long press
 static NSTimeInterval        gPFBVMDStatusTime;
@@ -532,8 +552,11 @@ static BOOL PFBVMDTitleIsDownload(NSString* title, NSString* ours,
 }
 
 static BOOL PFBVMDIsOurs(id element) {
-    return [element isKindOfClass:[UIAction class]] &&
-           [((UIAction*)element).identifier isEqualToString:kPFBVMDActionIdentifier];
+    if (![element isKindOfClass:[UIAction class]]) {
+        return NO;
+    }
+    NSString* identifier = ((UIAction*)element).identifier;
+    return [identifier isEqualToString:kPFBVMDActionIdentifier] || [identifier isEqualToString:kPFBVMDAudioIdentifier];
 }
 
 // Guards against adding the entry twice when a menu is rebuilt.
@@ -593,7 +616,8 @@ static BOOL PFBVMDIsMediaMenu(NSArray* children) {
 }
 
 // The children to install: the added entry before the last item ("Share via..."), in
-// place of the app's own; unchanged without a fresh video Tweet or with the option off.
+// place of the app's own, with the sound's entry under it; unchanged without a fresh
+// video Tweet or with the option off.
 static NSArray* PFBVMDMenuChildren(NSArray* children) {
     if (children.count == 0) {
         return children;
@@ -634,7 +658,17 @@ static NSArray* PFBVMDMenuChildren(NSArray* children) {
         [downloader presentDownloadOptionsForMediaEntities:mediaEntities];
     }];
     NSMutableArray* augmented = [PFBVMDWithoutNativeDownload(children) mutableCopy];
-    [augmented insertObject:action atIndex:augmented.count ? augmented.count - 1 : 0];
+    NSUInteger index = augmented.count ? augmented.count - 1 : 0;
+    [augmented insertObject:action atIndex:index];
+    if (![PFBSettings boolForKey:@"download_audio"]) {
+        PFBCOMPAT_OBSERVE(PFBCompat_download_audio, @"video menu found");
+    } else if ([PFBDownloadInlineButton hasAudioInMediaEntities:mediaEntities]) {
+        PFBCOMPAT_ACTION(PFBCompat_download_audio, @"audio entry in a video menu");
+        [augmented insertObject:PFBAudioAction(kPFBVMDAudioIdentifier, ^{
+                       [downloader downloadAudioForMediaEntities:mediaEntities];
+                   })
+                        atIndex:index + 1];
+    }
     return augmented;
 }
 
