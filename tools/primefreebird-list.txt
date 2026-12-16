@@ -15,3 +15,8 @@
 ! 2026-11-24 journaldemontreal.com: empty top ad space div#banner.dfp-labeled, 150 px reserved, and an
 !   empty overlay dimming the screen by half, div#bannerOverlay.banner-overlay.
 !   Covered by the page engine's empty ad space rule (web-ads-engine.js).
+
+! 2026-12-16 journaldequebec.com: app download banner, div#appbanner.appbanner-dl-app, fixed over 61 % of
+!   the screen, inside div.rotobanner-container with the dimming div#bannerOverlay. Fanboy's list hides
+!   that container on tvanouvelles.ca only; journaldemontreal.com carries the same overlay (2026-11-24).
+journaldequebec.com,journaldemontreal.com##.rotobanner-container
