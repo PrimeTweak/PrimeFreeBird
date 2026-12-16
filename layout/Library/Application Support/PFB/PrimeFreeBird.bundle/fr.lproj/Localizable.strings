@@ -358,6 +358,7 @@
 "DOWNLOAD_PICK_FORMAT_TITLE" = "Choisir un format";
 "DOWNLOAD_VIDEO_NUMBER_TITLE" = "Vidéo %lu";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "Télécharger toutes les vidéos";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "Télécharger l’audio";
 
 /* ===== Profile actions ===== */
 "COPY_PROFILE_INFO_MENU_OPTION_1" = "Bio";

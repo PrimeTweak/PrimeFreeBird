@@ -13,14 +13,16 @@ static NSString* const WebBearer = @"Bearer "
                                    @"3D1Zv7ttfk8LF81IUq16cHjhLTvJu4FA33AGWWjCpTnA";
 
 static NSString* const WebQueryIDDefaultsKey = @"pfb_createtweet_queryid";
+static NSString* const WebNoteQueryIDDefaultsKey = @"pfb_createnotetweet_queryid";
 static NSString* const PeriscopeWebPath = @"/i/api/1.1/oauth/authenticate_periscope.json";
 static NSString* WebCreateTweetQueryID = @"vwzfnq1lLOa1Nfx7htM2mw";
+static NSString* WebCreateNoteTweetQueryID = @"SZfgMjZCY6hPBEzJ4h0K9Q";
 
 // MARK: - Session state
 
 // Latest cookies harvested from the app's web session (the account currently signed in
 // on the web). auth_multi carries the auth_token of every other signed-in account. These
-// four and the CreateTweet query ID are read and written under accountCacheLock().
+// four and the two posting query IDs are read and written under accountCacheLock().
 static NSString* WebCT0 = nil;
 static NSString* WebAuthToken = nil;
 static NSString* WebTwid = nil;
@@ -460,6 +462,13 @@ static NSString* createTweetPath(void) {
     }
 }
 
+// A long post (more than 280 characters) is its own operation, CreateNoteTweet.
+static NSString* createNoteTweetPath(void) {
+    @synchronized(accountCacheLock()) {
+        return [NSString stringWithFormat:@"/graphql/%@/CreateNoteTweet", WebCreateNoteTweetQueryID];
+    }
+}
+
 // Mints in the page, where X's own generator runs; one request per key at a time.
 static void refreshXTIDFor(NSString* method, NSString* path) {
     xtidPrepare();
@@ -483,27 +492,44 @@ static void refreshXTIDFor(NSString* method, NSString* path) {
             }
             return;
         }
-        [webView callAsyncJavaScript:@"return await window.__pfbTransactionId(path, method);"
+        // Answers [id or "ERR:<reason>", build that made it]; the report gets the build
+        // when it is the ES-module one, and the reason when no id was made.
+        [webView callAsyncJavaScript:@"const t = await window.__pfbTransactionId(path, method);"
+                                     @" return [t, window.__pfbXTIDWay || \"\"];"
                            arguments:@{@"method": verb, @"path": path}
                              inFrame:nil
                       inContentWorld:WKContentWorld.pageWorld
                    completionHandler:^(id result, __unused NSError* error) {
-                       BOOL ok = [result isKindOfClass:[NSString class]] &&
-                                 [(NSString*)result length] > 10 &&
-                                 ![(NSString*)result hasPrefix:@"ERR:"];
+                       NSArray* pair = [result isKindOfClass:[NSArray class]] ? result : nil;
+                       id token = pair.count > 0 ? pair[0] : nil;
+                       id way = pair.count > 1 ? pair[1] : nil;
+                       BOOL ok = [token isKindOfClass:[NSString class]] &&
+                                 [(NSString*)token length] > 10 &&
+                                 ![(NSString*)token hasPrefix:@"ERR:"];
                        @synchronized(WebXTIDLock) {
                            [WebXTIDMinting removeObject:key];
                            if (ok) {
-                               WebXTIDByKey[key] = [result copy];
+                               WebXTIDByKey[key] = [token copy];
                            }
+                       }
+                       if (ok) {
+                           PFBCompatReach(PFBCompatPath_web_xtid);
+                           if ([way isEqual:@"modules"]) {
+                               PFBCompatMeasure(@"transaction ids",
+                                                @"made by the ES-module build", 4);
+                           }
+                       } else if ([token isKindOfClass:[NSString class]]) {
+                           PFBCompatMeasure(@"transaction ids",
+                                            [NSString stringWithFormat:@"not made: %@", token], 4);
                        }
                    }];
     });
 }
 
-// Keeps the CreateTweet id warm.
+// Keeps the Tweet and long post ids warm.
 static void refreshXTID(void) {
     refreshXTIDFor(@"POST", createTweetPath());
+    refreshXTIDFor(@"POST", createNoteTweetPath());
 }
 
 // MARK: - Native bootstrap webview (per-account web session)
@@ -615,11 +641,15 @@ void PFBMaybeHandleHarvestWebView(__unsafe_unretained id webViewController) {
 
 // The CreateTweet rewrite needs the web session ready before the first Tweet is sent.
 void PFBPrewarmWebCookiesIfNeeded(void) {
-    NSString* savedQueryID =
-        [[NSUserDefaults standardUserDefaults] stringForKey:WebQueryIDDefaultsKey];
-    if (savedQueryID.length) {
-        @synchronized(accountCacheLock()) {
+    NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
+    NSString* savedQueryID = [defaults stringForKey:WebQueryIDDefaultsKey];
+    NSString* savedNoteQueryID = [defaults stringForKey:WebNoteQueryIDDefaultsKey];
+    @synchronized(accountCacheLock()) {
+        if (savedQueryID.length) {
             WebCreateTweetQueryID = [savedQueryID copy];
+        }
+        if (savedNoteQueryID.length) {
+            WebCreateNoteTweetQueryID = [savedNoteQueryID copy];
         }
     }
 
@@ -905,20 +935,17 @@ static BOOL resolveWebCreds(NSString* userID, NSString** outAuthToken, NSString*
 
 // MARK: - Request transform
 
-// The session is attached only for an HTTPS request to X itself: the path alone
-// could match a third-party URL.
+// A Tweet or a long post. The session is attached only for an HTTPS request to X itself:
+// the path alone could match a third-party URL.
 static BOOL isCreateTweetURL(NSURL* url) {
     return [url.scheme isEqualToString:@"https"] && PFBIsXDomain(url.host) &&
-           [url.path hasSuffix:@"/CreateTweet"];
+           ([url.path hasSuffix:@"/CreateTweet"] || [url.path hasSuffix:@"/CreateNoteTweet"]);
 }
 
-// The queryId sits in the request path: .../graphql/<queryId>/CreateTweet
+// The queryId sits in the request path: .../graphql/<queryId>/<operation>
 static NSString* queryIDFromCreateTweetURL(NSURL* url) {
     NSArray<NSString*>* components = url.path.pathComponents;
-    if (components.count >= 2 && [components.lastObject isEqualToString:@"CreateTweet"]) {
-        return components[components.count - 2];
-    }
-    return nil;
+    return components.count >= 2 ? components[components.count - 2] : nil;
 }
 
 // The native request signs with OAuth: oauth_token="<userID>-<secret>".
@@ -1052,7 +1079,7 @@ static NSMutableURLRequest* webPathRequest(NSURLRequest* request, NSString* host
     return outgoing;
 }
 
-// A web-authenticated copy of a request the native path refuses (CreateTweet, the Periscope
+// A web-authenticated copy of a request the native path refuses (Tweets, the Periscope
 // token, mute lists, Grok, account settings, extended profiles), or nil for any other request.
 static NSMutableURLRequest* webRequestFromNativeSend(NSURLRequest* request) {
     // A request already rebuilt carries the web auth type: it is not rebuilt twice.
@@ -1108,19 +1135,29 @@ static NSMutableURLRequest* webRequestFromNativeSend(NSURLRequest* request) {
         return nil;
     }
 
+    // The app's own query ID for the operation is kept, so the transaction id is made for
+    // the exact path it sends.
+    BOOL longPost = [request.URL.path hasSuffix:@"/CreateNoteTweet"];
     NSString* queryID = queryIDFromCreateTweetURL(request.URL);
     BOOL newQueryID = NO;
     @synchronized(accountCacheLock()) {
-        if (queryID.length && ![queryID isEqualToString:WebCreateTweetQueryID]) {
-            WebCreateTweetQueryID = [queryID copy];
+        NSString* known = longPost ? WebCreateNoteTweetQueryID : WebCreateTweetQueryID;
+        if (queryID.length && ![queryID isEqualToString:known]) {
+            if (longPost) {
+                WebCreateNoteTweetQueryID = [queryID copy];
+            } else {
+                WebCreateTweetQueryID = [queryID copy];
+            }
             newQueryID = YES;
         }
     }
     if (newQueryID) {
-        [[NSUserDefaults standardUserDefaults] setObject:queryID forKey:WebQueryIDDefaultsKey];
+        [[NSUserDefaults standardUserDefaults] setObject:queryID
+                                                  forKey:longPost ? WebNoteQueryIDDefaultsKey : WebQueryIDDefaultsKey];
     }
 
-    NSString* xtidForSend = xtidKey(@"POST", createTweetPath());
+    NSString* sendPath = longPost ? createNoteTweetPath() : createTweetPath();
+    NSString* xtidForSend = xtidKey(@"POST", sendPath);
     if (cachedXTID(xtidForSend).length == 0) {
         waitUntil(
             ^BOOL {
@@ -1172,13 +1209,13 @@ static NSMutableURLRequest* webRequestFromNativeSend(NSURLRequest* request) {
     // 401 or 403 drops; empty for an account sending with its own session.
     objc_setAssociatedObject(outgoing, WebPostingUIDKey, postingUserID.length ? postingUserID : @"",
                              OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    PFBCompatReach(PFBCompatPath_web_tweets);
+    PFBCompatReach(longPost ? PFBCompatPath_web_long_posts : PFBCompatPath_web_tweets);
     return outgoing;
 }
 
 // MARK: - Task watcher
 
-// Watches a rewritten CreateTweet task: a 2xx proves the web session, and a 401 or 403 drops
+// Watches a rewritten Tweet or long post: a 2xx proves the web session, and a 401 or 403 drops
 // the cached credentials of the account the request was tagged with.
 @interface PFBCreateTweetWatcher : NSObject
 @property (nonatomic, copy) NSString* userID;
@@ -1204,8 +1241,13 @@ static NSMutableURLRequest* webRequestFromNativeSend(NSURLRequest* request) {
     NSInteger code = [task.response isKindOfClass:[NSHTTPURLResponse class]]
                          ? [(NSHTTPURLResponse*)task.response statusCode]
                          : 0;
+    BOOL longPost = [task.originalRequest.URL.path hasSuffix:@"/CreateNoteTweet"];
     if (code >= 200 && code < 300) {
-        PFBCOMPAT_ACTION(PFBCompat_web_session, @"Tweet sent through the web session");
+        PFBCOMPAT_ACTION(PFBCompat_web_session, @"%@ sent through the web session", longPost ? @"long post" : @"Tweet");
+    }
+    // No tour can send a long post, so X's answer to one is kept for the report.
+    if (longPost) {
+        PFBCompatMeasure(@"long posts", [NSString stringWithFormat:@"answered %ld", (long)code], 4);
     }
     // Only a refused session drops the credentials, and only those the Tweet went out with:
     // a rate limit or a refused Tweet keeps them, and so does a pair replaced since.

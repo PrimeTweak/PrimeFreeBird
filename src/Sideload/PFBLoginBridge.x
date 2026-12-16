@@ -52,12 +52,13 @@ static BOOL pfbBridgeWantsRequest(NSURLRequest* req) {
 
 #pragma mark - Read injection over the shared web session
 
-// CreateTweet is left to WebCreateTweet.x, which rebuilds it with a per-operation
+// Tweets and long posts are left to WebCreateTweet.x, which rebuilds them with a per-operation
 // x-client-transaction-id that an injection here would clobber; the other requests it
 // rebuilds (mutes, Grok, Periscope) arrive already carrying the cookie and pass as is.
 static BOOL pfbBridgeIsCreateTweet(NSString* path) {
     return [path isKindOfClass:[NSString class]] &&
-           [path.lastPathComponent isEqualToString:@"CreateTweet"];
+           ([path.lastPathComponent isEqualToString:@"CreateTweet"] ||
+            [path.lastPathComponent isEqualToString:@"CreateNoteTweet"]);
 }
 
 // The read session is the shared web session: the one WebCreateTweet.x harvests

@@ -362,6 +362,7 @@
 "DOWNLOAD_PICK_FORMAT_TITLE" = "형식 선택";
 "DOWNLOAD_VIDEO_NUMBER_TITLE" = "비디오 %lu";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "모든 비디오 다운로드";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "오디오 다운로드";
 
 /* ===== Profile actions ===== */
 "COPY_PROFILE_INFO_MENU_OPTION_1" = "자기소개";

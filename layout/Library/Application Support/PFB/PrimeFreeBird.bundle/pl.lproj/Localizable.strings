@@ -362,6 +362,7 @@
 "DOWNLOAD_PICK_FORMAT_TITLE" = "Wybierz format";
 "DOWNLOAD_VIDEO_NUMBER_TITLE" = "Film %lu";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "Pobierz wszystkie filmy";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "Pobierz dźwięk";
 
 /* ===== Profile actions ===== */
 "COPY_PROFILE_INFO_MENU_OPTION_1" = "Bio";

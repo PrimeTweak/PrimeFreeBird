@@ -247,8 +247,12 @@ static void PFBLookUpStreamSizes(NSURL* url, BOOL hasMP4,
                         if (succeeded && collect) {
                             collect(outFile);
                         } else if (succeeded) {
-                            if (![PFBSettings boolForKey:@"direct_save"]) {
-                                PFBCOMPAT_OBSERVE(PFBCompat_direct_save, @"save sheet shown");
+                            // Photos keeps no audio-only file, so a sound always goes to the save sheet.
+                            BOOL audio = [ext isEqualToString:@"m4a"];
+                            if (audio || ![PFBSettings boolForKey:@"direct_save"]) {
+                                if (!audio) {
+                                    PFBCOMPAT_OBSERVE(PFBCompat_direct_save, @"save sheet shown");
+                                }
                                 [PFBManager showSaveVC:outFile];
                             } else {
                                 PFBSaveDownloads(@[ outFile ], [ext isEqualToString:@"gif"]);
@@ -333,6 +337,20 @@ static void PFBLookUpStreamSizes(NSURL* url, BOOL hasMP4,
                              }];
         };
 
+        // A video's sound, copied out of an MP4 as is.
+        TFNActionItem* (^makeAudioItem)(NSURL*, double) = ^TFNActionItem*(NSURL* url, double durationMs) {
+            return [objc_getClass("TFNActionItem")
+                actionItemWithTitle:[[PFBBundle sharedBundle] localizedStringForKey:@"DOWNLOAD_AUDIO_OPTION_TITLE"]
+                          imageName:@"arrow_down_circle_stroke"
+                             action:^{
+                                 ffmpegDownload([NSString stringWithFormat:@"-i %@ -map 0:a:0 -vn -c:a copy -f mp4",
+                                                                           url.absoluteString],
+                                                @"m4a", durationMs, nil, ^{
+                                                    PFBCOMPAT_ACTION(PFBCompat_download_videos, @"audio downloaded");
+                                                });
+                             }];
+        };
+
         // videoInfo.variants backs both video and GIF; photos carry none. The MP4 sizes come
         // from the Tweet, the stream's other sizes from its playlist; an MP4 wins at equal size.
         void (^buildVariantItems)(TFSTwitterEntityMedia*, void (^)(NSString*, NSArray*)) = ^(
@@ -394,6 +412,10 @@ static void PFBLookUpStreamSizes(NSURL* url, BOOL hasMP4,
 
                     [offered addObject:size];
                     [items addObject:makeHLSItem(m3u8URL, size, durationMs)];
+                }
+                // A GIF has no sound; a video's comes from its largest MP4.
+                if (!isGIF && mp4URLs.count > 0) {
+                    [items addObject:makeAudioItem(PFBLargestVideo(mp4URLs), durationMs)];
                 }
                 done(titleKey, items);
             };

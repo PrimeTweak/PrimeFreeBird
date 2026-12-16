@@ -500,9 +500,21 @@ static NSString* PFBProcessSharedURL(NSString* urlString) {
     return c.URL.absoluteString ?: urlString;
 }
 
-// Every share surface funnels through these builders, which covers what the
-// pasteboard observer cannot see: a link shared straight to another app never
-// touches the clipboard. A clean link passes through unchanged.
+// The share builders cover what the pasteboard observer cannot see: a link shared
+// straight to another app never touches the clipboard. A clean link passes unchanged.
+
+// The share sheet's Tweet link, built per activity type through the share link session.
+%hook T1ActivityItemProvider
+
+- (NSString*)_tfn_statusURLStringForActivityType:(NSString*)activityType
+                                          sParam:(unsigned long long)sParam
+                                        fallback:(NSString*)fallback {
+    NSString* url = %orig;
+    PFBCompatReach(PFBCompatPath_share_sheet_links);
+    return PFBProcessSharedURL(url);
+}
+
+%end
 
 %hook TFNTwitterStatus
 

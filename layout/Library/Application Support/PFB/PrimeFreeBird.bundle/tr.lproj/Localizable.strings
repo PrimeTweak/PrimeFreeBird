@@ -362,6 +362,7 @@
 "DOWNLOAD_PICK_FORMAT_TITLE" = "Bir biçim seç";
 "DOWNLOAD_VIDEO_NUMBER_TITLE" = "Video %lu";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "Tüm videoları indir";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "Sesi indir";
 
 /* ===== Profile actions ===== */
 "COPY_PROFILE_INFO_MENU_OPTION_1" = "Biyografi";

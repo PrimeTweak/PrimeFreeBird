@@ -166,7 +166,8 @@ static BOOL pfbSwitchIsAnswered(NSString* key) {
           @"ios_tweet_promote_button_sent_tweet_toast_enabled",
           @"ios_tweet_promote_button_third_party_boost_enabled",
           @"thirdparty_boost_author_view_button_enabled",
-          @"creator_studio_nav_enabled", @"creator_monetization_dashboard_enabled"
+          @"creator_studio_nav_enabled", @"creator_monetization_dashboard_enabled",
+          @"complat_app_transaction_on_cart_enabled"
       ]];
     });
     return [keys containsObject:key] || pfbIsGrokBotSwitch(key) ||
@@ -743,6 +744,13 @@ static NSNumber* FeatureSwitchOverrideValueForKey(NSString* key) {
                  @"ios_tweet_promote_button_third_party_boost_enabled"] ||
         [key isEqualToString:@"thirdparty_boost_author_view_button_enabled"]) {
         PFBCOMPAT_ACTION(PFBCompat_hide_upsells, @"Boost button off");
+        return @NO;
+    }
+
+    // The Premium cart's App Store purchase check, which can ask again and again to sign
+    // in to the App Store while the cart loads.
+    if ([key isEqualToString:@"complat_app_transaction_on_cart_enabled"]) {
+        PFBCOMPAT_ACTION(PFBCompat_hide_upsells, @"App Store check on the cart off");
         return @NO;
     }
 

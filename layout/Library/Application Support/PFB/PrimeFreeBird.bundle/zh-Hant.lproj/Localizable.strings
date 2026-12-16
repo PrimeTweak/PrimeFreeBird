@@ -362,6 +362,7 @@
 "DOWNLOAD_PICK_FORMAT_TITLE" = "選擇格式";
 "DOWNLOAD_VIDEO_NUMBER_TITLE" = "影片 %lu";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "下載所有影片";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "下載音訊";
 
 /* ===== Profile actions ===== */
 "COPY_PROFILE_INFO_MENU_OPTION_1" = "簡介";

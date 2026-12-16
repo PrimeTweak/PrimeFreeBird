@@ -362,6 +362,7 @@
 "DOWNLOAD_PICK_FORMAT_TITLE" = "Виберіть формат";
 "DOWNLOAD_VIDEO_NUMBER_TITLE" = "Відео %lu";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "Завантажити всі відео";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "Завантажити аудіо";
 
 /* ===== Profile actions ===== */
 "COPY_PROFILE_INFO_MENU_OPTION_1" = "Біо";

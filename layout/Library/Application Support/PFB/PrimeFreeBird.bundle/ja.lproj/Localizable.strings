@@ -362,6 +362,7 @@
 "DOWNLOAD_PICK_FORMAT_TITLE" = "形式を選択";
 "DOWNLOAD_VIDEO_NUMBER_TITLE" = "動画 %lu";
 "DOWNLOAD_ALL_VIDEOS_OPTION_TITLE" = "すべての動画をダウンロード";
+"DOWNLOAD_AUDIO_OPTION_TITLE" = "音声をダウンロード";
 
 /* ===== Profile actions ===== */
 "COPY_PROFILE_INFO_MENU_OPTION_1" = "自己紹介";
