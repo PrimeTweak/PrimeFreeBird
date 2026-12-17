@@ -46,26 +46,19 @@ def pad_resize(master, w, h):
     return _resize_cache[key]
 
 
-def editable(rend):
-    """Where a rendition's pixels are edited and at what size, or None for renditions with no
-    editable pixels (multisize stubs, data, undecodable codecs)."""
-    c = rend["content"]
-    if c["type"] == "image":
-        return c["file"], rend["width"], rend["height"]
-    if c["type"] == "raw-payload" and c.get("preview") and c.get("edit_hash"):
-        return c["preview"], rend["width"], rend["height"]
-    if c["type"] == "link" and c.get("preview") and c.get("edit_hash"):
-        return c["preview"], c["rect"][2], c["rect"][3]
-    return None
-
-
 def install(catalog, rend, master):
     """Write `master` (pad-resized) as the edited pixels of one rendition.
-    Returns False for renditions with no editable pixels."""
-    spot = editable(rend)
-    if spot is None:
+    Returns False for renditions with no editable pixels (multisize stubs,
+    data, undecodable codecs)."""
+    c = rend["content"]
+    if c["type"] == "image":
+        target, w, h = c["file"], rend["width"], rend["height"]
+    elif c["type"] == "raw-payload" and c.get("preview") and c.get("edit_hash"):
+        target, w, h = c["preview"], rend["width"], rend["height"]
+    elif c["type"] == "link" and c.get("preview") and c.get("edit_hash"):
+        target, (w, h) = c["preview"], c["rect"][2:4]
+    else:
         return False
-    target, w, h = spot
     pad_resize(master, w, h).save(os.path.join(catalog, target))
     return True
 
@@ -126,40 +119,17 @@ def synth_template(scar, catalog, icon_names, facets, primary):
     return SYNTH_TEMPLATE
 
 
-# The image LaunchScreen.nib shows. X 12.52 dropped it from its catalog, so it is made again
-# from the icon's settings image: a see-through bitmap at @2x and @3x, as the old one was.
+# The image LaunchScreen.nib shows. X 12.52 dropped it from its catalog, so it goes in the app as
+# plain files, which iOS reads when it draws the launch screen.
 LAUNCH_IMAGE = "LaunchStoryboardBackgroundImage"
-LAUNCH_SOURCE = "Icon-Production-settings"
 # The old image's size in points; the launch screen sets its bottom edge on the screen's middle.
 LAUNCH_POINTS = (61, 56)
 
 
-def restore_launch_image(scar, catalog):
-    """Clones the source image under the launch image's name. Returns True when it was made."""
-    _, facets, _ = load_catalog(catalog)
-    if LAUNCH_IMAGE in facets or LAUNCH_SOURCE not in facets:
-        return False
-    run_scar(scar, "clone-asset", catalog, "--from", LAUNCH_SOURCE, "--to", LAUNCH_IMAGE)
-    return True
-
-
-def launch_master(master, catalog, workdir):
-    """The pack's bird at the old image's size, at the bottom middle of a canvas the copy's
-    size, so the launch screen shows it where it was; None when the copy has no own bitmap."""
-    _, facets, by_ident = load_catalog(catalog)
-    spots = [(r, editable(r)) for r in by_ident.get(facets[LAUNCH_IMAGE], [])
-             if r["content"]["type"] != "link"]
-    spots = [(r, spot) for r, spot in spots if spot]
-    if not spots:
-        return None
-    rend, (_, canvas_w, canvas_h) = max(spots, key=lambda item: item[1][1])
-    scale = rend["key"].get("scale") or 1
-    width, height = LAUNCH_POINTS[0] * scale, LAUNCH_POINTS[1] * scale
-    canvas = Image.new("RGBA", (canvas_w, canvas_h), (0, 0, 0, 0))
-    canvas.paste(pad_resize(master, width, height), ((canvas_w - width) // 2, canvas_h - height))
-    path = os.path.join(workdir, LAUNCH_IMAGE + ".png")
-    canvas.save(path)
-    return path
+def write_launch_files(master, out_dir):
+    for scale in (2, 3):
+        image = pad_resize(master, LAUNCH_POINTS[0] * scale, LAUNCH_POINTS[1] * scale)
+        image.save(os.path.join(out_dir, "%s@%dx.png" % (LAUNCH_IMAGE, scale)))
 
 
 def drop_assets(catalog, names):
@@ -188,13 +158,11 @@ def main():
     ap.add_argument("out_car")
     ap.add_argument("--workdir", required=True)
     ap.add_argument("--scar", required=True)
+    ap.add_argument("--launch-dir", help="where the launch image goes when the catalog has none")
     args = ap.parse_args()
 
     catalog = os.path.join(args.workdir, "catalog")
     run_scar(args.scar, "decompile", args.car, "--out", catalog)
-    restored = restore_launch_image(args.scar, catalog)
-    if restored:
-        print("launch image: made from %s" % LAUNCH_SOURCE)
     manifest, facets, by_ident = load_catalog(catalog)
 
     # Overlay files by exact name (single-rendition overrides) and by stem
@@ -209,18 +177,11 @@ def main():
             masters.setdefault(os.path.splitext(f)[0].lower(), os.path.join(root, f))
     used = set()
 
-    # A copy that cannot carry the bird is dropped, so the source's art never shows at launch.
-    if restored:
-        master = masters.get(LAUNCH_IMAGE.lower())
-        placed = launch_master(master, catalog, args.workdir) if master else None
-        if placed:
-            masters[LAUNCH_IMAGE.lower()] = placed
-            if LAUNCH_IMAGE + ".png" in overlays:
-                overlays[LAUNCH_IMAGE + ".png"] = placed
-        else:
-            drop_assets(catalog, {LAUNCH_IMAGE})
-            manifest, facets, by_ident = load_catalog(catalog)
-            sys.stderr.write("launch-image: no bird for the copy of %s, left out\n" % LAUNCH_SOURCE)
+    launch_master = masters.get(LAUNCH_IMAGE.lower())
+    if args.launch_dir and launch_master and LAUNCH_IMAGE not in facets:
+        write_launch_files(launch_master, args.launch_dir)
+        used.add(launch_master)
+        print("launch image: written as files")
 
     # App-icon assets are the facets that own multisize (MSIS) stubs.
     icon_names = {n for n, i in facets.items()
@@ -268,7 +229,7 @@ def main():
 
     template = next((n for n in sorted(icon_names)
                      if n != primary and self_contained(n) and "%s-settings" % n in facets), None)
-    # The launch image is never an icon, even when it could not be made.
+    # The launch image is never an icon.
     pending = [(f, path) for f, path in sorted(overlays.items())
                if path not in used and os.path.splitext(f)[0] not in facets
                and os.path.splitext(f)[0] != LAUNCH_IMAGE

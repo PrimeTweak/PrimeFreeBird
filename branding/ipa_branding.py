@@ -138,7 +138,7 @@ def _apply_resource_pack_to_app(appdir, workdir, zip_path):
         if not _run([
             str(python), str(BRANDING_DIR / "scar_merge.py"),
             str(car), str(icons_dir), str(new_car),
-            "--workdir", str(workdir), "--scar", str(scar),
+            "--workdir", str(workdir), "--scar", str(scar), "--launch-dir", str(appdir),
         ]):
             raise BrandingError("Branding: failed to rebuild Assets.car")
         shutil.copyfile(new_car, car)
