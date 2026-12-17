@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Rebuilds Assets.car with scar from the pack's images; unmatched ones become alternate icons."""
+"""Rebuilds Assets.car with scar from the pack's images; unmatched ones become alternate icons,
+the launch image aside."""
 
 import argparse
+import copy
 import json
 import os
 import re
@@ -118,6 +120,46 @@ def synth_template(scar, catalog, icon_names, facets, primary):
     return SYNTH_TEMPLATE
 
 
+# The image LaunchScreen.nib shows. X 12.52 dropped it from its catalog, so it is made
+# again from the xLogo image, at the point size it had (61 x 56).
+LAUNCH_IMAGE = "LaunchStoryboardBackgroundImage"
+LAUNCH_SOURCE = "xLogo"
+LAUNCH_POINTS = (61, 56)
+
+
+def restore_launch_image(scar, catalog):
+    """Clones xLogo under the launch image's name with a @2x and a @3x bitmap of the
+    launch image's size. Returns True when it was made."""
+    _, facets, _ = load_catalog(catalog)
+    if LAUNCH_IMAGE in facets or LAUNCH_SOURCE not in facets:
+        return False
+    run_scar(scar, "clone-asset", catalog, "--from", LAUNCH_SOURCE, "--to", LAUNCH_IMAGE)
+    manifest, facets, by_ident = load_catalog(catalog)
+    ident = facets[LAUNCH_IMAGE]
+    source = next((r for r in by_ident.get(ident, []) if r["content"]["type"] == "image"), None)
+    if source is None:
+        return False
+    os.makedirs(os.path.join(catalog, "renditions"), exist_ok=True)
+    made = []
+    for scale in (2, 3):
+        width, height = LAUNCH_POINTS[0] * scale, LAUNCH_POINTS[1] * scale
+        rendition = copy.deepcopy(source)
+        rendition["key"]["scale"] = scale
+        rendition["name"] = "%s@%dx.png" % (LAUNCH_IMAGE, scale)
+        rendition["width"], rendition["height"], rendition["scale"] = width, height, scale * 100
+        if "slices" in rendition:
+            rendition["slices"] = [[0, 0, width, height]]
+        if "image_size" in rendition.get("metrics", {}):
+            rendition["metrics"]["image_size"] = [width, height]
+        rendition["content"]["file"] = "renditions/%s@%dx.png" % (LAUNCH_IMAGE, scale)
+        made.append(rendition)
+    manifest["renditions"] = [r for r in manifest["renditions"]
+                              if r["key"].get("identifier") != ident] + made
+    with open(os.path.join(catalog, "manifest.json"), "w") as handle:
+        json.dump(manifest, handle, indent=2)
+    return True
+
+
 def drop_assets(catalog, names):
     manifest, facets, _ = load_catalog(catalog)
     gone = {facets[n] for n in names if n in facets}
@@ -148,6 +190,8 @@ def main():
 
     catalog = os.path.join(args.workdir, "catalog")
     run_scar(args.scar, "decompile", args.car, "--out", catalog)
+    if restore_launch_image(args.scar, catalog):
+        print("launch image: made from %s" % LAUNCH_SOURCE)
     manifest, facets, by_ident = load_catalog(catalog)
 
     # Overlay files by exact name (single-rendition overrides) and by stem
@@ -208,8 +252,10 @@ def main():
 
     template = next((n for n in sorted(icon_names)
                      if n != primary and self_contained(n) and "%s-settings" % n in facets), None)
+    # The launch image is never an icon, even when it could not be made.
     pending = [(f, path) for f, path in sorted(overlays.items())
                if path not in used and os.path.splitext(f)[0] not in facets
+               and os.path.splitext(f)[0] != LAUNCH_IMAGE
                and "@" not in f and not re.search(r"\d+x\d+", os.path.splitext(f)[0])]
     made_template = None
     if pending and not template:
@@ -219,7 +265,7 @@ def main():
     new_icons = []
     for f, path in sorted(overlays.items()):
         stem = os.path.splitext(f)[0]
-        if path in used or stem in facets:
+        if path in used or stem in facets or stem == LAUNCH_IMAGE:
             continue
         if "@" in stem or re.search(r"\d+x\d+", stem):  # a rendition file, not a master
             continue
