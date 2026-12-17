@@ -9,6 +9,7 @@ void PFBGlassTabBarStart(void);
 void PFBThemeStart(void);
 void PFBWebReplyStart(void);
 void PFBSendSoundStart(void);
+void PFBLaunchScreenProbeStart(void);
 
 %ctor {
     PFBCompatStart();
@@ -18,4 +19,5 @@ void PFBSendSoundStart(void);
     PFBThemeStart();
     PFBWebReplyStart();
     PFBSendSoundStart();
+    PFBLaunchScreenProbeStart();
 }

@@ -3,7 +3,6 @@
 the launch image aside."""
 
 import argparse
-import copy
 import json
 import os
 import re
@@ -120,44 +119,36 @@ def synth_template(scar, catalog, icon_names, facets, primary):
     return SYNTH_TEMPLATE
 
 
-# The image LaunchScreen.nib shows. X 12.52 dropped it from its catalog, so it is made
-# again from the xLogo image, at the point size it had (61 x 56).
+# The image LaunchScreen.nib shows. X 12.52 dropped it from its catalog, so it is made again
+# from the icon's settings image: a see-through bitmap at @2x and @3x, as the old one was.
 LAUNCH_IMAGE = "LaunchStoryboardBackgroundImage"
-LAUNCH_SOURCE = "xLogo"
+LAUNCH_SOURCE = "Icon-Production-settings"
+# The old image's size in points; the launch screen sets its bottom edge on the screen's middle.
 LAUNCH_POINTS = (61, 56)
 
 
 def restore_launch_image(scar, catalog):
-    """Clones xLogo under the launch image's name with a @2x and a @3x bitmap of the
-    launch image's size. Returns True when it was made."""
+    """Clones the source image under the launch image's name. Returns True when it was made."""
     _, facets, _ = load_catalog(catalog)
     if LAUNCH_IMAGE in facets or LAUNCH_SOURCE not in facets:
         return False
     run_scar(scar, "clone-asset", catalog, "--from", LAUNCH_SOURCE, "--to", LAUNCH_IMAGE)
-    manifest, facets, by_ident = load_catalog(catalog)
-    ident = facets[LAUNCH_IMAGE]
-    source = next((r for r in by_ident.get(ident, []) if r["content"]["type"] == "image"), None)
-    if source is None:
-        return False
-    os.makedirs(os.path.join(catalog, "renditions"), exist_ok=True)
-    made = []
-    for scale in (2, 3):
-        width, height = LAUNCH_POINTS[0] * scale, LAUNCH_POINTS[1] * scale
-        rendition = copy.deepcopy(source)
-        rendition["key"]["scale"] = scale
-        rendition["name"] = "%s@%dx.png" % (LAUNCH_IMAGE, scale)
-        rendition["width"], rendition["height"], rendition["scale"] = width, height, scale * 100
-        if "slices" in rendition:
-            rendition["slices"] = [[0, 0, width, height]]
-        if "image_size" in rendition.get("metrics", {}):
-            rendition["metrics"]["image_size"] = [width, height]
-        rendition["content"]["file"] = "renditions/%s@%dx.png" % (LAUNCH_IMAGE, scale)
-        made.append(rendition)
-    manifest["renditions"] = [r for r in manifest["renditions"]
-                              if r["key"].get("identifier") != ident] + made
-    with open(os.path.join(catalog, "manifest.json"), "w") as handle:
-        json.dump(manifest, handle, indent=2)
     return True
+
+
+def launch_master(master, catalog, workdir):
+    """The pack's bird at the old image's size, at the bottom middle of a canvas the clone's
+    size, so the launch screen shows it where it was."""
+    _, facets, by_ident = load_catalog(catalog)
+    images = [r for r in by_ident.get(facets[LAUNCH_IMAGE], []) if r["content"]["type"] == "image"]
+    big = max(images, key=lambda r: r["width"])
+    scale = big["key"].get("scale") or 1
+    width, height = LAUNCH_POINTS[0] * scale, LAUNCH_POINTS[1] * scale
+    canvas = Image.new("RGBA", (big["width"], big["height"]), (0, 0, 0, 0))
+    canvas.paste(pad_resize(master, width, height), ((big["width"] - width) // 2, big["height"] - height))
+    path = os.path.join(workdir, LAUNCH_IMAGE + ".png")
+    canvas.save(path)
+    return path
 
 
 def drop_assets(catalog, names):
@@ -190,7 +181,8 @@ def main():
 
     catalog = os.path.join(args.workdir, "catalog")
     run_scar(args.scar, "decompile", args.car, "--out", catalog)
-    if restore_launch_image(args.scar, catalog):
+    restored = restore_launch_image(args.scar, catalog)
+    if restored:
         print("launch image: made from %s" % LAUNCH_SOURCE)
     manifest, facets, by_ident = load_catalog(catalog)
 
@@ -205,6 +197,12 @@ def main():
             overlays.setdefault(f, os.path.join(root, f))
             masters.setdefault(os.path.splitext(f)[0].lower(), os.path.join(root, f))
     used = set()
+
+    if restored and LAUNCH_IMAGE.lower() in masters:
+        placed = launch_master(masters[LAUNCH_IMAGE.lower()], catalog, args.workdir)
+        masters[LAUNCH_IMAGE.lower()] = placed
+        if LAUNCH_IMAGE + ".png" in overlays:
+            overlays[LAUNCH_IMAGE + ".png"] = placed
 
     # App-icon assets are the facets that own multisize (MSIS) stubs.
     icon_names = {n for n, i in facets.items()
