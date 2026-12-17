@@ -46,19 +46,26 @@ def pad_resize(master, w, h):
     return _resize_cache[key]
 
 
-def install(catalog, rend, master):
-    """Write `master` (pad-resized) as the edited pixels of one rendition.
-    Returns False for renditions with no editable pixels (multisize stubs,
-    data, undecodable codecs)."""
+def editable(rend):
+    """Where a rendition's pixels are edited and at what size, or None for renditions with no
+    editable pixels (multisize stubs, data, undecodable codecs)."""
     c = rend["content"]
     if c["type"] == "image":
-        target, w, h = c["file"], rend["width"], rend["height"]
-    elif c["type"] == "raw-payload" and c.get("preview") and c.get("edit_hash"):
-        target, w, h = c["preview"], rend["width"], rend["height"]
-    elif c["type"] == "link" and c.get("preview") and c.get("edit_hash"):
-        target, (w, h) = c["preview"], c["rect"][2:4]
-    else:
+        return c["file"], rend["width"], rend["height"]
+    if c["type"] == "raw-payload" and c.get("preview") and c.get("edit_hash"):
+        return c["preview"], rend["width"], rend["height"]
+    if c["type"] == "link" and c.get("preview") and c.get("edit_hash"):
+        return c["preview"], c["rect"][2], c["rect"][3]
+    return None
+
+
+def install(catalog, rend, master):
+    """Write `master` (pad-resized) as the edited pixels of one rendition.
+    Returns False for renditions with no editable pixels."""
+    spot = editable(rend)
+    if spot is None:
         return False
+    target, w, h = spot
     pad_resize(master, w, h).save(os.path.join(catalog, target))
     return True
 
@@ -137,15 +144,19 @@ def restore_launch_image(scar, catalog):
 
 
 def launch_master(master, catalog, workdir):
-    """The pack's bird at the old image's size, at the bottom middle of a canvas the clone's
-    size, so the launch screen shows it where it was."""
+    """The pack's bird at the old image's size, at the bottom middle of a canvas the copy's
+    size, so the launch screen shows it where it was; None when the copy has no own bitmap."""
     _, facets, by_ident = load_catalog(catalog)
-    images = [r for r in by_ident.get(facets[LAUNCH_IMAGE], []) if r["content"]["type"] == "image"]
-    big = max(images, key=lambda r: r["width"])
-    scale = big["key"].get("scale") or 1
+    spots = [(r, editable(r)) for r in by_ident.get(facets[LAUNCH_IMAGE], [])
+             if r["content"]["type"] != "link"]
+    spots = [(r, spot) for r, spot in spots if spot]
+    if not spots:
+        return None
+    rend, (_, canvas_w, canvas_h) = max(spots, key=lambda item: item[1][1])
+    scale = rend["key"].get("scale") or 1
     width, height = LAUNCH_POINTS[0] * scale, LAUNCH_POINTS[1] * scale
-    canvas = Image.new("RGBA", (big["width"], big["height"]), (0, 0, 0, 0))
-    canvas.paste(pad_resize(master, width, height), ((big["width"] - width) // 2, big["height"] - height))
+    canvas = Image.new("RGBA", (canvas_w, canvas_h), (0, 0, 0, 0))
+    canvas.paste(pad_resize(master, width, height), ((canvas_w - width) // 2, canvas_h - height))
     path = os.path.join(workdir, LAUNCH_IMAGE + ".png")
     canvas.save(path)
     return path
@@ -198,11 +209,18 @@ def main():
             masters.setdefault(os.path.splitext(f)[0].lower(), os.path.join(root, f))
     used = set()
 
-    if restored and LAUNCH_IMAGE.lower() in masters:
-        placed = launch_master(masters[LAUNCH_IMAGE.lower()], catalog, args.workdir)
-        masters[LAUNCH_IMAGE.lower()] = placed
-        if LAUNCH_IMAGE + ".png" in overlays:
-            overlays[LAUNCH_IMAGE + ".png"] = placed
+    # A copy that cannot carry the bird is dropped, so the source's art never shows at launch.
+    if restored:
+        master = masters.get(LAUNCH_IMAGE.lower())
+        placed = launch_master(master, catalog, args.workdir) if master else None
+        if placed:
+            masters[LAUNCH_IMAGE.lower()] = placed
+            if LAUNCH_IMAGE + ".png" in overlays:
+                overlays[LAUNCH_IMAGE + ".png"] = placed
+        else:
+            drop_assets(catalog, {LAUNCH_IMAGE})
+            manifest, facets, by_ident = load_catalog(catalog)
+            sys.stderr.write("launch-image: no bird for the copy of %s, left out\n" % LAUNCH_SOURCE)
 
     # App-icon assets are the facets that own multisize (MSIS) stubs.
     icon_names = {n for n, i in facets.items()
