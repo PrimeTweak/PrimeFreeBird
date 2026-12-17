@@ -270,6 +270,7 @@ static const PFBCompatPathMeta kPaths[] = {
     {PFBCompatPath_sensitive_setting, PFBCompat_disable_sensitive_tweet_warnings, "Twitter's sensitive media setting"},
     {PFBCompatPath_liked_order, PFBCompat_reply_sorting, "replies sorted by likes"},
     {PFBCompatPath_download_playlist, PFBCompat_download_videos, "video sizes listed"},
+    {PFBCompatPath_launch_image, PFBCompat_launch_screen, "iOS launch image"},
     {PFBCompatPath_login_done, PFBCompat_web_login, "Done on the sign-in screen"},
     {PFBCompatPath_reply_sent, PFBCompat_reply_in_webview, "reply sent"},
 };
@@ -2233,6 +2234,7 @@ static const PFBCompatName kNames[] = {
     {PFBCompat_download_videos, "Features/Media/PFBDownloadInlineButton.m", "arrow_down_circle_stroke"},
     {PFBCompat_download_videos, "Features/Media/PFBDownloadInlineButton.m", "duration"},
     {PFBCompat_download_audio, "Features/Media/PFBDownloadInlineButton.m", "duration"},
+    {PFBCompat_download_audio, "Features/Media/MediaDownloads.x", "sound"},
     {PFBCompat_muted_words, "Features/Timelines/PFBMutedTermCell.m", "close_circle_fill"},
     {PFBCompat_advanced_search, "Features/Search/PFBAdvDateCell.m", "close_circle_fill"},
     {PFBCompat_advanced_search, "Features/Search/PFBAdvancedSearchViewController.m", "close_nomargin"},

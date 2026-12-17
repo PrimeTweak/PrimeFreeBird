@@ -2,6 +2,7 @@
 // Glass opt-in.
 
 #import <LocalAuthentication/LocalAuthentication.h>
+#import <ImageIO/ImageIO.h>
 #import "Support/HookHelpers.h"
 #import "Debug/PFBDebugger.h"
 #import "Support/TwitterChirpFont.h"
@@ -605,6 +606,64 @@ static void paintWindowForSplash(UIView* view) {
 
 %end
 
+// iOS draws the launch screen into an image of its own when the app is installed. On the
+// blue screen of the branded app, the bird's white pixels prove it reached that image.
+static void PFBCheckKeptLaunchImage(void) {
+    if (PFBCompatPathReached(PFBCompatPath_launch_image)) {
+        return;
+    }
+    NSString* folder = [NSHomeDirectory() stringByAppendingPathComponent:@"Library/SplashBoard/Snapshots"];
+    for (NSString* relative in [NSFileManager.defaultManager enumeratorAtPath:folder]) {
+        if (![relative containsString:@"{DEFAULT GROUP}"] || ![relative.pathExtension isEqualToString:@"ktx"]) {
+            continue;
+        }
+        NSURL* url = [NSURL fileURLWithPath:[folder stringByAppendingPathComponent:relative]];
+        CGImageSourceRef source = CGImageSourceCreateWithURL((__bridge CFURLRef)url, NULL);
+        CGImageRef image = source && CGImageSourceGetCount(source) ? CGImageSourceCreateImageAtIndex(source, 0, NULL) : NULL;
+        if (source) {
+            CFRelease(source);
+        }
+        if (!image) {
+            continue;
+        }
+        // Read at a third of its size: the bird still covers thousands of pixels.
+        size_t width = CGImageGetWidth(image) / 3, height = CGImageGetHeight(image) / 3;
+        uint8_t* pixels = width && height ? calloc(width * height * 4, 1) : NULL;
+        CGColorSpaceRef space = CGColorSpaceCreateDeviceRGB();
+        CGContextRef context = pixels ? CGBitmapContextCreate(pixels, width, height, 8, width * 4, space,
+                                                              kCGImageAlphaPremultipliedLast | kCGBitmapByteOrder32Big)
+                                      : NULL;
+        CGColorSpaceRelease(space);
+        if (context) {
+            CGContextDrawImage(context, CGRectMake(0, 0, width, height), image);
+            CGContextRelease(context);
+        }
+        CGImageRelease(image);
+        if (!context) {
+            free(pixels);
+            return;
+        }
+        BOOL blue = pixels[0] < 60 && pixels[1] > 130 && pixels[1] < 180 && pixels[2] > 210;
+        size_t white = 0;
+        for (size_t i = 0; blue && i < width * height; i++) {
+            const uint8_t* p = pixels + i * 4;
+            white += p[0] > 200 && p[1] > 200 && p[2] > 200;
+        }
+        free(pixels);
+        // Twitter's own launch screen is not the blue one, so it has no bird to prove.
+        if (!blue) {
+            return;
+        }
+        if (white > 0) {
+            PFBCompatReach(PFBCompatPath_launch_image);
+            PFBCOMPAT_ACTION(PFBCompat_launch_screen, @"bird in the launch image iOS shows");
+        } else {
+            PFBCompatMeasure(@"launch screen", @"no bird in the launch image iOS shows", 1);
+        }
+        return;
+    }
+}
+
 // MARK: - Liquid Glass
 
 // The iOS 26 design follows enable_liquid_glass through UIDesignRequiresCompatibility,
@@ -695,4 +754,9 @@ void PFBAppLifecycleStart(void) {
                                                             removeObjectForKey:PFBNativeGlassEarlyExitsKey];
                                                       }];
     }
+
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5 * NSEC_PER_SEC)),
+                   dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
+                       PFBCheckKeptLaunchImage();
+                   });
 }

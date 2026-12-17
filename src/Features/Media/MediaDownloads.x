@@ -8,10 +8,18 @@ static UIImage* PFBDownloadGlyph(void) {
                               [UIImage systemImageNamed:@"arrow.down.circle"]);
 }
 
+// Twitter's speaker, in the same box as the download glyph above it; the system speaker
+// stands in when the app does not ship it.
+static UIImage* PFBSoundGlyph(void) {
+    UIImage* box = [UIImage systemImageNamed:@"arrow.down.circle"];
+    UIImage* glyph = PFBTwitterGlyphFor(@"sound", box);
+    return glyph != box ? glyph : [UIImage systemImageNamed:@"speaker.wave.2"];
+}
+
 // The entry that saves a video's sound, set under the video's own download entry.
 static UIAction* PFBAudioAction(NSString* identifier, void (^save)(void)) {
     return [UIAction actionWithTitle:[[PFBBundle sharedBundle] localizedStringForKey:@"DOWNLOAD_AUDIO_OPTION_TITLE"]
-                               image:PFBDownloadGlyph()
+                               image:PFBSoundGlyph()
                           identifier:identifier
                              handler:^(__kindof UIAction* _Nonnull action) {
                                  save();

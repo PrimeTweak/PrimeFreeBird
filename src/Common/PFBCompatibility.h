@@ -301,6 +301,7 @@ typedef NS_ENUM(NSInteger, PFBCompatPath) {
     PFBCompatPath_download_playlist,
     PFBCompatPath_login_done,
     PFBCompatPath_reply_sent,
+    PFBCompatPath_launch_image,
     PFBCompatPathCount,
 };
 
