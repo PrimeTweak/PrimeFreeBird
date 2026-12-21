@@ -131,6 +131,10 @@
 "HIDE_SPACES_DETAIL" = "Retire la barre Spaces en haut de l’Accueil.";
 "HIDE_FOR_YOU_TITLE" = "Masquer l’onglet Pour vous";
 "HIDE_FOR_YOU_DETAIL" = "Retire Pour vous des onglets de l’Accueil, qui s’ouvre alors sur Abonnements.";
+"HIDE_FOR_YOU_DETAIL_HELD" = "L’Accueil garde au moins un des deux onglets.";
+"HIDE_FOLLOWING_TITLE" = "Masquer l’onglet Abonnements";
+"HIDE_FOLLOWING_DETAIL" = "Retire Abonnements des onglets de l’Accueil, qui s’ouvre alors sur Pour vous.";
+"HIDE_FOLLOWING_DETAIL_HELD" = "L’Accueil garde au moins un des deux onglets.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Masquer les fils personnalisés";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Retire des onglets de l’Accueil les Listes et Communautés épinglées, et le bouton Ajouter.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Sons lors de l’actualisation";

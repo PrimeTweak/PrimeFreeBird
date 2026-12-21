@@ -103,17 +103,23 @@ static NSString* pfbSnoozeLabel(void) {
     return [[PFBBundle sharedBundle] localizedTwitterStringForKey:@"HOME_TIMELINE_SNOOZE_TOPICS_SHEET_TITLE"];
 }
 
-// Whether Home shows the Snooze Topics button: while For you, whose menu opens the same sheet, is
-// hidden, and Twitter offers that sheet to the account.
+// Whether Home shows the Snooze Topics button: while the For you tab, whose menu opens the same
+// sheet, is out of sight, and Twitter offers that sheet to the account.
 static BOOL pfbSnoozeWanted(UIViewController* home) {
     SEL provider = NSSelectorFromString(@"filterStateProvider");
     SEL eligible = NSSelectorFromString(@"isFilterEntrypointEligible");
-    if (!PFBForYouIsHidden() || ![home respondsToSelector:provider] ||
+    if (!PFBHomeWantsSnooze(home) || ![home respondsToSelector:provider] ||
         ![home respondsToSelector:NSSelectorFromString(@"presentHomeTimelineFiltersSheet")]) {
         return NO;
     }
     id state = ((id (*)(id, SEL))objc_msgSend)(home, provider);
     return [state respondsToSelector:eligible] && ((BOOL (*)(id, SEL))objc_msgSend)(state, eligible);
+}
+
+// The button is on screen: noted for the setting that asked for it.
+static void pfbNoteSnooze(void) {
+    PFBCompatReach([PFBSettings boolForKey:@"hide_for_you"] ? PFBCompatPath_for_you_snooze
+                                                            : PFBCompatPath_following_snooze);
 }
 
 static void pfbPresentSnooze(UIViewController* home) {
@@ -240,7 +246,7 @@ static void pfbDropBarButton(UIView* bar, const void* key) {
             UIButton* snooze = pfbBarButton(bar, kPFBSnoozeBtnKey, PFBSnoozeGlyph, pfbSnoozeLabel(),
                                             @selector(pfbShowSnooze:));
             snooze.frame = CGRectOffset(button.frame, -44.0, 0.0);
-            PFBCompatReach(PFBCompatPath_for_you_snooze);
+            pfbNoteSnooze();
         }
     } @catch (id exception) {
     }
@@ -302,7 +308,7 @@ static void pfbPlaceHomeBarItems(UIViewController* home) {
         if (pfbSnoozeWanted(home)) {
             ours = [ours arrayByAddingObject:pfbHomeBarItem(home, kPFBSnoozeBtnKey, PFBSnoozeGlyph, pfbSnoozeLabel(),
                                                             @selector(pfbShowSnoozeFrom:))];
-            PFBCompatReach(PFBCompatPath_for_you_snooze);
+            pfbNoteSnooze();
         } else if (objc_getAssociatedObject(home, kPFBSnoozeBtnKey)) {
             [items removeObject:objc_getAssociatedObject(home, kPFBSnoozeBtnKey)];
         }

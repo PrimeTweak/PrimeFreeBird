@@ -135,6 +135,10 @@
 "HIDE_SPACES_DETAIL" = "إزالة شريط المساحات من أعلى الرئيسية.";
 "HIDE_FOR_YOU_TITLE" = "إخفاء تبويب «لك»";
 "HIDE_FOR_YOU_DETAIL" = "إزالة «لك» من تبويبات الرئيسية، فتُفتح على «متابَعة».";
+"HIDE_FOR_YOU_DETAIL_HELD" = "تحتفظ الرئيسية بأحد التبويبين على الأقل.";
+"HIDE_FOLLOWING_TITLE" = "إخفاء تبويب «متابَعة»";
+"HIDE_FOLLOWING_DETAIL" = "إزالة «متابَعة» من تبويبات الرئيسية، فتُفتح على «لك».";
+"HIDE_FOLLOWING_DETAIL_HELD" = "تحتفظ الرئيسية بأحد التبويبين على الأقل.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "إخفاء الخطوط الزمنية المخصصة";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "إزالة القوائم والمجتمعات المثبّتة من تبويبات الرئيسية، وزر الإضافة.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "أصوات التحديث";

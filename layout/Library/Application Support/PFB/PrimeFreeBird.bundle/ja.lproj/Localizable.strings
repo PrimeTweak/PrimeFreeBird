@@ -135,6 +135,10 @@
 "HIDE_SPACES_DETAIL" = "ホーム上部のスペースバーを非表示にします。";
 "HIDE_FOR_YOU_TITLE" = "「おすすめ」タブを非表示";
 "HIDE_FOR_YOU_DETAIL" = "ホームのタブから「おすすめ」を削除し、ホームを「フォロー中」で開きます。";
+"HIDE_FOR_YOU_DETAIL_HELD" = "ホームには2つのタブのうち少なくとも1つが残ります。";
+"HIDE_FOLLOWING_TITLE" = "「フォロー中」タブを非表示";
+"HIDE_FOLLOWING_DETAIL" = "ホームのタブから「フォロー中」を削除し、ホームを「おすすめ」で開きます。";
+"HIDE_FOLLOWING_DETAIL_HELD" = "ホームには2つのタブのうち少なくとも1つが残ります。";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "カスタムタイムラインを非表示";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "ホームのタブから固定したリストとコミュニティ、「追加」ボタンを削除します。";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "更新時のサウンド";

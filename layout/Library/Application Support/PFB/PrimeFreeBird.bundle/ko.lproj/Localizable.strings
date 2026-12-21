@@ -135,6 +135,10 @@
 "HIDE_SPACES_DETAIL" = "홈 상단의 스페이스 바를 제거합니다.";
 "HIDE_FOR_YOU_TITLE" = "추천 탭 숨기기";
 "HIDE_FOR_YOU_DETAIL" = "홈 탭에서 추천을 제거합니다. 홈은 팔로우 중으로 열립니다.";
+"HIDE_FOR_YOU_DETAIL_HELD" = "홈에는 두 탭 중 하나 이상이 남아 있어야 합니다.";
+"HIDE_FOLLOWING_TITLE" = "팔로우 중 탭 숨기기";
+"HIDE_FOLLOWING_DETAIL" = "홈 탭에서 팔로우 중을 제거합니다. 홈은 추천으로 열립니다.";
+"HIDE_FOLLOWING_DETAIL_HELD" = "홈에는 두 탭 중 하나 이상이 남아 있어야 합니다.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "커스텀 타임라인 제거";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "홈 탭에서 고정한 리스트와 커뮤니티, 추가 버튼을 제거합니다.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "새로고침 사운드";

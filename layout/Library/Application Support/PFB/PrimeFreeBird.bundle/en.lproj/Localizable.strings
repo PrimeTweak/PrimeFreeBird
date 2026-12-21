@@ -135,6 +135,10 @@
 "HIDE_SPACES_DETAIL" = "Remove the Spaces bar at the top of Home.";
 "HIDE_FOR_YOU_TITLE" = "Hide For you tab";
 "HIDE_FOR_YOU_DETAIL" = "Remove For you from the Home tabs. Home opens on Following.";
+"HIDE_FOR_YOU_DETAIL_HELD" = "Home keeps at least one of the two tabs.";
+"HIDE_FOLLOWING_TITLE" = "Hide Following tab";
+"HIDE_FOLLOWING_DETAIL" = "Remove Following from the Home tabs. Home opens on For you.";
+"HIDE_FOLLOWING_DETAIL_HELD" = "Home keeps at least one of the two tabs.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Hide custom timelines";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Remove pinned Lists and Communities from the Home tabs, and the Add button.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Pull-to-refresh sounds";

@@ -135,6 +135,10 @@
 "HIDE_SPACES_DETAIL" = "移除主页顶部的空间栏。";
 "HIDE_FOR_YOU_TITLE" = "隐藏“为你推荐”标签";
 "HIDE_FOR_YOU_DETAIL" = "从主页标签中移除“为你推荐”。主页会打开“正在关注”。";
+"HIDE_FOR_YOU_DETAIL_HELD" = "主页至少保留这两个标签中的一个。";
+"HIDE_FOLLOWING_TITLE" = "隐藏“正在关注”标签";
+"HIDE_FOLLOWING_DETAIL" = "从主页标签中移除“正在关注”。主页会打开“为你推荐”。";
+"HIDE_FOLLOWING_DETAIL_HELD" = "主页至少保留这两个标签中的一个。";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "隐藏自定义时间线";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "从主页标签中移除置顶的列表和社群，以及添加按钮。";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "刷新音效";

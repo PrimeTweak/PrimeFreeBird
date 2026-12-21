@@ -51,7 +51,7 @@ static const NSTimeInterval kPFBTourSearchLoadMost = 12.0;
 static const NSTimeInterval kPFBTourSearchLook = 0.5;
 static const NSTimeInterval kPFBTourPollsMost = 60.0;
 
-// The most the step that hides For you may take, its three readings a second apart.
+// The most a step that hides one of Home's tabs may take, its three readings a second apart.
 static const NSTimeInterval kPFBTourHiddenTabMost = 8.0;
 
 // The searches for real polls: X's poll card names, then the word itself when the first one
@@ -1696,7 +1696,7 @@ static void tourRestoreOptions(NSString* when) {
     [defaults removeObjectForKey:kPFBTourSwitchedKey];
 }
 
-// MARK: - Home without For you
+// MARK: - Home without one of its tabs
 
 static CGFloat tourBarHeight(id tabs) {
     SEL getter = NSSelectorFromString(@"barHeight");
@@ -1709,12 +1709,12 @@ static void tourMeasureHome(NSString* format, ...) {
     va_start(arguments, format);
     NSString* line = [[NSString alloc] initWithFormat:format arguments:arguments];
     va_end(arguments);
-    PFBCompatTourLog(@"[tour] For you hidden: %@", line);
-    PFBCompatMeasure(@"hide for you", line, 6);
+    PFBCompatTourLog(@"[tour] %@: %@", gPFBTourStepLive, line);
+    PFBCompatMeasure(@"home tabs", [NSString stringWithFormat:@"%@ \u00b7 %@", gPFBTourStepLive, line], 12);
 }
 
 // The row as the rule leaves it: gone, with its room, when it holds no choice.
-static void tourReadHiddenRow(id tabs) {
+static void tourReadHiddenRow(id tabs, NSInteger hidden) {
     UIView* row = tourGetter(tabs, @"tabBarView");
     UIView* room = tourFindClass(tourWindow(), @"_TtC11XNavigation18AccessoryStackView");
     CGFloat height = tourBarHeight(tabs);
@@ -1724,7 +1724,7 @@ static void tourReadHiddenRow(id tabs) {
                     (long)tourIntegerGetter(tabs, @"selectedIndex"), (long)tourIntegerGetter(tabs, @"numberOfTabs"),
                     (long)mode, height, drawn, CGRectGetHeight(room.bounds));
     if (mode == 2 && fabs(height) < 0.5 && drawn < 0.5) {
-        PFBCompatReach(PFBCompatPath_for_you_row_hidden);
+        PFBCompatReach(hidden == 0 ? PFBCompatPath_for_you_row_hidden : PFBCompatPath_following_row_hidden);
     }
 }
 
@@ -1753,19 +1753,19 @@ static void tourAskHomePager(id tabs) {
                     (long)tourIntegerGetter(tabs, @"selectedIndex"), left ? @"allowed" : @"refused");
 }
 
-// The row kept on screen: For you's cell draws nothing, and the tabs left stand at its center.
-static void tourReadCenteredRow(id tabs) {
+// The row kept on screen: the hidden tab draws nothing, and the tabs left stand at its center.
+static void tourReadCenteredRow(id tabs, NSInteger hidden) {
     UIView* row = tourGetter(tabs, @"tabBarView");
     UICollectionView* strip = (UICollectionView*)tourFindView(row, ^BOOL(UIView* view) {
       return [view isKindOfClass:[UICollectionView class]];
     });
     CGRect shown = CGRectNull;
-    BOOL forYouSeen = NO;
+    BOOL seen = NO;
     for (UICollectionViewCell* cell in strip.visibleCells) {
         if (!tourOnScreen(cell)) {
             continue;
         }
-        forYouSeen = forYouSeen || [strip indexPathForCell:cell].item == 0;
+        seen = seen || [strip indexPathForCell:cell].item == hidden;
         shown = CGRectUnion(shown, [cell convertRect:cell.bounds toView:row]);
     }
     if (CGRectIsNull(shown)) {
@@ -1774,10 +1774,15 @@ static void tourReadCenteredRow(id tabs) {
     }
     CGFloat away = CGRectGetMidX(shown) - CGRectGetMidX(row.bounds);
     BOOL fits = CGRectGetWidth(shown) <= CGRectGetWidth(row.bounds);
-    tourMeasureHome(@"row kept: For you %@ \u00b7 tabs left %.0f pt wide, %.1f pt off center",
-                    forYouSeen ? @"drawn" : @"not drawn", CGRectGetWidth(shown), away);
-    if (!forYouSeen && (!fits || fabs(away) < 1.0)) {
-        PFBCompatReach(PFBCompatPath_for_you_row_centered);
+    // The underline of the tab shown stands under it.
+    UIView* line = tourFindView(row, ^BOOL(UIView* view) {
+      return tourIsKind(view, @"_TtC10TFNUISwift31LegacySegmentedHighlightBarView");
+    });
+    CGFloat lineAway = line ? CGRectGetMidX([line convertRect:line.bounds toView:row]) - CGRectGetMidX(shown) : 0.0;
+    tourMeasureHome(@"row kept: hidden tab %@ \u00b7 tabs left %.0f pt wide, %.1f pt off center \u00b7 underline %.1f pt off theirs",
+                    seen ? @"drawn" : @"not drawn", CGRectGetWidth(shown), away, lineAway);
+    if (!seen && (!fits || fabs(away) < 1.0)) {
+        PFBCompatReach(hidden == 0 ? PFBCompatPath_for_you_row_centered : PFBCompatPath_following_row_centered);
     }
 }
 
@@ -2431,6 +2436,63 @@ static NSDictionary* tourStepWaiting(NSTimeInterval wait, NSDictionary* step) {
     return waiting;
 }
 
+// Home without one of its two tabs for one step, whatever the settings say: its row gone, then kept
+// on screen to read the tabs left, then the Snooze Topics sheet.
+static NSDictionary* tourHiddenTabStep(NSString* name, NSInteger hidden, dispatch_block_t home) {
+    __block __weak id tabs = nil;
+    __block NSInteger shown = NSNotFound;
+    __block BOOL done = NO;
+    NSArray<dispatch_block_t>* reads = @[
+        ^{
+          tourReadHiddenRow(tabs, hidden);
+          tourAskHomePager(tabs);
+          PFBHoldHomeTabRow(YES);
+        },
+        ^{
+          tourReadCenteredRow(tabs, hidden);
+          PFBHoldHomeTabRow(NO);
+          tourOpenSnooze(tabs);
+        },
+        ^{
+          BOOL open = tourRootController().presentedViewController != nil;
+          tourMeasureHome(@"tab %ld at the end \u00b7 Snooze Topics sheet %@",
+                          (long)tourIntegerGetter(tabs, @"selectedIndex"), open ? @"opened" : @"not opened");
+          done = YES;
+        }
+    ];
+    NSString* title = [[PFBBundle sharedBundle]
+        localizedStringForKey:hidden == 0 ? @"HIDE_FOR_YOU_TITLE" : @"HIDE_FOLLOWING_TITLE"];
+    return tourStepWaiting(kPFBTourHiddenTabMost, tourStep(name, title, ^{
+             home();
+             done = NO;
+           }, ^{
+             tourScrollHomeToTop();
+             tabs = tourHomeTabs();
+             shown = tourIntegerGetter(tabs, @"selectedIndex");
+             tourSwitchOption(@"hide_for_you", hidden == 0);
+             tourSwitchOption(@"hide_following", hidden == 1);
+             PFBApplyHiddenHomeTab();
+             NSUInteger generation = gPFBTourGeneration;
+             for (NSUInteger i = 0; i < reads.count; i++) {
+                 dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((i + 1) * 1.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                   if (generation == gPFBTourGeneration && [gPFBTourStepLive isEqualToString:name]) {
+                       tourAttempt(name, @"reading", reads[i]);
+                   }
+                 });
+             }
+           }, ^BOOL(UIViewController* before, UIViewController* after) {
+             return done;
+           }, nil, ^{
+             tourDismissPresented();
+             PFBHoldHomeTabRow(NO);
+             tourRestoreOptions(@"after the step");
+             PFBApplyHiddenHomeTab();
+             if (shown != NSNotFound && shown != tourIntegerGetter(tabs, @"selectedIndex")) {
+                 tourShowHomeTab(tabs, shown);
+             }
+           }));
+}
+
 // Every step in order. Each brings the app where it needs it, so any subset runs on
 // its own.
 static NSArray<NSDictionary*>* tourAllSteps(void) {
@@ -2619,6 +2681,11 @@ static NSArray<NSDictionary*>* tourAllSteps(void) {
     [steps addObject:tourStep(@"following timeline", tourText(@"TOUR_STEP_FOLLOWING_TIMELINE"), home, ^{
              homeTabs = tourHomeTabs();
              homeTabShown = tourIntegerGetter(homeTabs, @"selectedIndex");
+             // Hidden for good, Following comes back for this step.
+             if ([PFBSettings boolForKey:@"hide_following"]) {
+                 tourSwitchOption(@"hide_following", NO);
+                 PFBApplyHiddenHomeTab();
+             }
              NSInteger count = tourIntegerGetter(homeTabs, @"numberOfTabs");
              if (count != NSNotFound && count > 1) {
                  tourShowHomeTab(homeTabs, 1);
@@ -2636,75 +2703,29 @@ static NSArray<NSDictionary*>* tourAllSteps(void) {
            }, ^BOOL(UIViewController* before, UIViewController* after) {
              return tourIntegerGetter(homeTabs, @"selectedIndex") == 1;
            }, nil, ^{
+             tourRestoreOptions(@"after the step");
+             PFBApplyHiddenHomeTab();
              NSInteger shown = tourIntegerGetter(homeTabs, @"selectedIndex");
              if (homeTabShown != NSNotFound && homeTabShown != shown) {
                  tourShowHomeTab(homeTabs, homeTabShown);
              }
            })];
-    // Home with For you hidden for this step, whatever the setting says: its row gone, then kept
-    // on screen to read the tabs left, then the Snooze Topics sheet.
-    __block __weak id restingTabs = nil;
-    __block NSInteger restingTab = NSNotFound;
-    __block BOOL homeRead = NO;
-    [steps addObject:tourStepWaiting(kPFBTourHiddenTabMost, tourStep(@"For you hidden", [[PFBBundle sharedBundle] localizedStringForKey:@"HIDE_FOR_YOU_TITLE"], ^{
-             home();
-             homeRead = NO;
-           }, ^{
-             tourScrollHomeToTop();
-             restingTabs = tourHomeTabs();
-             restingTab = tourIntegerGetter(restingTabs, @"selectedIndex");
-             tourSwitchOption(@"hide_for_you", YES);
-             PFBApplyHideForYouSetting();
-             NSUInteger generation = gPFBTourGeneration;
-             NSArray<dispatch_block_t>* reads = @[
-                 ^{
-                   tourReadHiddenRow(restingTabs);
-                   tourAskHomePager(restingTabs);
-                   PFBHideForYouHoldRow(YES);
-                 },
-                 ^{
-                   tourReadCenteredRow(restingTabs);
-                   PFBHideForYouHoldRow(NO);
-                   tourOpenSnooze(restingTabs);
-                 },
-                 ^{
-                   BOOL open = tourRootController().presentedViewController != nil;
-                   tourMeasureHome(@"tab %ld at the end \u00b7 Snooze Topics sheet %@",
-                                   (long)tourIntegerGetter(restingTabs, @"selectedIndex"), open ? @"opened" : @"not opened");
-                   homeRead = YES;
-                 }
-             ];
-             for (NSUInteger i = 0; i < reads.count; i++) {
-                 dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((i + 1) * 1.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-                   if (generation == gPFBTourGeneration && [gPFBTourStepLive isEqualToString:@"For you hidden"]) {
-                       tourAttempt(@"For you hidden", @"reading", reads[i]);
-                   }
-                 });
-             }
-           }, ^BOOL(UIViewController* before, UIViewController* after) {
-             return homeRead;
-           }, nil, ^{
-             tourDismissPresented();
-             PFBHideForYouHoldRow(NO);
-             tourRestoreOptions(@"after the step");
-             PFBApplyHideForYouSetting();
-             if (restingTab != NSNotFound && restingTab != tourIntegerGetter(restingTabs, @"selectedIndex")) {
-                 tourShowHomeTab(restingTabs, restingTab);
-             }
-           }))];
+    [steps addObject:tourHiddenTabStep(@"For you hidden", 0, home)];
+    [steps addObject:tourHiddenTabStep(@"Following hidden", 1, home)];
     // With For you hidden for good, it comes back for one step: some posts and rows only show there.
     if ([PFBSettings boolForKey:@"hide_for_you"]) {
+        __block __weak id tabs = nil;
         [steps addObject:tourStep(@"For you timeline", [[PFBBundle sharedBundle] localizedTwitterStringForKey:@"HOME_TIMELINE_TITLE"], home, ^{
-                 restingTabs = tourHomeTabs();
+                 tabs = tourHomeTabs();
                  tourSwitchOption(@"hide_for_you", NO);
-                 PFBApplyHideForYouSetting();
-                 tourShowHomeTab(restingTabs, 0);
+                 PFBApplyHiddenHomeTab();
+                 tourShowHomeTab(tabs, 0);
                  tourDeepScroll(@"For you timeline", 4);
                }, ^BOOL(UIViewController* before, UIViewController* after) {
-                 return tourIntegerGetter(restingTabs, @"selectedIndex") == 0;
+                 return tourIntegerGetter(tabs, @"selectedIndex") == 0;
                }, nil, ^{
                  tourRestoreOptions(@"after the step");
-                 PFBApplyHideForYouSetting();
+                 PFBApplyHiddenHomeTab();
                })];
     }
     __block CGFloat scrollStart = 0.0;

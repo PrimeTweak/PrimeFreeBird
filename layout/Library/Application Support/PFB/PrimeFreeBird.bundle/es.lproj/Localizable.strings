@@ -135,6 +135,10 @@
 "HIDE_SPACES_DETAIL" = "Quita la barra de Espacios en la parte superior de Inicio.";
 "HIDE_FOR_YOU_TITLE" = "Ocultar pestaña Para ti";
 "HIDE_FOR_YOU_DETAIL" = "Quita Para ti de las pestañas de Inicio, que se abre en Siguiendo.";
+"HIDE_FOR_YOU_DETAIL_HELD" = "Inicio conserva al menos una de las dos pestañas.";
+"HIDE_FOLLOWING_TITLE" = "Ocultar pestaña Siguiendo";
+"HIDE_FOLLOWING_DETAIL" = "Quita Siguiendo de las pestañas de Inicio, que se abre en Para ti.";
+"HIDE_FOLLOWING_DETAIL_HELD" = "Inicio conserva al menos una de las dos pestañas.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Ocultar cronologías personalizadas";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Quita de las pestañas de Inicio las Listas y Comunidades fijadas, y el botón Añadir.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Sonidos al actualizar";

@@ -135,6 +135,10 @@
 "HIDE_SPACES_DETAIL" = "Ta bort Områden-fältet högst upp på Hem.";
 "HIDE_FOR_YOU_TITLE" = "Dölj fliken För dig";
 "HIDE_FOR_YOU_DETAIL" = "Ta bort För dig från flikarna på Hem. Hem öppnas på Följer.";
+"HIDE_FOR_YOU_DETAIL_HELD" = "Hem behåller minst en av de två flikarna.";
+"HIDE_FOLLOWING_TITLE" = "Dölj fliken Följer";
+"HIDE_FOLLOWING_DETAIL" = "Ta bort Följer från flikarna på Hem. Hem öppnas på För dig.";
+"HIDE_FOLLOWING_DETAIL_HELD" = "Hem behåller minst en av de två flikarna.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Dölj anpassade tidslinjer";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Ta bort fastnålade listor och grupper från flikarna på Hem, samt Lägg till-knappen.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Ljud vid uppdatering";

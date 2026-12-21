@@ -135,6 +135,10 @@
 "HIDE_SPACES_DETAIL" = "Ukloni traku Prostora s vrha Naslovnice.";
 "HIDE_FOR_YOU_TITLE" = "Sakrij karticu Za vas";
 "HIDE_FOR_YOU_DETAIL" = "Ukloni Za vas s kartica Naslovnice. Naslovnica se otvara na Pratim.";
+"HIDE_FOR_YOU_DETAIL_HELD" = "Naslovnica zadržava barem jednu od dvije kartice.";
+"HIDE_FOLLOWING_TITLE" = "Sakrij karticu Pratim";
+"HIDE_FOLLOWING_DETAIL" = "Ukloni Pratim s kartica Naslovnice. Naslovnica se otvara na Za vas.";
+"HIDE_FOLLOWING_DETAIL_HELD" = "Naslovnica zadržava barem jednu od dvije kartice.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Sakrij prilagođene vremenske crte";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Ukloni prikvačene popise i zajednice s kartica Naslovnice, kao i gumb Dodaj.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Zvukovi osvježavanja";

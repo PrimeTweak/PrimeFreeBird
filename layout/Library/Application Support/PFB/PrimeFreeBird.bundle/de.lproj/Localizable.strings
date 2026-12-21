@@ -135,6 +135,10 @@
 "HIDE_SPACES_DETAIL" = "Entfernt die Spaces-Leiste oben auf der Startseite.";
 "HIDE_FOR_YOU_TITLE" = "Tab „Für dich“ ausblenden";
 "HIDE_FOR_YOU_DETAIL" = "Entfernt „Für dich“ aus den Tabs der Startseite. Sie öffnet sich dann mit „Folge ich“.";
+"HIDE_FOR_YOU_DETAIL_HELD" = "Die Startseite behält mindestens einen der beiden Tabs.";
+"HIDE_FOLLOWING_TITLE" = "Tab „Folge ich“ ausblenden";
+"HIDE_FOLLOWING_DETAIL" = "Entfernt „Folge ich“ aus den Tabs der Startseite. Sie öffnet sich dann mit „Für dich“.";
+"HIDE_FOLLOWING_DETAIL_HELD" = "Die Startseite behält mindestens einen der beiden Tabs.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Benutzerdefinierte Timelines ausblenden";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Entfernt angeheftete Listen und Communities sowie den Hinzufügen-Button aus den Tabs der Startseite.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Töne beim Aktualisieren";

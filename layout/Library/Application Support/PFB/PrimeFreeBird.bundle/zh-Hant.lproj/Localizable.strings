@@ -135,6 +135,10 @@
 "HIDE_SPACES_DETAIL" = "移除首頁頂端的音訊空間列。";
 "HIDE_FOR_YOU_TITLE" = "隱藏「為你推薦」分頁";
 "HIDE_FOR_YOU_DETAIL" = "從首頁分頁移除「為你推薦」。首頁會開啟「正在跟隨」。";
+"HIDE_FOR_YOU_DETAIL_HELD" = "首頁至少保留這兩個分頁中的一個。";
+"HIDE_FOLLOWING_TITLE" = "隱藏「正在跟隨」分頁";
+"HIDE_FOLLOWING_DETAIL" = "從首頁分頁移除「正在跟隨」。首頁會開啟「為你推薦」。";
+"HIDE_FOLLOWING_DETAIL_HELD" = "首頁至少保留這兩個分頁中的一個。";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "隱藏自訂時間軸";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "從首頁分頁移除已釘選的列表和社群，以及新增按鈕。";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "重新整理音效";

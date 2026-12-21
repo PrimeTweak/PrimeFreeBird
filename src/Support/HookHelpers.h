@@ -61,11 +61,11 @@ NSInteger pfbMutedHiddenCountToday(void);
 // Live pinned-tabs refresh when the hide setting is toggled (Timeline.x)
 void PFBApplyHideCustomTimelinesSetting(void);
 
-// Whether Home leaves its For you tab out, the change applied to the Home on screen, and its tab
-// row kept there while the path tour reads it (HideForYou.x).
-BOOL PFBForYouIsHidden(void);
-void PFBApplyHideForYouSetting(void);
-void PFBHideForYouHoldRow(BOOL held);
+// The For you or Following tab hidden or back on the Home on screen, the tab row kept there while
+// the path tour reads it, and whether Home needs its own Snooze Topics button (HideForYou.x).
+void PFBApplyHiddenHomeTab(void);
+void PFBHoldHomeTabRow(BOOL held);
+BOOL PFBHomeWantsSnooze(UIViewController* home);
 // Home's added top bar buttons, placed again after a change (QuickMutedWords.x).
 void PFBRefreshHomeBarButtons(UIViewController* home);
 

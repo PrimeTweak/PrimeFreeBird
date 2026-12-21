@@ -135,6 +135,10 @@
 "HIDE_SPACES_DETAIL" = "Hapus bilah Spaces di bagian atas Beranda.";
 "HIDE_FOR_YOU_TITLE" = "Sembunyikan tab Untuk Anda";
 "HIDE_FOR_YOU_DETAIL" = "Hapus Untuk Anda dari tab Beranda. Beranda terbuka di Mengikuti.";
+"HIDE_FOR_YOU_DETAIL_HELD" = "Beranda menyimpan setidaknya satu dari dua tab.";
+"HIDE_FOLLOWING_TITLE" = "Sembunyikan tab Mengikuti";
+"HIDE_FOLLOWING_DETAIL" = "Hapus Mengikuti dari tab Beranda. Beranda terbuka di Untuk Anda.";
+"HIDE_FOLLOWING_DETAIL_HELD" = "Beranda menyimpan setidaknya satu dari dua tab.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Sembunyikan linimasa khusus";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Hapus Daftar dan Komunitas yang disematkan dari tab Beranda, serta tombol Tambah.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Suara tarik untuk menyegarkan";
