@@ -2437,7 +2437,7 @@ static NSDictionary* tourStepWaiting(NSTimeInterval wait, NSDictionary* step) {
 }
 
 // Home without one of its two tabs for one step, whatever the settings say: its row gone, then kept
-// on screen to read the tabs left, then the Snooze Topics sheet.
+// on screen to read the tabs left, then, on For you, the Snooze Topics sheet.
 static NSDictionary* tourHiddenTabStep(NSString* name, NSInteger hidden, dispatch_block_t home) {
     __block __weak id tabs = nil;
     __block NSInteger shown = NSNotFound;
@@ -2451,12 +2451,14 @@ static NSDictionary* tourHiddenTabStep(NSString* name, NSInteger hidden, dispatc
         ^{
           tourReadCenteredRow(tabs, hidden);
           PFBHoldHomeTabRow(NO);
-          tourOpenSnooze(tabs);
+          if (hidden == 1) {
+              tourOpenSnooze(tabs);
+          }
         },
         ^{
           BOOL open = tourRootController().presentedViewController != nil;
-          tourMeasureHome(@"tab %ld at the end \u00b7 Snooze Topics sheet %@",
-                          (long)tourIntegerGetter(tabs, @"selectedIndex"), open ? @"opened" : @"not opened");
+          tourMeasureHome(@"tab %ld at the end%@", (long)tourIntegerGetter(tabs, @"selectedIndex"),
+                          hidden == 0 ? @"" : (open ? @" \u00b7 Snooze Topics sheet opened" : @" \u00b7 Snooze Topics sheet not opened"));
           done = YES;
         }
     ];

@@ -310,7 +310,6 @@ typedef NS_ENUM(NSInteger, PFBCompatPath) {
     PFBCompatPath_for_you_side_menu,
     PFBCompatPath_for_you_row_hidden,
     PFBCompatPath_for_you_row_centered,
-    PFBCompatPath_for_you_snooze,
     PFBCompatPath_following_saved_tab,
     PFBCompatPath_following_swipe,
     PFBCompatPath_following_row_hidden,

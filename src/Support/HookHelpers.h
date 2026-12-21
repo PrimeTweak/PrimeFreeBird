@@ -62,7 +62,7 @@ NSInteger pfbMutedHiddenCountToday(void);
 void PFBApplyHideCustomTimelinesSetting(void);
 
 // The For you or Following tab hidden or back on the Home on screen, the tab row kept there while
-// the path tour reads it, and whether Home needs its own Snooze Topics button (HideForYou.x).
+// the path tour reads it, and whether Home shows For you without the row and its menu (HideForYou.x).
 void PFBApplyHiddenHomeTab(void);
 void PFBHoldHomeTabRow(BOOL held);
 BOOL PFBHomeWantsSnooze(UIViewController* home);

@@ -111,7 +111,7 @@ static BOOL PFBRowIsAway(PFBTabs* tabs) {
 }
 
 BOOL PFBHomeWantsSnooze(UIViewController* home) {
-    return PFBHiddenTab() == kPFBForYouIndex || PFBRowIsAway(PFBTabsOfHome(home));
+    return PFBHiddenTab() == kPFBFollowingIndex && PFBRowIsAway(PFBTabsOfHome(home));
 }
 
 static UICollectionView* PFBStripOfRow(UIView* row) {

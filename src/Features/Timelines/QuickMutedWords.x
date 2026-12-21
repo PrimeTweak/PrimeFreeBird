@@ -50,23 +50,27 @@ static BOOL pfbControllerIsHome(UIViewController* owner) {
 }
 
 // Twitter's filter_bars geometry, drawn at the settings gear's weight: three bars
-// centered on x=12 on a 24-unit canvas, spans 3-21, 6-18 and 9-15. A block cannot
-// capture a local C array, so the table lives at file scope.
-static const CGFloat kPFBBarGeometry[3][3] = {
-    {3.0, 21.0, 7.0}, {6.0, 18.0, 12.5}, {9.0, 15.0, 18.0}
-};
+// on a 24-unit canvas, each with its margin on both sides and the height of its middle. A
+// block cannot capture a local C array, so the table lives at file scope.
+static const CGFloat kPFBBarGeometry[3][2] = {{3.0, 7.0}, {6.0, 12.5}, {9.0, 18.0}};
 
 // The settings gear's side in the same bar.
 static const CGFloat kPFBHomeGlyphSide = 27.33;
 
+// Every edge falls on a whole pixel, so the bars stay solid black without a gray outline.
 static UIImage* PFBFilterBarsGlyph(void) {
     const CGFloat kUnit = 24.0;
     const CGFloat kThickness = 2.07;
-    const CGFloat side = kPFBHomeGlyphSide;
-    CGFloat scale = side / kUnit;
     UIGraphicsImageRendererFormat* format =
         [UIGraphicsImageRendererFormat preferredFormat];
     format.opaque = NO;
+    CGFloat pixels = MAX(1.0, format.scale);
+    CGFloat (^whole)(CGFloat) = ^CGFloat(CGFloat length) {
+        return round(length * pixels) / pixels;
+    };
+    CGFloat scale = kPFBHomeGlyphSide / kUnit;
+    CGFloat side = whole(kPFBHomeGlyphSide);
+    CGFloat thickness = whole(kThickness * scale);
     UIGraphicsImageRenderer* renderer =
         [[UIGraphicsImageRenderer alloc] initWithSize:CGSizeMake(side, side)
                                                format:format];
@@ -74,12 +78,10 @@ static UIImage* PFBFilterBarsGlyph(void) {
         imageWithActions:^(UIGraphicsImageRendererContext* context) {
             [[UIColor blackColor] setFill];
             for (NSInteger i = 0; i < 3; i++) {
-                CGRect bar =
-                    CGRectMake(kPFBBarGeometry[i][0] * scale,
-                               (kPFBBarGeometry[i][2] - kThickness / 2.0) * scale,
-                               (kPFBBarGeometry[i][1] - kPFBBarGeometry[i][0]) * scale,
-                               kThickness * scale);
-                CGContextFillRect(context.CGContext, bar);
+                CGFloat inset = whole(kPFBBarGeometry[i][0] * scale);
+                CGFloat top = whole(kPFBBarGeometry[i][1] * scale - thickness / 2.0);
+                CGContextFillRect(context.CGContext,
+                                  CGRectMake(inset, top, side - 2.0 * inset, thickness));
             }
         }];
     return drawn;
@@ -88,11 +90,11 @@ static UIImage* PFBFilterBarsGlyph(void) {
 static UIImage* PFBSnoozeGlyph(void) {
     UIImage* glyph = nil;
     if ([UIImage respondsToSelector:@selector(tfn_vectorImageNamed:fitsSize:fillColor:)]) {
-        glyph = [UIImage tfn_vectorImageNamed:@"grok_moon_stroke"
+        glyph = [UIImage tfn_vectorImageNamed:@"topics_stroke"
                                      fitsSize:CGSizeMake(kPFBHomeGlyphSide, kPFBHomeGlyphSide)
                                     fillColor:[UIColor blackColor]];
     }
-    return glyph ?: [UIImage systemImageNamed:@"moon"];
+    return glyph ?: [UIImage systemImageNamed:@"text.bubble"];
 }
 
 static NSString* pfbFiltersLabel(void) {
@@ -103,8 +105,8 @@ static NSString* pfbSnoozeLabel(void) {
     return [[PFBBundle sharedBundle] localizedTwitterStringForKey:@"HOME_TIMELINE_SNOOZE_TOPICS_SHEET_TITLE"];
 }
 
-// Whether Home shows the Snooze Topics button: while the For you tab, whose menu opens the same
-// sheet, is out of sight, and Twitter offers that sheet to the account.
+// Whether Home shows the Snooze Topics button: while For you is on screen without its tab, whose
+// menu opens the same sheet, and Twitter offers that sheet to the account.
 static BOOL pfbSnoozeWanted(UIViewController* home) {
     SEL provider = NSSelectorFromString(@"filterStateProvider");
     SEL eligible = NSSelectorFromString(@"isFilterEntrypointEligible");
@@ -114,12 +116,6 @@ static BOOL pfbSnoozeWanted(UIViewController* home) {
     }
     id state = ((id (*)(id, SEL))objc_msgSend)(home, provider);
     return [state respondsToSelector:eligible] && ((BOOL (*)(id, SEL))objc_msgSend)(state, eligible);
-}
-
-// The button is on screen: noted for the setting that asked for it.
-static void pfbNoteSnooze(void) {
-    PFBCompatReach([PFBSettings boolForKey:@"hide_for_you"] ? PFBCompatPath_for_you_snooze
-                                                            : PFBCompatPath_following_snooze);
 }
 
 static void pfbPresentSnooze(UIViewController* home) {
@@ -246,7 +242,7 @@ static void pfbDropBarButton(UIView* bar, const void* key) {
             UIButton* snooze = pfbBarButton(bar, kPFBSnoozeBtnKey, PFBSnoozeGlyph, pfbSnoozeLabel(),
                                             @selector(pfbShowSnooze:));
             snooze.frame = CGRectOffset(button.frame, -44.0, 0.0);
-            pfbNoteSnooze();
+            PFBCompatReach(PFBCompatPath_following_snooze);
         }
     } @catch (id exception) {
     }
@@ -308,7 +304,7 @@ static void pfbPlaceHomeBarItems(UIViewController* home) {
         if (pfbSnoozeWanted(home)) {
             ours = [ours arrayByAddingObject:pfbHomeBarItem(home, kPFBSnoozeBtnKey, PFBSnoozeGlyph, pfbSnoozeLabel(),
                                                             @selector(pfbShowSnoozeFrom:))];
-            pfbNoteSnooze();
+            PFBCompatReach(PFBCompatPath_following_snooze);
         } else if (objc_getAssociatedObject(home, kPFBSnoozeBtnKey)) {
             [items removeObject:objc_getAssociatedObject(home, kPFBSnoozeBtnKey)];
         }
