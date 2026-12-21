@@ -133,6 +133,8 @@
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Прибирає ряд «Відео для вас» з ваших стрічок.";
 "HIDE_SPACES_TITLE" = "Приховати панель аудіокімнат";
 "HIDE_SPACES_DETAIL" = "Прибирає панель аудіокімнат угорі «Головної».";
+"HIDE_FOR_YOU_TITLE" = "Приховати вкладку «Для вас»";
+"HIDE_FOR_YOU_DETAIL" = "Прибирає «Для вас» із вкладок «Головної». Вона відкривається на «Підписки».";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Приховати власні стрічки";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Прибирає з вкладок «Головної» закріплені списки та спільноти, а також кнопку «Додати».";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Звуки оновлення";
@@ -775,6 +777,7 @@
 "TW_SETTINGS_DISPLAY_COLOR_ORANGE" = "Помаранчевий";
 "TW_SETTINGS_DISPLAY_COLOR_GREEN" = "Зелений";
 "TW_HOME_TIMELINE_TITLE" = "Для вас";
+"TW_HOME_TIMELINE_SNOOZE_TOPICS_SHEET_TITLE" = "Призупинити теми";
 "TW_HOME_TIMELINE_LATEST_TITLE" = "Підписки";
 "MEDIA_GROUP_LAYOUT" = "Макет";
 "BRANDING_GROUP_LABELS" = "Підписи";

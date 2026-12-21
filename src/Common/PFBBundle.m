@@ -74,7 +74,8 @@ static NSString* const kPFBMissingString = @"<PFB missing string>";
         for (NSString* name in @[
                  @"T1Strings_T1Strings.bundle", @"TwitterSharedStrings_TwitterSharedStrings.bundle",
                  @"ChatCore_ChatStrings.bundle", @"LiveActivities_LiveActivityStrings.bundle",
-                 @"XSettings_XSettingsStrings.bundle", @"TwitterTweetAnatomy_TwitterTweetAnatomyStrings.bundle"
+                 @"XSettings_XSettingsStrings.bundle", @"TwitterTweetAnatomy_TwitterTweetAnatomyStrings.bundle",
+                 @"TwitterHome_TwitterHomeStrings.bundle"
              ]) {
             for (NSString* place in places) {
                 NSBundle* table = [NSBundle bundleWithPath:[place stringByAppendingPathComponent:name]];

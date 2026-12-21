@@ -133,6 +133,8 @@
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Ukloni red „Videozapisi za vas“ s tvojih vremenskih crta.";
 "HIDE_SPACES_TITLE" = "Sakrij traku Prostora";
 "HIDE_SPACES_DETAIL" = "Ukloni traku Prostora s vrha Naslovnice.";
+"HIDE_FOR_YOU_TITLE" = "Sakrij karticu Za vas";
+"HIDE_FOR_YOU_DETAIL" = "Ukloni Za vas s kartica Naslovnice. Naslovnica se otvara na Pratim.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Sakrij prilagođene vremenske crte";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Ukloni prikvačene popise i zajednice s kartica Naslovnice, kao i gumb Dodaj.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Zvukovi osvježavanja";
@@ -775,6 +777,7 @@
 "TW_SETTINGS_DISPLAY_COLOR_ORANGE" = "Narančasta";
 "TW_SETTINGS_DISPLAY_COLOR_GREEN" = "Zelena";
 "TW_HOME_TIMELINE_TITLE" = "Za vas";
+"TW_HOME_TIMELINE_SNOOZE_TOPICS_SHEET_TITLE" = "Odgodi teme";
 "TW_HOME_TIMELINE_LATEST_TITLE" = "Pratim";
 "MEDIA_GROUP_LAYOUT" = "Raspored";
 "BRANDING_GROUP_LABELS" = "Oznake";

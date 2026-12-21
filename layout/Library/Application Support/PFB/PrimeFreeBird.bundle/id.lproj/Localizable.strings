@@ -133,6 +133,8 @@
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Hapus baris “Video untuk Anda” dari linimasa Anda.";
 "HIDE_SPACES_TITLE" = "Sembunyikan bilah Spaces";
 "HIDE_SPACES_DETAIL" = "Hapus bilah Spaces di bagian atas Beranda.";
+"HIDE_FOR_YOU_TITLE" = "Sembunyikan tab Untuk Anda";
+"HIDE_FOR_YOU_DETAIL" = "Hapus Untuk Anda dari tab Beranda. Beranda terbuka di Mengikuti.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Sembunyikan linimasa khusus";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Hapus Daftar dan Komunitas yang disematkan dari tab Beranda, serta tombol Tambah.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Suara tarik untuk menyegarkan";
@@ -775,6 +777,7 @@
 "TW_SETTINGS_DISPLAY_COLOR_ORANGE" = "Oranye";
 "TW_SETTINGS_DISPLAY_COLOR_GREEN" = "Hijau";
 "TW_HOME_TIMELINE_TITLE" = "Untuk Anda";
+"TW_HOME_TIMELINE_SNOOZE_TOPICS_SHEET_TITLE" = "Senyapkan Topik";
 "TW_HOME_TIMELINE_LATEST_TITLE" = "Mengikuti";
 "MEDIA_GROUP_LAYOUT" = "Tata letak";
 "BRANDING_GROUP_LABELS" = "Label";

@@ -133,6 +133,8 @@
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "從時間軸移除「為你推薦的影片」列。";
 "HIDE_SPACES_TITLE" = "隱藏音訊空間列";
 "HIDE_SPACES_DETAIL" = "移除首頁頂端的音訊空間列。";
+"HIDE_FOR_YOU_TITLE" = "隱藏「為你推薦」分頁";
+"HIDE_FOR_YOU_DETAIL" = "從首頁分頁移除「為你推薦」。首頁會開啟「正在跟隨」。";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "隱藏自訂時間軸";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "從首頁分頁移除已釘選的列表和社群，以及新增按鈕。";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "重新整理音效";
@@ -775,6 +777,7 @@
 "TW_SETTINGS_DISPLAY_COLOR_ORANGE" = "橙色";
 "TW_SETTINGS_DISPLAY_COLOR_GREEN" = "綠色";
 "TW_HOME_TIMELINE_TITLE" = "為你推薦";
+"TW_HOME_TIMELINE_SNOOZE_TOPICS_SHEET_TITLE" = "延遲主題";
 "TW_HOME_TIMELINE_LATEST_TITLE" = "正在跟隨";
 "MEDIA_GROUP_LAYOUT" = "版面配置";
 "BRANDING_GROUP_LABELS" = "文字";

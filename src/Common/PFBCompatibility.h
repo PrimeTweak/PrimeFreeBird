@@ -36,6 +36,7 @@ typedef NS_ENUM(NSInteger, PFBCompatOption) {
     PFBCompat_hide_spaces,
     PFBCompat_hide_new_tweets_pill,
     PFBCompat_hide_scroll_edge_blur,
+    PFBCompat_hide_for_you,
     PFBCompat_hide_custom_timelines,
     PFBCompat_unlimited_timeline_tabs,
     PFBCompat_undo_tweet_timeout,
@@ -302,6 +303,13 @@ typedef NS_ENUM(NSInteger, PFBCompatPath) {
     PFBCompatPath_login_done,
     PFBCompatPath_reply_sent,
     PFBCompatPath_launch_image,
+    PFBCompatPath_for_you_saved_tab,
+    PFBCompatPath_for_you_home_tap,
+    PFBCompatPath_for_you_swipe,
+    PFBCompatPath_for_you_side_menu,
+    PFBCompatPath_for_you_row_hidden,
+    PFBCompatPath_for_you_row_centered,
+    PFBCompatPath_for_you_snooze,
     PFBCompatPathCount,
 };
 

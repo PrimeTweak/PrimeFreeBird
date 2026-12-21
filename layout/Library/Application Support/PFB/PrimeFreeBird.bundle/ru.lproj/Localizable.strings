@@ -133,6 +133,8 @@
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Убирает ряд «Видео для вас» из ваших лент.";
 "HIDE_SPACES_TITLE" = "Скрыть панель аудиокомнат";
 "HIDE_SPACES_DETAIL" = "Убирает панель аудиокомнат вверху «Главной».";
+"HIDE_FOR_YOU_TITLE" = "Скрыть вкладку «Для вас»";
+"HIDE_FOR_YOU_DETAIL" = "Убирает «Для вас» из вкладок «Главной». Она открывается на «Вы читаете».";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Скрыть свои ленты";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Убирает из вкладок «Главной» закреплённые списки и сообщества, а также кнопку «Добавить».";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Звуки обновления";
@@ -775,6 +777,7 @@
 "TW_SETTINGS_DISPLAY_COLOR_ORANGE" = "Оранжевый";
 "TW_SETTINGS_DISPLAY_COLOR_GREEN" = "Зеленый";
 "TW_HOME_TIMELINE_TITLE" = "Для вас";
+"TW_HOME_TIMELINE_SNOOZE_TOPICS_SHEET_TITLE" = "Временно отключить темы";
 "TW_HOME_TIMELINE_LATEST_TITLE" = "Вы читаете";
 "MEDIA_GROUP_LAYOUT" = "Макет";
 "BRANDING_GROUP_LABELS" = "Подписи";

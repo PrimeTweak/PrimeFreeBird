@@ -133,6 +133,8 @@
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "从时间线移除“为你推荐的视频”这一行。";
 "HIDE_SPACES_TITLE" = "隐藏空间栏";
 "HIDE_SPACES_DETAIL" = "移除主页顶部的空间栏。";
+"HIDE_FOR_YOU_TITLE" = "隐藏“为你推荐”标签";
+"HIDE_FOR_YOU_DETAIL" = "从主页标签中移除“为你推荐”。主页会打开“正在关注”。";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "隐藏自定义时间线";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "从主页标签中移除置顶的列表和社群，以及添加按钮。";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "刷新音效";
@@ -775,6 +777,7 @@
 "TW_SETTINGS_DISPLAY_COLOR_ORANGE" = "橙色";
 "TW_SETTINGS_DISPLAY_COLOR_GREEN" = "绿色";
 "TW_HOME_TIMELINE_TITLE" = "为你推荐";
+"TW_HOME_TIMELINE_SNOOZE_TOPICS_SHEET_TITLE" = "暂停话题推送";
 "TW_HOME_TIMELINE_LATEST_TITLE" = "正在关注";
 "MEDIA_GROUP_LAYOUT" = "布局";
 "BRANDING_GROUP_LABELS" = "文字";

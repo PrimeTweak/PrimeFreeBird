@@ -133,6 +133,8 @@
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Ta bort raden ”Videor för dig” från dina tidslinjer.";
 "HIDE_SPACES_TITLE" = "Dölj Områden-fältet";
 "HIDE_SPACES_DETAIL" = "Ta bort Områden-fältet högst upp på Hem.";
+"HIDE_FOR_YOU_TITLE" = "Dölj fliken För dig";
+"HIDE_FOR_YOU_DETAIL" = "Ta bort För dig från flikarna på Hem. Hem öppnas på Följer.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Dölj anpassade tidslinjer";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Ta bort fastnålade listor och grupper från flikarna på Hem, samt Lägg till-knappen.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Ljud vid uppdatering";
@@ -775,6 +777,7 @@
 "TW_SETTINGS_DISPLAY_COLOR_ORANGE" = "Orange";
 "TW_SETTINGS_DISPLAY_COLOR_GREEN" = "Grönt";
 "TW_HOME_TIMELINE_TITLE" = "För dig";
+"TW_HOME_TIMELINE_SNOOZE_TOPICS_SHEET_TITLE" = "Pausa ämnen";
 "TW_HOME_TIMELINE_LATEST_TITLE" = "Följer";
 "MEDIA_GROUP_LAYOUT" = "Layout";
 "BRANDING_GROUP_LABELS" = "Etiketter";

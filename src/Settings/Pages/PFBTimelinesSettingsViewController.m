@@ -65,6 +65,10 @@ static NSInteger PFBRetweetsCurrent(void) {
     NSString* key = objc_getAssociatedObject(sender, @"prefKey");
     if ([key isEqualToString:@"hide_custom_timelines"]) {
         PFBApplyHideCustomTimelinesSetting();
+        // Without custom timelines, a Home that hides For you can do without its tab row.
+        PFBApplyHideForYouSetting();
+    } else if ([key isEqualToString:@"hide_for_you"]) {
+        PFBApplyHideForYouSetting();
     }
 }
 

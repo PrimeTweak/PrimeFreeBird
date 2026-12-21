@@ -133,6 +133,8 @@
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Remove the “Videos for you” row from your timelines.";
 "HIDE_SPACES_TITLE" = "Hide Spaces bar";
 "HIDE_SPACES_DETAIL" = "Remove the Spaces bar at the top of Home.";
+"HIDE_FOR_YOU_TITLE" = "Hide For you tab";
+"HIDE_FOR_YOU_DETAIL" = "Remove For you from the Home tabs. Home opens on Following.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Hide custom timelines";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Remove pinned Lists and Communities from the Home tabs, and the Add button.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Pull-to-refresh sounds";
@@ -775,6 +777,7 @@
 "TW_SETTINGS_DISPLAY_COLOR_ORANGE" = "Orange";
 "TW_SETTINGS_DISPLAY_COLOR_GREEN" = "Green";
 "TW_HOME_TIMELINE_TITLE" = "For you";
+"TW_HOME_TIMELINE_SNOOZE_TOPICS_SHEET_TITLE" = "Snooze Topics";
 "TW_HOME_TIMELINE_LATEST_TITLE" = "Following";
 "MEDIA_GROUP_LAYOUT" = "Layout";
 "BRANDING_GROUP_LABELS" = "Labels";

@@ -129,6 +129,8 @@
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Retire la rangée « Vidéos pour vous » de vos fils.";
 "HIDE_SPACES_TITLE" = "Masquer la barre Spaces";
 "HIDE_SPACES_DETAIL" = "Retire la barre Spaces en haut de l’Accueil.";
+"HIDE_FOR_YOU_TITLE" = "Masquer l’onglet Pour vous";
+"HIDE_FOR_YOU_DETAIL" = "Retire Pour vous des onglets de l’Accueil, qui s’ouvre alors sur Abonnements.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Masquer les fils personnalisés";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Retire des onglets de l’Accueil les Listes et Communautés épinglées, et le bouton Ajouter.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Sons lors de l’actualisation";
@@ -771,6 +773,7 @@
 "TW_SETTINGS_DISPLAY_COLOR_ORANGE" = "Orange";
 "TW_SETTINGS_DISPLAY_COLOR_GREEN" = "Vert";
 "TW_HOME_TIMELINE_TITLE" = "Pour vous";
+"TW_HOME_TIMELINE_SNOOZE_TOPICS_SHEET_TITLE" = "Mettre en sommeil certains sujets";
 "TW_HOME_TIMELINE_LATEST_TITLE" = "Abonnements";
 "MEDIA_GROUP_LAYOUT" = "Mise en page";
 "BRANDING_GROUP_LABELS" = "Libellés";

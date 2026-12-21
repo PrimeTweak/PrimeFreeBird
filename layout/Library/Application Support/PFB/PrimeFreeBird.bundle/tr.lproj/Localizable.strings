@@ -133,6 +133,8 @@
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "“Senin için videolar” satırını zaman akışlarından kaldır.";
 "HIDE_SPACES_TITLE" = "Sohbet Odaları çubuğunu gizle";
 "HIDE_SPACES_DETAIL" = "Anasayfa’nın üstündeki Sohbet Odaları çubuğunu kaldır.";
+"HIDE_FOR_YOU_TITLE" = "Sana özel sekmesini gizle";
+"HIDE_FOR_YOU_DETAIL" = "Sana özel’i Anasayfa sekmelerinden kaldır. Anasayfa, Takip ediliyor ile açılır.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Özel zaman akışlarını gizle";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Anasayfa sekmelerinden sabitlenmiş Listeleri ve Toplulukları, ayrıca Ekle düğmesini kaldır.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Yenileme sesleri";
@@ -775,6 +777,7 @@
 "TW_SETTINGS_DISPLAY_COLOR_ORANGE" = "Turuncu";
 "TW_SETTINGS_DISPLAY_COLOR_GREEN" = "Yeşil";
 "TW_HOME_TIMELINE_TITLE" = "Sana özel";
+"TW_HOME_TIMELINE_SNOOZE_TOPICS_SHEET_TITLE" = "Konuları Duraklat";
 "TW_HOME_TIMELINE_LATEST_TITLE" = "Takip ediliyor";
 "MEDIA_GROUP_LAYOUT" = "Düzen";
 "BRANDING_GROUP_LABELS" = "Etiketler";

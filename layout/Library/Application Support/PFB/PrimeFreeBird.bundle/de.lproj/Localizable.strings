@@ -133,6 +133,8 @@
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Entfernt die Reihe „Videos für dich“ aus deinen Timelines.";
 "HIDE_SPACES_TITLE" = "Spaces-Leiste ausblenden";
 "HIDE_SPACES_DETAIL" = "Entfernt die Spaces-Leiste oben auf der Startseite.";
+"HIDE_FOR_YOU_TITLE" = "Tab „Für dich“ ausblenden";
+"HIDE_FOR_YOU_DETAIL" = "Entfernt „Für dich“ aus den Tabs der Startseite. Sie öffnet sich dann mit „Folge ich“.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Benutzerdefinierte Timelines ausblenden";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Entfernt angeheftete Listen und Communities sowie den Hinzufügen-Button aus den Tabs der Startseite.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Töne beim Aktualisieren";
@@ -775,6 +777,7 @@
 "TW_SETTINGS_DISPLAY_COLOR_ORANGE" = "Orange";
 "TW_SETTINGS_DISPLAY_COLOR_GREEN" = "Grün";
 "TW_HOME_TIMELINE_TITLE" = "Für dich";
+"TW_HOME_TIMELINE_SNOOZE_TOPICS_SHEET_TITLE" = "Themen aussetzen";
 "TW_HOME_TIMELINE_LATEST_TITLE" = "Folge ich";
 "MEDIA_GROUP_LAYOUT" = "Layout";
 "BRANDING_GROUP_LABELS" = "Bezeichnungen";

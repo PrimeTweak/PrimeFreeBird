@@ -61,6 +61,14 @@ NSInteger pfbMutedHiddenCountToday(void);
 // Live pinned-tabs refresh when the hide setting is toggled (Timeline.x)
 void PFBApplyHideCustomTimelinesSetting(void);
 
+// Whether Home leaves its For you tab out, the change applied to the Home on screen, and its tab
+// row kept there while the path tour reads it (HideForYou.x).
+BOOL PFBForYouIsHidden(void);
+void PFBApplyHideForYouSetting(void);
+void PFBHideForYouHoldRow(BOOL held);
+// Home's added top bar buttons, placed again after a change (QuickMutedWords.x).
+void PFBRefreshHomeBarButtons(UIViewController* home);
+
 // Runs the timeline filter again on the timelines already on screen (Timeline.x).
 void pfbReapplyTimelineFilter(void);
 

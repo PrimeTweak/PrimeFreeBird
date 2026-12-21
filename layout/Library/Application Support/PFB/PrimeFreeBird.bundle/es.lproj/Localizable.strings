@@ -133,6 +133,8 @@
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "Quita la fila «Videos para ti» de tus cronologías.";
 "HIDE_SPACES_TITLE" = "Ocultar barra de Espacios";
 "HIDE_SPACES_DETAIL" = "Quita la barra de Espacios en la parte superior de Inicio.";
+"HIDE_FOR_YOU_TITLE" = "Ocultar pestaña Para ti";
+"HIDE_FOR_YOU_DETAIL" = "Quita Para ti de las pestañas de Inicio, que se abre en Siguiendo.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Ocultar cronologías personalizadas";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "Quita de las pestañas de Inicio las Listas y Comunidades fijadas, y el botón Añadir.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Sonidos al actualizar";
@@ -775,6 +777,7 @@
 "TW_SETTINGS_DISPLAY_COLOR_ORANGE" = "Naranja";
 "TW_SETTINGS_DISPLAY_COLOR_GREEN" = "Verde";
 "TW_HOME_TIMELINE_TITLE" = "Para ti";
+"TW_HOME_TIMELINE_SNOOZE_TOPICS_SHEET_TITLE" = "Aplazar temas";
 "TW_HOME_TIMELINE_LATEST_TITLE" = "Siguiendo";
 "MEDIA_GROUP_LAYOUT" = "Diseño";
 "BRANDING_GROUP_LABELS" = "Etiquetas";

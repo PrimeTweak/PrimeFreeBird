@@ -201,6 +201,8 @@ static NSDictionary<NSString*, NSDictionary*>* PFBSettingsPages(void) {
                       @"default": @NO},
                     @{@"key": @"refresh_fade",
                       @"default": @YES},
+                    @{@"key": @"hide_for_you",
+                      @"default": @NO},
                     @{@"key": @"hide_custom_timelines",
                       @"default": @YES},
                     @{@"key": @"unlimited_timeline_tabs",

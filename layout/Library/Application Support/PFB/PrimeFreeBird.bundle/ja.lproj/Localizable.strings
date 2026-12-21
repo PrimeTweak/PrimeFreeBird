@@ -133,6 +133,8 @@
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "タイムラインから「あなたへのおすすめ動画」の列を取り除きます。";
 "HIDE_SPACES_TITLE" = "スペースバーを非表示";
 "HIDE_SPACES_DETAIL" = "ホーム上部のスペースバーを非表示にします。";
+"HIDE_FOR_YOU_TITLE" = "「おすすめ」タブを非表示";
+"HIDE_FOR_YOU_DETAIL" = "ホームのタブから「おすすめ」を削除し、ホームを「フォロー中」で開きます。";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "カスタムタイムラインを非表示";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "ホームのタブから固定したリストとコミュニティ、「追加」ボタンを削除します。";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "更新時のサウンド";
@@ -775,6 +777,7 @@
 "TW_SETTINGS_DISPLAY_COLOR_ORANGE" = "オレンジ";
 "TW_SETTINGS_DISPLAY_COLOR_GREEN" = "緑";
 "TW_HOME_TIMELINE_TITLE" = "おすすめ";
+"TW_HOME_TIMELINE_SNOOZE_TOPICS_SHEET_TITLE" = "スヌーズするトピック";
 "TW_HOME_TIMELINE_LATEST_TITLE" = "フォロー中";
 "MEDIA_GROUP_LAYOUT" = "レイアウト";
 "BRANDING_GROUP_LABELS" = "表記";

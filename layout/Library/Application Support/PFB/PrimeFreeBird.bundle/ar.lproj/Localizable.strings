@@ -133,6 +133,8 @@
 "HIDE_VIDEOS_FOR_YOU_DETAIL" = "إزالة صف «فيديوهات لك» من خطوطك الزمنية.";
 "HIDE_SPACES_TITLE" = "إخفاء شريط المساحات";
 "HIDE_SPACES_DETAIL" = "إزالة شريط المساحات من أعلى الرئيسية.";
+"HIDE_FOR_YOU_TITLE" = "إخفاء تبويب «لك»";
+"HIDE_FOR_YOU_DETAIL" = "إزالة «لك» من تبويبات الرئيسية، فتُفتح على «متابَعة».";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "إخفاء الخطوط الزمنية المخصصة";
 "HIDE_CUSTOM_TIMELINES_DETAIL" = "إزالة القوائم والمجتمعات المثبّتة من تبويبات الرئيسية، وزر الإضافة.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "أصوات التحديث";
@@ -775,6 +777,7 @@
 "TW_SETTINGS_DISPLAY_COLOR_ORANGE" = "برتقالي";
 "TW_SETTINGS_DISPLAY_COLOR_GREEN" = "أخضر";
 "TW_HOME_TIMELINE_TITLE" = "لك";
+"TW_HOME_TIMELINE_SNOOZE_TOPICS_SHEET_TITLE" = "مواضيع التأجيل";
 "TW_HOME_TIMELINE_LATEST_TITLE" = "متابَعة";
 "MEDIA_GROUP_LAYOUT" = "التخطيط";
 "BRANDING_GROUP_LABELS" = "التسميات";

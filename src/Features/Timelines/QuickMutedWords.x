@@ -1,9 +1,10 @@
-// The Filters button in the Home timeline's top bar.
+// The Filters button in the Home timeline's top bar, and the Snooze Topics button beside it.
 
 #import "Support/HookHelpers.h"
 #import "Features/Timelines/PFBMutedWordsViewController.h"
 
 static const void* kPFBQuickMutedBtnKey = &kPFBQuickMutedBtnKey;
+static const void* kPFBSnoozeBtnKey = &kPFBSnoozeBtnKey;
 static const void* kPFBQuickMutedColorKey = &kPFBQuickMutedColorKey;
 static const void* kPFBQuickMutedItemKey = &kPFBQuickMutedItemKey;
 
@@ -55,11 +56,13 @@ static const CGFloat kPFBBarGeometry[3][3] = {
     {3.0, 21.0, 7.0}, {6.0, 18.0, 12.5}, {9.0, 15.0, 18.0}
 };
 
+// The settings gear's side in the same bar.
+static const CGFloat kPFBHomeGlyphSide = 27.33;
+
 static UIImage* PFBFilterBarsGlyph(void) {
     const CGFloat kUnit = 24.0;
     const CGFloat kThickness = 2.07;
-    // The settings gear's side in the same bar.
-    const CGFloat side = 27.33;
+    const CGFloat side = kPFBHomeGlyphSide;
     CGFloat scale = side / kUnit;
     UIGraphicsImageRendererFormat* format =
         [UIGraphicsImageRendererFormat preferredFormat];
@@ -80,6 +83,44 @@ static UIImage* PFBFilterBarsGlyph(void) {
             }
         }];
     return drawn;
+}
+
+static UIImage* PFBSnoozeGlyph(void) {
+    UIImage* glyph = nil;
+    if ([UIImage respondsToSelector:@selector(tfn_vectorImageNamed:fitsSize:fillColor:)]) {
+        glyph = [UIImage tfn_vectorImageNamed:@"grok_moon_stroke"
+                                     fitsSize:CGSizeMake(kPFBHomeGlyphSide, kPFBHomeGlyphSide)
+                                    fillColor:[UIColor blackColor]];
+    }
+    return glyph ?: [UIImage systemImageNamed:@"moon"];
+}
+
+static NSString* pfbFiltersLabel(void) {
+    return [[PFBBundle sharedBundle] localizedStringForKey:@"FILTERS_TITLE"];
+}
+
+static NSString* pfbSnoozeLabel(void) {
+    return [[PFBBundle sharedBundle] localizedTwitterStringForKey:@"HOME_TIMELINE_SNOOZE_TOPICS_SHEET_TITLE"];
+}
+
+// Whether Home shows the Snooze Topics button: while For you, whose menu opens the same sheet, is
+// hidden, and Twitter offers that sheet to the account.
+static BOOL pfbSnoozeWanted(UIViewController* home) {
+    SEL provider = NSSelectorFromString(@"filterStateProvider");
+    SEL eligible = NSSelectorFromString(@"isFilterEntrypointEligible");
+    if (!PFBForYouIsHidden() || ![home respondsToSelector:provider] ||
+        ![home respondsToSelector:NSSelectorFromString(@"presentHomeTimelineFiltersSheet")]) {
+        return NO;
+    }
+    id state = ((id (*)(id, SEL))objc_msgSend)(home, provider);
+    return [state respondsToSelector:eligible] && ((BOOL (*)(id, SEL))objc_msgSend)(state, eligible);
+}
+
+static void pfbPresentSnooze(UIViewController* home) {
+    SEL present = NSSelectorFromString(@"presentHomeTimelineFiltersSheet");
+    if ([home respondsToSelector:present]) {
+        ((void (*)(id, SEL))objc_msgSend)(home, present);
+    }
 }
 
 // The muted words editor as a popover from `anchor`, its arrow on `rect`.
@@ -103,6 +144,39 @@ static void pfbPresentQuickMutedWords(UIViewController* owner, UIView* anchor, C
     [owner presentViewController:editor animated:YES completion:nil];
 }
 
+// One of the buttons added to the classic bar, made on first use and kept in front, in the bar's
+// icon color: the glyph is baked in it, so a new color (light or dark) draws it again.
+static UIButton* pfbBarButton(UIView* bar, const void* key, UIImage* (*glyph)(void), NSString* label, SEL action) {
+    UIButton* button = objc_getAssociatedObject(bar, key);
+    if (!button) {
+        button = [UIButton buttonWithType:UIButtonTypeSystem];
+        button.contentMode = UIViewContentModeCenter;
+        button.accessibilityLabel = label;
+        [button addTarget:bar action:action forControlEvents:UIControlEventTouchUpInside];
+        objc_setAssociatedObject(bar, key, button, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }
+    if (button.superview != bar) {
+        [bar addSubview:button];
+    }
+    [bar bringSubviewToFront:button];
+    // Checked on every pass: on a cold launch the theme's window tint claims the icon until the
+    // first tab swipe.
+    UIColor* color = PFBBarIconColor(bar.traitCollection);
+    if (![button.tintColor isEqual:color] || !button.currentImage) {
+        button.tintColor = color;
+        [button setImage:PFBFlatGlyph(glyph(), color) forState:UIControlStateNormal];
+    }
+    return button;
+}
+
+static void pfbDropBarButton(UIView* bar, const void* key) {
+    UIButton* button = objc_getAssociatedObject(bar, key);
+    if (button) {
+        [button removeFromSuperview];
+        objc_setAssociatedObject(bar, key, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }
+}
+
 %hook TFNNavigationBar
 
 %new
@@ -112,7 +186,12 @@ static void pfbPresentQuickMutedWords(UIViewController* owner, UIView* anchor, C
     pfbPresentQuickMutedWords(PFBOwningTopController(bar), anchor, anchor.bounds);
 }
 
-// A plain subview pinned to the trailing edge, re-positioned on every layout pass.
+%new
+- (void)pfbShowSnooze:(id)sender {
+    pfbPresentSnooze(PFBOwningTopController((UIView*)self));
+}
+
+// Plain subviews pinned to the trailing edge, re-positioned on every layout pass.
 // Bar button items do not show in this container: the bar draws its contents
 // through a full-width SwiftUI platter that can cover or ignore them.
 - (void)layoutSubviews {
@@ -124,53 +203,20 @@ static void pfbPresentQuickMutedWords(UIViewController* owner, UIView* anchor, C
             return;
         }
 
-        UIButton* button = objc_getAssociatedObject(self, kPFBQuickMutedBtnKey);
-
         // Three states, not two, because TFNNavigationBar is reused across screens.
         // Owner known and home: create or maintain. Owner known and not home:
         // remove. Owner unknown, the chain being incomplete: change nothing.
         UIViewController* owner = PFBOwningTopController(bar);
-        if (owner) {
-            if (!pfbControllerIsHome(owner)) {
-                if (button) {
-                    [button removeFromSuperview];
-                    objc_setAssociatedObject(self, kPFBQuickMutedBtnKey, nil,
-                                             OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-                }
-                return;
-            }
-        } else if (!button) {
+        if (owner && !pfbControllerIsHome(owner)) {
+            pfbDropBarButton(bar, kPFBQuickMutedBtnKey);
+            pfbDropBarButton(bar, kPFBSnoozeBtnKey);
             return;
         }
-        if (!button) {
-            // Twitter's filter_bars shape at the gear's weight, painted in the bar's icon color so the
-            // window tint cannot recolor it.
-            UIImage* icon = PFBFlatGlyph(PFBFilterBarsGlyph(),
-                                         PFBBarIconColor(bar.traitCollection));
-            button = [UIButton buttonWithType:UIButtonTypeSystem];
-            [button setImage:icon forState:UIControlStateNormal];
-
-            button.contentMode = UIViewContentModeCenter;
-            button.accessibilityLabel = [[PFBBundle sharedBundle] localizedStringForKey:@"FILTERS_TITLE"];
-            [button addTarget:self
-                          action:@selector(pfbShowQuickMutedWords:)
-                forControlEvents:UIControlEventTouchUpInside];
-            objc_setAssociatedObject(self, kPFBQuickMutedBtnKey, button,
-                                     OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        if (!owner && !objc_getAssociatedObject(bar, kPFBQuickMutedBtnKey)) {
+            return;
         }
-        if (button.superview != bar) {
-            [bar addSubview:button];
-        }
-        [bar bringSubviewToFront:button];
-
-        // Re-asserted every pass, not just at creation: on a cold launch the
-        // theme's window tint claims the icon until the first tab swipe. The icon
-        // is baked in its color, so a new color (light or dark) repaints it.
-        UIColor* color = PFBBarIconColor(bar.traitCollection);
-        if (![button.tintColor isEqual:color]) {
-            button.tintColor = color;
-            [button setImage:PFBFlatGlyph(PFBFilterBarsGlyph(), color) forState:UIControlStateNormal];
-        }
+        UIButton* button = pfbBarButton(bar, kPFBQuickMutedBtnKey, PFBFilterBarsGlyph, pfbFiltersLabel(),
+                                        @selector(pfbShowQuickMutedWords:));
 
         // Aligned on the avatar rather than on the bar's box: the bar is taller
         // than its content, so centering in its bounds would leave the icon high.
@@ -187,6 +233,15 @@ static void pfbPresentQuickMutedWords(UIViewController* owner, UIView* anchor, C
         button.frame = CGRectMake(CGRectGetWidth(bar.bounds) - side - inset,
                                   centerY - side / 2.0, side, side);
         PFBCompatReach(PFBCompatPath_home_bar_button);
+
+        if (owner && !pfbSnoozeWanted(owner)) {
+            pfbDropBarButton(bar, kPFBSnoozeBtnKey);
+        } else if (owner || objc_getAssociatedObject(bar, kPFBSnoozeBtnKey)) {
+            UIButton* snooze = pfbBarButton(bar, kPFBSnoozeBtnKey, PFBSnoozeGlyph, pfbSnoozeLabel(),
+                                            @selector(pfbShowSnooze:));
+            snooze.frame = CGRectOffset(button.frame, -44.0, 0.0);
+            PFBCompatReach(PFBCompatPath_for_you_snooze);
+        }
     } @catch (id exception) {
     }
 }
@@ -195,12 +250,43 @@ static void pfbPresentQuickMutedWords(UIViewController* owner, UIView* anchor, C
 
 @interface _TtC32TwitterHomeFeatureImplementation35HomeTimelineContainerViewController : UIViewController
 - (void)pfbShowQuickMutedWordsFrom:(PFBBarGlyphButton*)sender;
+- (void)pfbShowSnoozeFrom:(PFBBarGlyphButton*)sender;
 @end
 
+// One of Home's own bar items, made on first use and kept on Home. Its glyph carries its color, so
+// a new color (light or dark) draws it again.
+static UIBarButtonItem* pfbHomeBarItem(UIViewController* home, const void* key, UIImage* (*glyph)(void),
+                                       NSString* label, SEL action) {
+    UIColor* color = PFBBarIconColor(home.traitCollection);
+    UIBarButtonItem* button = objc_getAssociatedObject(home, key);
+    if (!button) {
+        button = PFBBarGlyphItem(PFBFlatGlyph(glyph(), color), label, home, action);
+        objc_setAssociatedObject(home, key, button, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    } else if (![objc_getAssociatedObject(button, kPFBQuickMutedColorKey) isEqual:color]) {
+        PFBBarGlyphButton* view = (PFBBarGlyphButton*)button.customView;
+        if ([view isKindOfClass:[PFBBarGlyphButton class]]) {
+            view.glyph = PFBFlatGlyph(glyph(), color);
+        }
+    }
+    objc_setAssociatedObject(button, kPFBQuickMutedColorKey, color, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    return button;
+}
+
+// The items with Home's own after them, from the Filters button on: later items sit further left.
+static NSArray* pfbItemsWithOurs(NSArray* items, NSArray* ours) {
+    NSMutableArray* all = [NSMutableArray arrayWithArray:items ?: @[]];
+    for (UIBarButtonItem* button in ours) {
+        if (![all containsObject:button]) {
+            [all addObject:button];
+        }
+    }
+    return all;
+}
+
 // On Twitter's native glass stack the top bar draws the screen's navigation item, so
-// there the button is a bar item of Home, placed again once the screen is up since
+// there the buttons are bar items of Home, placed again once the screen is up since
 // Twitter may set its own items after it appears.
-static void pfbPlaceHomeFiltersItem(UIViewController* home) {
+static void pfbPlaceHomeBarItems(UIViewController* home) {
     if (!PFBOnNativeGlassStack(home)) {
         return;
     }
@@ -210,49 +296,53 @@ static void pfbPlaceHomeFiltersItem(UIViewController* home) {
             return;
         }
         PFBCompatReach(PFBCompatPath_home_bar_button);
-        UIColor* color = PFBBarIconColor(home.traitCollection);
-        UIBarButtonItem* button = objc_getAssociatedObject(home, kPFBQuickMutedBtnKey);
-        if (!button) {
-            button = PFBBarGlyphItem(PFBFlatGlyph(PFBFilterBarsGlyph(), color),
-                                     [[PFBBundle sharedBundle] localizedStringForKey:@"FILTERS_TITLE"], home,
-                                     @selector(pfbShowQuickMutedWordsFrom:));
-            objc_setAssociatedObject(home, kPFBQuickMutedBtnKey, button, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-        } else if (![objc_getAssociatedObject(button, kPFBQuickMutedColorKey) isEqual:color]) {
-            // The glyph carries its color, so a new color (light or dark) redraws it.
-            PFBBarGlyphButton* view = (PFBBarGlyphButton*)button.customView;
-            if ([view isKindOfClass:[PFBBarGlyphButton class]]) {
-                view.glyph = PFBFlatGlyph(PFBFilterBarsGlyph(), color);
-            }
+        NSArray* ours = @[ pfbHomeBarItem(home, kPFBQuickMutedBtnKey, PFBFilterBarsGlyph, pfbFiltersLabel(),
+                                          @selector(pfbShowQuickMutedWordsFrom:)) ];
+        NSMutableArray* items = [NSMutableArray arrayWithArray:item.rightBarButtonItems ?: @[]];
+        if (pfbSnoozeWanted(home)) {
+            ours = [ours arrayByAddingObject:pfbHomeBarItem(home, kPFBSnoozeBtnKey, PFBSnoozeGlyph, pfbSnoozeLabel(),
+                                                            @selector(pfbShowSnoozeFrom:))];
+            PFBCompatReach(PFBCompatPath_for_you_snooze);
+        } else if (objc_getAssociatedObject(home, kPFBSnoozeBtnKey)) {
+            [items removeObject:objc_getAssociatedObject(home, kPFBSnoozeBtnKey)];
         }
-        objc_setAssociatedObject(button, kPFBQuickMutedColorKey, color, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-        // The item keeps the button, so Twitter setting its own right items puts it back.
-        objc_setAssociatedObject(item, kPFBQuickMutedItemKey, button, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-        if (![item.rightBarButtonItems containsObject:button]) {
-            item.rightBarButtonItems = [(item.rightBarButtonItems ?: @[]) arrayByAddingObject:button];
+        // The item keeps the buttons, so Twitter setting its own right items puts them back.
+        objc_setAssociatedObject(item, kPFBQuickMutedItemKey, ours, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        NSArray* placed = pfbItemsWithOurs(items, ours);
+        if (![placed isEqualToArray:item.rightBarButtonItems ?: @[]]) {
+            item.rightBarButtonItems = placed;
         }
     } @catch (id exception) {
     }
 }
 
-// Twitter sets Home's right items as a whole once the screen is up, which drops the Filters
-// button: it is kept among the items Twitter sets.
-static NSArray* pfbHomeItemsKeepingFilters(UINavigationItem* item, NSArray* items) {
-    UIBarButtonItem* button = objc_getAssociatedObject(item, kPFBQuickMutedItemKey);
-    if (!button || [items containsObject:button]) {
+void PFBRefreshHomeBarButtons(UIViewController* home) {
+    pfbPlaceHomeBarItems(home);
+    if (home.navigationController.topViewController == home) {
+        [home.navigationController.navigationBar setNeedsLayout];
+    }
+}
+
+// Twitter sets Home's right items as a whole once the screen is up, which drops the added
+// buttons: they are kept among the items Twitter sets.
+static NSArray* pfbHomeItemsKeepingOurs(UINavigationItem* item, NSArray* items) {
+    NSArray* ours = objc_getAssociatedObject(item, kPFBQuickMutedItemKey);
+    NSArray* kept = ours ? pfbItemsWithOurs(items, ours) : items;
+    if (kept.count == items.count) {
         return items;
     }
     PFBCOMPAT_ACTION(PFBCompat_muted_words, @"Home bar button put back");
-    return [(items ?: @[]) arrayByAddingObject:button];
+    return kept;
 }
 
 %hook UINavigationItem
 
 - (void)setRightBarButtonItems:(NSArray*)items {
-    %orig(pfbHomeItemsKeepingFilters(self, items));
+    %orig(pfbHomeItemsKeepingOurs(self, items));
 }
 
 - (void)setRightBarButtonItems:(NSArray*)items animated:(BOOL)animated {
-    %orig(pfbHomeItemsKeepingFilters(self, items), animated);
+    %orig(pfbHomeItemsKeepingOurs(self, items), animated);
 }
 
 %end
@@ -264,14 +354,25 @@ static NSArray* pfbHomeItemsKeepingFilters(UINavigationItem* item, NSArray* item
     pfbPresentQuickMutedWords((UIViewController*)self, sender, sender.glyphFrame);
 }
 
+%new
+- (void)pfbShowSnoozeFrom:(PFBBarGlyphButton*)sender {
+    pfbPresentSnooze((UIViewController*)self);
+}
+
+// Twitter offers its Snooze Topics sheet once the topics are in.
+- (void)filterStateProviderDidFetchOptions:(id)provider {
+    %orig;
+    PFBRefreshHomeBarButtons((UIViewController*)self);
+}
+
 - (void)viewWillAppear:(BOOL)animated {
     %orig;
-    pfbPlaceHomeFiltersItem((UIViewController*)self);
+    pfbPlaceHomeBarItems((UIViewController*)self);
 }
 
 - (void)viewDidAppear:(BOOL)animated {
     %orig;
-    pfbPlaceHomeFiltersItem((UIViewController*)self);
+    pfbPlaceHomeBarItems((UIViewController*)self);
 }
 
 %end
