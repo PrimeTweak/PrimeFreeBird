@@ -136,10 +136,9 @@ static const CGFloat kCardPadding = 12.0;
 
 // MARK: - Page
 
-// A group's title and its count, over its card.
+// A group's title, over its card.
 @interface PFBTabsGroup : NSObject
 @property (nonatomic, strong) UILabel* title;
-@property (nonatomic, strong) UILabel* count;
 @property (nonatomic, strong) UIView* card;
 @end
 
@@ -172,10 +171,8 @@ static const CGFloat kCardPadding = 12.0;
     group.title = [[UILabel alloc] init];
     group.title.font = PFBScaledFont([TwitterChirpFont(TwitterFontStyleSemibold) fontWithSize:15]);
     group.title.text = [[PFBBundle sharedBundle] localizedStringForKey:key];
-    group.count = [[UILabel alloc] init];
-    group.count.font = PFBScaledFont([TwitterChirpFont(TwitterFontStyleRegular) fontWithSize:15]);
     group.card = PFBShowcaseCard();
-    for (UIView* part in @[ group.card, group.title, group.count ]) {
+    for (UIView* part in @[ group.card, group.title ]) {
         [self.scroll addSubview:part];
     }
     return group;
@@ -342,7 +339,6 @@ static const CGFloat kCardPadding = 12.0;
     self.introLabel.textColor = PFBSettingsSubtitleColor();
     for (PFBTabsGroup* group in @[ self.shownGroup, self.hiddenGroup ]) {
         group.title.textColor = PFBSettingsTextColor();
-        group.count.textColor = PFBSettingsSubtitleColor();
     }
 }
 
@@ -353,25 +349,20 @@ static const CGFloat kCardPadding = 12.0;
     }
 }
 
-// One group at the given height: its title and count, then its chips flowed from the leading edge
+// One group at the given height: its title, then its chips flowed from the leading edge
 // on its card, mirrored right to left. An empty group folds away. Returns the height below it.
 - (CGFloat)layoutGroup:(PFBTabsGroup*)group chips:(NSArray<PFBTabChip*>*)chips top:(CGFloat)top {
     CGFloat width = CGRectGetWidth(self.scroll.bounds);
     CGFloat side = 20.0;
     CGFloat inner = MAX(0, width - 2 * side);
     BOOL rtl = self.view.effectiveUserInterfaceLayoutDirection == UIUserInterfaceLayoutDirectionRightToLeft;
-    group.count.text = [NSNumberFormatter localizedStringFromNumber:@(chips.count) numberStyle:NSNumberFormatterNoStyle];
     CGFloat headerHeight = ceil(group.title.font.lineHeight);
-    CGFloat countWidth = ceil([group.count sizeThatFits:CGSizeMake(inner, headerHeight)].width);
-    CGRect title = CGRectMake(side + 4.0, top, MAX(0, inner - 16.0 - countWidth), headerHeight);
-    CGRect count = CGRectMake(side + inner - 4.0 - countWidth, top, countWidth, headerHeight);
+    CGRect title = CGRectMake(side + 4.0, top, MAX(0, inner - 8.0), headerHeight);
     if (rtl) {
         title.origin.x = width - CGRectGetMaxX(title);
-        count.origin.x = width - CGRectGetMaxX(count);
     }
     group.title.textAlignment = rtl ? NSTextAlignmentRight : NSTextAlignmentLeft;
     group.title.frame = title;
-    group.count.frame = count;
 
     CGFloat cardTop = top + headerHeight + 10.0;
     CGFloat room = MAX(0, inner - 2 * kCardPadding);
@@ -395,7 +386,6 @@ static const CGFloat kCardPadding = 12.0;
     group.card.frame = CGRectMake(side, cardTop, inner, cardHeight);
     CGFloat alpha = chips.count ? 1.0 : 0.0;
     group.title.alpha = alpha;
-    group.count.alpha = alpha;
     group.card.alpha = alpha;
     return chips.count ? CGRectGetMaxY(group.card.frame) + 24.0 : top;
 }
