@@ -47,7 +47,7 @@ static NSString* const kPFBPinnedKey = @"hide_custom_timelines";
         [tweets addObject:[bundle localizedStringForKey:@"HOME_TABS_SAMPLE_SECOND"]];
     }
     // Home's own buttons: Filters, then Snooze Topics on For you without the row.
-    NSArray<NSString*>* buttons = forYou && !row ? @[ @"filter_bars", @"topics_stroke" ] : @[ @"filter_bars" ];
+    NSArray<NSString*>* buttons = forYou && !row ? @[ @"filter_bars", @"clock" ] : @[ @"filter_bars" ];
     PFBAccentPreviewView* preview = (PFBAccentPreviewView*)self.preview;
     [preview showTabs:names tweets:tweets buttons:buttons];
     [preview applyAccent:PFBBrandAccentColor() tintsSelectedTab:PFBThemedTabBarWanted() tintsLogo:PFBTintedLogoWanted()];

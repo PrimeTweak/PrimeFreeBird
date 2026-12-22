@@ -57,10 +57,15 @@ static const CGFloat kPFBBarGeometry[3][2] = {{3.0, 7.0}, {6.0, 12.5}, {9.0, 18.
 // The settings gear's side in the same bar.
 static const CGFloat kPFBHomeGlyphSide = 27.33;
 
+// The thickness of the strokes, the same for the bars and the clock, in whole pixels.
+static CGFloat PFBHomeStroke(void) {
+    CGFloat pixels = MAX(1.0, [UIGraphicsImageRendererFormat preferredFormat].scale);
+    return round(kPFBHomeGlyphSide * 2.07 / 24.0 * pixels) / pixels;
+}
+
 // Every edge falls on a whole pixel, so the bars stay solid black without a gray outline.
 static UIImage* PFBFilterBarsGlyph(void) {
     const CGFloat kUnit = 24.0;
-    const CGFloat kThickness = 2.07;
     UIGraphicsImageRendererFormat* format =
         [UIGraphicsImageRendererFormat preferredFormat];
     format.opaque = NO;
@@ -70,7 +75,7 @@ static UIImage* PFBFilterBarsGlyph(void) {
     };
     CGFloat scale = kPFBHomeGlyphSide / kUnit;
     CGFloat side = whole(kPFBHomeGlyphSide);
-    CGFloat thickness = whole(kThickness * scale);
+    CGFloat thickness = PFBHomeStroke();
     UIGraphicsImageRenderer* renderer =
         [[UIGraphicsImageRenderer alloc] initWithSize:CGSizeMake(side, side)
                                                format:format];
@@ -87,14 +92,14 @@ static UIImage* PFBFilterBarsGlyph(void) {
     return drawn;
 }
 
+// Twitter's clock: its strokes take 2 of its 24 units, so 12 strokes across they match the bars'.
 static UIImage* PFBSnoozeGlyph(void) {
     UIImage* glyph = nil;
     if ([UIImage respondsToSelector:@selector(tfn_vectorImageNamed:fitsSize:fillColor:)]) {
-        glyph = [UIImage tfn_vectorImageNamed:@"topics_stroke"
-                                     fitsSize:CGSizeMake(kPFBHomeGlyphSide, kPFBHomeGlyphSide)
-                                    fillColor:[UIColor blackColor]];
+        CGFloat side = 12.0 * PFBHomeStroke();
+        glyph = [UIImage tfn_vectorImageNamed:@"clock" fitsSize:CGSizeMake(side, side) fillColor:[UIColor blackColor]];
     }
-    return glyph ?: [UIImage systemImageNamed:@"text.bubble"];
+    return glyph ?: [UIImage systemImageNamed:@"clock"];
 }
 
 static NSString* pfbFiltersLabel(void) {
