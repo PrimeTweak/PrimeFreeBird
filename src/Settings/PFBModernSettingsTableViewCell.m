@@ -33,38 +33,38 @@
     }
     return self;
 }
- 
+
 - (void)setupViews {
     self.iconImageView = [[UIImageView alloc] init];
     self.iconImageView.translatesAutoresizingMaskIntoConstraints = NO;
     self.iconImageView.contentMode = UIViewContentModeScaleAspectFit;
     self.iconImageView.tintColor = [UIColor secondaryLabelColor];
     [self.contentView addSubview:self.iconImageView];
- 
+
     self.titleLabel = [[UILabel alloc] init];
     self.titleLabel.translatesAutoresizingMaskIntoConstraints = NO;
     self.titleLabel.numberOfLines = 0;
     self.titleLabel.font = PFBSettingsTitleFont();
     self.titleLabel.textColor = [UIColor labelColor];
     [self.contentView addSubview:self.titleLabel];
- 
+
     self.subtitleLabel = [[UILabel alloc] init];
     self.subtitleLabel.translatesAutoresizingMaskIntoConstraints = NO;
     self.subtitleLabel.font = PFBSettingsDetailFont();
     [self updateSubtitleColor];
     self.subtitleLabel.numberOfLines = 0;
     [self.contentView addSubview:self.subtitleLabel];
- 
+
     self.chevronImageView = [[UIImageView alloc] init];
     self.chevronImageView.translatesAutoresizingMaskIntoConstraints = NO;
     self.chevronImageView.contentMode = UIViewContentModeScaleAspectFit;
     [self.contentView addSubview:self.chevronImageView];
- 
+
     self.backgroundColor = [PFBPalette currentBackgroundColor];
     self.selectionStyle = UITableViewCellSelectionStyleDefault;
     pfbApplySelectedBackground(self);
 }
- 
+
 - (void)setupConstraints {
     // Title leading is conditional: after the icon when there is one, flush
     // with the toggle cells when there isn't.
@@ -81,19 +81,19 @@
         [self.iconImageView.centerYAnchor constraintEqualToAnchor:self.contentView.centerYAnchor],
         [self.iconImageView.widthAnchor constraintEqualToConstant:20],
         [self.iconImageView.heightAnchor constraintEqualToConstant:20],
- 
+
         [self.titleLabel.topAnchor constraintEqualToAnchor:self.contentView.topAnchor
                                                   constant:18],
         [self.titleLabel.trailingAnchor constraintEqualToAnchor:self.chevronImageView.leadingAnchor
                                                        constant:-16],
- 
+
         [self.subtitleLabel.leadingAnchor constraintEqualToAnchor:self.titleLabel.leadingAnchor],
         [self.subtitleLabel.topAnchor constraintEqualToAnchor:self.titleLabel.bottomAnchor
                                                      constant:2],
         [self.subtitleLabel.trailingAnchor constraintEqualToAnchor:self.titleLabel.trailingAnchor],
         [self.subtitleLabel.bottomAnchor constraintEqualToAnchor:self.contentView.bottomAnchor
                                                         constant:-18],
- 
+
         [self.chevronImageView.trailingAnchor constraintEqualToAnchor:self.contentView.trailingAnchor
                                                              constant:-10],
         [self.chevronImageView.centerYAnchor constraintEqualToAnchor:self.contentView.centerYAnchor],
@@ -101,7 +101,7 @@
         [self.chevronImageView.heightAnchor constraintEqualToConstant:18]
     ]];
 }
- 
+
 - (void)configureWithTitle:(NSString*)title
                   subtitle:(NSString*)subtitle
                   iconName:(NSString*)iconName {
@@ -119,7 +119,7 @@
     }
     [self updateIconColors];
 }
- 
+
 // Vector images bake in their fill color, so they are re-rendered on every theme change.
 - (void)updateIconColors {
     if (![UIImage respondsToSelector:@selector(tfn_vectorImageNamed:fitsSize:fillColor:)]) {
@@ -136,12 +136,12 @@
                                                        fitsSize:CGSizeMake(18, 18)
                                                       fillColor:chevronColor];
 }
- 
+
 - (void)updateSubtitleColor {
     UIColor* subtitleColor = PFBSettingsSubtitleColor();
     self.subtitleLabel.textColor = subtitleColor;
 }
- 
+
 - (void)traitCollectionDidChange:(UITraitCollection*)previousTraitCollection {
     [super traitCollectionDidChange:previousTraitCollection];
     self.backgroundColor = PFBSettingsRowGround(self);
@@ -154,5 +154,5 @@
         self.subtitleLabel.font = PFBSettingsDetailFont();
     }
 }
- 
+
 @end

@@ -1,6 +1,5 @@
 // Full-screen video: Clean video player, Elapsed time, Disable mini player and Disable auto-scroll.
 
-#import "Debug/PFBDebugger.h"
 #import "Support/HookHelpers.h"
 #import "Support/TwitterChirpFont.h"
 

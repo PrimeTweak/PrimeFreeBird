@@ -134,13 +134,8 @@
 "HIDE_SPACES_TITLE" = "Скрыть панель аудиокомнат";
 "HIDE_SPACES_DETAIL" = "Убирает панель аудиокомнат вверху «Главной».";
 "HIDE_FOR_YOU_TITLE" = "Скрыть вкладку «Для вас»";
-"HIDE_FOR_YOU_DETAIL" = "Убирает «Для вас» из вкладок «Главной». Она открывается на «Вы читаете».";
-"HIDE_FOR_YOU_DETAIL_HELD" = "На «Главной» остаётся хотя бы одна из двух вкладок.";
 "HIDE_FOLLOWING_TITLE" = "Скрыть вкладку «Вы читаете»";
-"HIDE_FOLLOWING_DETAIL" = "Убирает «Вы читаете» из вкладок «Главной». Она открывается на «Для вас».";
-"HIDE_FOLLOWING_DETAIL_HELD" = "На «Главной» остаётся хотя бы одна из двух вкладок.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Скрыть свои ленты";
-"HIDE_CUSTOM_TIMELINES_DETAIL" = "Убирает из вкладок «Главной» закреплённые списки и сообщества, а также кнопку «Добавить».";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Звуки обновления";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "Воспроизводит классические звуки, когда вы тянете для обновления.";
 "REFRESH_PULL_SOUND_TITLE" = "Звук потягивания";
@@ -511,7 +506,14 @@
 "TIMELINES_GROUP_HOME" = "Главная";
 "UNLIMITED_TIMELINE_TABS_TITLE" = "Неограниченные вкладки лент";
 "UNLIMITED_TIMELINE_TABS_DETAIL" = "Снимает ограничение на закреплённые вкладки Главной и разрешает вкладки любого типа.";
-"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "Не нужно, пока собственные ленты скрыты.";
+"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "Не нужно, пока списки и сообщества скрыты.";
+"HOME_TABS_DETAIL" = "Выберите, какие вкладки показывает «Главная».";
+"HOME_TABS_SECTION_SHOWN" = "На «Главной»";
+"HOME_TABS_KEEP_ONE" = "«Для вас» или «Вы читаете» всегда остаётся";
+"HOME_TABS_PINNED_NAME" = "Списки и сообщества";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Твиты, подобранные для вас: из ваших подписок и не только.";
+"HOME_TABS_SAMPLE_FOLLOWING" = "Твиты из ваших подписок.";
+"HOME_TABS_SAMPLE_SECOND" = "Доброе утро!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Твиты, совпадающие с чем-либо из этого списка, отфильтровываются из ленты.";

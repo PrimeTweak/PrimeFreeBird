@@ -1,4 +1,3 @@
-#import "Features/Appearance/ThemeColor/PFBPalette.h"
 #import "Settings/PFBSettingsCellStyle.h"
 #import "Settings/PFBModernSettingsButtonPairCell.h"
 

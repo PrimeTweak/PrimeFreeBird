@@ -44,11 +44,8 @@ void PFBWalkAllSubviews(UIView* view, NSInteger maxDepth, void (^block)(UIView* 
     }
 }
 
-// Module content reaches the section arrays wrapped in TFNDataViewItem (the
-// real view model is its -item); standalone timeline items are the view model
-// directly.
-// Never key-value coding: for a key with no getter it reads the ivar itself, and a Swift
-// ivar with no Objective-C type crashes it.
+// The object a getter returns, or nil. Key-value coding would read the ivar itself for a key with
+// no getter, and a Swift ivar with no Objective-C type crashes it.
 id PFBGetterValue(id object, NSString* key) {
     SEL getter = key.length ? NSSelectorFromString(key) : NULL;
     if (!object || !getter || ![object respondsToSelector:getter]) {

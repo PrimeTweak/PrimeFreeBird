@@ -168,9 +168,3 @@
                   fitsSize:(struct CGSize)arg2
                  fillColor:(id)arg3;
 @end
-
-@interface TFNBarButtonItemButton : UIButton
-// Added in src/Features/Appearance/NavBarIcons.x; declared so the compiler knows the
-// selector when it is sent to self.
-- (void)pfbPaintSettingsGlyphIfNeeded;
-@end

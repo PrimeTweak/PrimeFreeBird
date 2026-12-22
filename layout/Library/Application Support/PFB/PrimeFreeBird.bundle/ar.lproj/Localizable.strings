@@ -134,13 +134,8 @@
 "HIDE_SPACES_TITLE" = "إخفاء شريط المساحات";
 "HIDE_SPACES_DETAIL" = "إزالة شريط المساحات من أعلى الرئيسية.";
 "HIDE_FOR_YOU_TITLE" = "إخفاء تبويب «لك»";
-"HIDE_FOR_YOU_DETAIL" = "إزالة «لك» من تبويبات الرئيسية، فتُفتح على «متابَعة».";
-"HIDE_FOR_YOU_DETAIL_HELD" = "تحتفظ الرئيسية بأحد التبويبين على الأقل.";
 "HIDE_FOLLOWING_TITLE" = "إخفاء تبويب «متابَعة»";
-"HIDE_FOLLOWING_DETAIL" = "إزالة «متابَعة» من تبويبات الرئيسية، فتُفتح على «لك».";
-"HIDE_FOLLOWING_DETAIL_HELD" = "تحتفظ الرئيسية بأحد التبويبين على الأقل.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "إخفاء الخطوط الزمنية المخصصة";
-"HIDE_CUSTOM_TIMELINES_DETAIL" = "إزالة القوائم والمجتمعات المثبّتة من تبويبات الرئيسية، وزر الإضافة.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "أصوات التحديث";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "تشغيل الأصوات الكلاسيكية عند السحب للتحديث.";
 "REFRESH_PULL_SOUND_TITLE" = "صوت السحب";
@@ -511,7 +506,14 @@
 "TIMELINES_GROUP_HOME" = "الرئيسية";
 "UNLIMITED_TIMELINE_TABS_TITLE" = "تبويبات خط زمني غير محدودة";
 "UNLIMITED_TIMELINE_TABS_DETAIL" = "رفع الحد عن التبويبات المثبتة في الرئيسية والسماح بكل أنواع التبويبات.";
-"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "غير مطلوب ما دامت الخطوط الزمنية المخصصة مخفية.";
+"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "غير مطلوب ما دامت القوائم والمجتمعات مخفية.";
+"HOME_TABS_DETAIL" = "اختر التبويبات التي تعرضها الرئيسية.";
+"HOME_TABS_SECTION_SHOWN" = "في الرئيسية";
+"HOME_TABS_KEEP_ONE" = "يبقى «لك» أو «متابَعة» دائمًا";
+"HOME_TABS_PINNED_NAME" = "القوائم والمجتمعات";
+"HOME_TABS_SAMPLE_FOR_YOU" = "تغريدات مختارة لك، من الحسابات التي تتابعها وغيرها.";
+"HOME_TABS_SAMPLE_FOLLOWING" = "تغريدات من الحسابات التي تتابعها.";
+"HOME_TABS_SAMPLE_SECOND" = "صباح الخير!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "تُستبعد من خطك الزمني التغريدات التي تطابق أي شيء في هذه القائمة.";

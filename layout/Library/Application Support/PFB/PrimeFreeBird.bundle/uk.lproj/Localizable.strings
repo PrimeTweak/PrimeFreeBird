@@ -134,13 +134,8 @@
 "HIDE_SPACES_TITLE" = "Приховати панель аудіокімнат";
 "HIDE_SPACES_DETAIL" = "Прибирає панель аудіокімнат угорі «Головної».";
 "HIDE_FOR_YOU_TITLE" = "Приховати вкладку «Для вас»";
-"HIDE_FOR_YOU_DETAIL" = "Прибирає «Для вас» із вкладок «Головної». Вона відкривається на «Підписки».";
-"HIDE_FOR_YOU_DETAIL_HELD" = "На «Головній» лишається принаймні одна з двох вкладок.";
 "HIDE_FOLLOWING_TITLE" = "Приховати вкладку «Підписки»";
-"HIDE_FOLLOWING_DETAIL" = "Прибирає «Підписки» із вкладок «Головної». Вона відкривається на «Для вас».";
-"HIDE_FOLLOWING_DETAIL_HELD" = "На «Головній» лишається принаймні одна з двох вкладок.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Приховати власні стрічки";
-"HIDE_CUSTOM_TIMELINES_DETAIL" = "Прибирає з вкладок «Головної» закріплені списки та спільноти, а також кнопку «Додати».";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Звуки оновлення";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "Відтворює класичні звуки, коли ви тягнете для оновлення.";
 "REFRESH_PULL_SOUND_TITLE" = "Звук потягування";
@@ -511,7 +506,14 @@
 "TIMELINES_GROUP_HOME" = "Головна";
 "UNLIMITED_TIMELINE_TABS_TITLE" = "Необмежені вкладки стрічок";
 "UNLIMITED_TIMELINE_TABS_DETAIL" = "Знімає обмеження на закріплені вкладки Головної та дозволяє вкладки будь-якого типу.";
-"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "Не потрібно, поки власні стрічки приховано.";
+"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "Не потрібно, поки списки та спільноти приховано.";
+"HOME_TABS_DETAIL" = "Виберіть, які вкладки показує «Головна».";
+"HOME_TABS_SECTION_SHOWN" = "На «Головній»";
+"HOME_TABS_KEEP_ONE" = "«Для вас» або «Підписки» завжди лишається";
+"HOME_TABS_PINNED_NAME" = "Списки та спільноти";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Твіти, дібрані для вас: із ваших підписок і не тільки.";
+"HOME_TABS_SAMPLE_FOLLOWING" = "Твіти з ваших підписок.";
+"HOME_TABS_SAMPLE_SECOND" = "Доброго ранку!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Твіти, що збігаються з будь-чим із цього списку, відфільтровуються зі стрічки.";

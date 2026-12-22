@@ -60,16 +60,4 @@ static NSInteger PFBRetweetsCurrent(void) {
                         children:actions];
 }
 
-- (void)switchChanged:(UISwitch*)sender {
-    [super switchChanged:sender];
-    NSString* key = objc_getAssociatedObject(sender, @"prefKey");
-    if ([key isEqualToString:@"hide_custom_timelines"]) {
-        PFBApplyHideCustomTimelinesSetting();
-        // Without custom timelines, a Home that hides one of its two tabs can do without the row.
-        PFBApplyHiddenHomeTab();
-    } else if ([key isEqualToString:@"hide_for_you"] || [key isEqualToString:@"hide_following"]) {
-        PFBApplyHiddenHomeTab();
-    }
-}
-
 @end

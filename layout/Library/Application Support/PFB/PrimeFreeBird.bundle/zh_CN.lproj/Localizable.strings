@@ -134,13 +134,8 @@
 "HIDE_SPACES_TITLE" = "隐藏空间栏";
 "HIDE_SPACES_DETAIL" = "移除主页顶部的空间栏。";
 "HIDE_FOR_YOU_TITLE" = "隐藏“为你推荐”标签";
-"HIDE_FOR_YOU_DETAIL" = "从主页标签中移除“为你推荐”。主页会打开“正在关注”。";
-"HIDE_FOR_YOU_DETAIL_HELD" = "主页至少保留这两个标签中的一个。";
 "HIDE_FOLLOWING_TITLE" = "隐藏“正在关注”标签";
-"HIDE_FOLLOWING_DETAIL" = "从主页标签中移除“正在关注”。主页会打开“为你推荐”。";
-"HIDE_FOLLOWING_DETAIL_HELD" = "主页至少保留这两个标签中的一个。";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "隐藏自定义时间线";
-"HIDE_CUSTOM_TIMELINES_DETAIL" = "从主页标签中移除置顶的列表和社群，以及添加按钮。";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "刷新音效";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "下拉刷新时播放经典音效。";
 "REFRESH_PULL_SOUND_TITLE" = "下拉音效";
@@ -511,7 +506,14 @@
 "TIMELINES_GROUP_HOME" = "主页";
 "UNLIMITED_TIMELINE_TABS_TITLE" = "不限数量的时间线标签";
 "UNLIMITED_TIMELINE_TABS_DETAIL" = "取消主页置顶标签的数量限制，并允许各种标签。";
-"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "自定义时间线已隐藏时无需此项。";
+"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "列表和社群已隐藏时无需此项。";
+"HOME_TABS_DETAIL" = "选择主页显示的标签。";
+"HOME_TABS_SECTION_SHOWN" = "在主页中";
+"HOME_TABS_KEEP_ONE" = "“为你推荐”或“正在关注”始终保留一个";
+"HOME_TABS_PINNED_NAME" = "列表和社群";
+"HOME_TABS_SAMPLE_FOR_YOU" = "为你挑选的推文，来自你关注的账号及其他账号。";
+"HOME_TABS_SAMPLE_FOLLOWING" = "你关注的账号的推文。";
+"HOME_TABS_SAMPLE_SECOND" = "早上好！";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "与此列表中任一项匹配的推文会从时间线中过滤掉。";

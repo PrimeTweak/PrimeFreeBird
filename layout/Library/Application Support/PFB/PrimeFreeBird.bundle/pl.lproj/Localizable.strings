@@ -134,13 +134,8 @@
 "HIDE_SPACES_TITLE" = "Ukryj pasek Pokoi";
 "HIDE_SPACES_DETAIL" = "Usuwa pasek Pokoi u góry Strony głównej.";
 "HIDE_FOR_YOU_TITLE" = "Ukryj kartę Dla ciebie";
-"HIDE_FOR_YOU_DETAIL" = "Usuwa Dla ciebie z kart strony Główna, która otwiera się na karcie Obserwujesz.";
-"HIDE_FOR_YOU_DETAIL_HELD" = "Strona Główna zachowuje co najmniej jedną z dwóch kart.";
 "HIDE_FOLLOWING_TITLE" = "Ukryj kartę Obserwujesz";
-"HIDE_FOLLOWING_DETAIL" = "Usuwa Obserwujesz z kart strony Główna, która otwiera się na karcie Dla ciebie.";
-"HIDE_FOLLOWING_DETAIL_HELD" = "Strona Główna zachowuje co najmniej jedną z dwóch kart.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Ukryj własne osie czasu";
-"HIDE_CUSTOM_TIMELINES_DETAIL" = "Usuwa przypięte Listy i Grupy dyskusyjne z kart Strony głównej oraz przycisk Dodaj.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Dźwięki odświeżania";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "Odtwarza klasyczne dźwięki, gdy pociągasz, aby odświeżyć.";
 "REFRESH_PULL_SOUND_TITLE" = "Dźwięk pociągnięcia";
@@ -511,7 +506,14 @@
 "TIMELINES_GROUP_HOME" = "Główna";
 "UNLIMITED_TIMELINE_TABS_TITLE" = "Nieograniczone karty osi czasu";
 "UNLIMITED_TIMELINE_TABS_DETAIL" = "Znosi limit przypiętych kart na stronie Główna i pozwala na każdy rodzaj karty.";
-"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "Niepotrzebne, gdy własne osie czasu są ukryte.";
+"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "Niepotrzebne, gdy Listy i Grupy dyskusyjne są ukryte.";
+"HOME_TABS_DETAIL" = "Wybierz, które karty pokazuje Strona główna.";
+"HOME_TABS_SECTION_SHOWN" = "Na Stronie głównej";
+"HOME_TABS_KEEP_ONE" = "Dla Ciebie lub Obserwujesz zawsze zostaje";
+"HOME_TABS_PINNED_NAME" = "Listy i Grupy dyskusyjne";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Tweety wybrane dla ciebie, z obserwowanych kont i nie tylko.";
+"HOME_TABS_SAMPLE_FOLLOWING" = "Tweety z obserwowanych kont.";
+"HOME_TABS_SAMPLE_SECOND" = "Dzień dobry!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Tweety pasujące do czegokolwiek z tej listy są odfiltrowywane z osi czasu.";

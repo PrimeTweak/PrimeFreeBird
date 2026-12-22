@@ -12,7 +12,7 @@
 @end
 
 @implementation PFBModernSettingsCompactButtonCell
- 
+
 - (instancetype)initWithStyle:(UITableViewCellStyle)style
               reuseIdentifier:(NSString*)reuseIdentifier {
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
@@ -22,7 +22,7 @@
     }
     return self;
 }
- 
+
 - (void)setupViews {
     self.titleLabel = [[UILabel alloc] init];
     self.titleLabel.translatesAutoresizingMaskIntoConstraints = NO;
@@ -30,7 +30,7 @@
     self.titleLabel.font = PFBSettingsTitleFont();
     self.titleLabel.textColor = [UIColor labelColor];
     [self.contentView addSubview:self.titleLabel];
- 
+
     self.subtitleLabel = [[UILabel alloc] init];
     self.subtitleLabel.translatesAutoresizingMaskIntoConstraints = NO;
     self.subtitleLabel.font = PFBSettingsDetailFont();
@@ -44,18 +44,18 @@
     self.detailLabel.hidden = YES;
     [self.contentView addSubview:self.detailLabel];
     [self updateSubtitleColor];
- 
+
     self.chevronImageView = [[UIImageView alloc] init];
     self.chevronImageView.translatesAutoresizingMaskIntoConstraints = NO;
     self.chevronImageView.contentMode = UIViewContentModeScaleAspectFit;
     [self.contentView addSubview:self.chevronImageView];
- 
+
     self.backgroundColor = [PFBPalette currentBackgroundColor];
     self.selectionStyle = UITableViewCellSelectionStyleDefault;
     pfbApplySelectedBackground(self);
     [self updateChevronColor];
 }
- 
+
 - (void)setupConstraints {
     self.singleLine = @[
         [self.titleLabel.centerYAnchor constraintEqualToAnchor:self.contentView.centerYAnchor],
@@ -83,13 +83,13 @@
                                                       constant:10],
         [self.titleLabel.topAnchor constraintEqualToAnchor:self.contentView.topAnchor
                                                   constant:18],
- 
+
         [self.subtitleLabel.leadingAnchor
             constraintGreaterThanOrEqualToAnchor:self.titleLabel.trailingAnchor
                                         constant:16],
         self.valueToChevron,
         [self.subtitleLabel.centerYAnchor constraintEqualToAnchor:self.titleLabel.centerYAnchor],
- 
+
         [self.chevronImageView.trailingAnchor constraintEqualToAnchor:self.contentView.trailingAnchor
                                                              constant:-10],
         [self.chevronImageView.centerYAnchor constraintEqualToAnchor:self.titleLabel.centerYAnchor],
@@ -138,7 +138,7 @@
                                                                           : UILayoutPriorityDefaultLow
                                                         forAxis:UILayoutConstraintAxisHorizontal];
 }
- 
+
 // A row that opens a menu in place shows the up-down chevron of UIKit's pop-up buttons; a
 // row that leads to a screen shows Twitter's right chevron.
 - (void)updateChevronColor {
@@ -159,13 +159,13 @@
                                                        fitsSize:CGSizeMake(18, 18)
                                                       fillColor:chevronColor];
 }
- 
+
 - (void)updateSubtitleColor {
     UIColor* subtitleColor = PFBSettingsSubtitleColor();
     self.subtitleLabel.textColor = subtitleColor;
     self.detailLabel.textColor = subtitleColor;
 }
- 
+
 - (void)traitCollectionDidChange:(UITraitCollection*)previousTraitCollection {
     [super traitCollectionDidChange:previousTraitCollection];
     self.backgroundColor = PFBSettingsRowGround(self);
@@ -179,5 +179,5 @@
         self.detailLabel.font = self.subtitleLabel.font;
     }
 }
- 
+
 @end

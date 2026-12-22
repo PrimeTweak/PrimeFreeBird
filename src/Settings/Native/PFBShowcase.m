@@ -304,11 +304,6 @@ static const CGFloat kPFBShowcaseButtonPadding = 16.0;
     [self applyStyle];
 }
 
-- (void)setGroundColor:(UIColor*)groundColor {
-    _groundColor = groundColor;
-    [self applyStyle];
-}
-
 // A frame set while a press scales the capsule would be scaled with it, so its size and its
 // center are set apart.
 - (void)setFrame:(CGRect)frame {
@@ -332,7 +327,7 @@ static const CGFloat kPFBShowcaseButtonPadding = 16.0;
         _surface = nil;
     }
     UIColor* ink = PFBSettingsTextColor();
-    UIColor* ground = self.groundColor ?: [UIColor clearColor];
+    UIColor* ground = [UIColor clearColor];
     UIColor* border = nil;
     if (self.style == PFBShowcaseButtonStyleOutline) {
         border = PFBShowcasePaletteColor(@"primaryOutlinedButtonBorderColor", [UIColor separatorColor]);

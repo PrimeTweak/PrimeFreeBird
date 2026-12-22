@@ -134,13 +134,8 @@
 "HIDE_SPACES_TITLE" = "Spaces-Leiste ausblenden";
 "HIDE_SPACES_DETAIL" = "Entfernt die Spaces-Leiste oben auf der Startseite.";
 "HIDE_FOR_YOU_TITLE" = "Tab „Für dich“ ausblenden";
-"HIDE_FOR_YOU_DETAIL" = "Entfernt „Für dich“ aus den Tabs der Startseite. Sie öffnet sich dann mit „Folge ich“.";
-"HIDE_FOR_YOU_DETAIL_HELD" = "Die Startseite behält mindestens einen der beiden Tabs.";
 "HIDE_FOLLOWING_TITLE" = "Tab „Folge ich“ ausblenden";
-"HIDE_FOLLOWING_DETAIL" = "Entfernt „Folge ich“ aus den Tabs der Startseite. Sie öffnet sich dann mit „Für dich“.";
-"HIDE_FOLLOWING_DETAIL_HELD" = "Die Startseite behält mindestens einen der beiden Tabs.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Benutzerdefinierte Timelines ausblenden";
-"HIDE_CUSTOM_TIMELINES_DETAIL" = "Entfernt angeheftete Listen und Communities sowie den Hinzufügen-Button aus den Tabs der Startseite.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Töne beim Aktualisieren";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "Spielt die klassischen Töne, wenn du zum Aktualisieren ziehst.";
 "REFRESH_PULL_SOUND_TITLE" = "Zieh-Ton";
@@ -511,7 +506,14 @@
 "TIMELINES_GROUP_HOME" = "Startseite";
 "UNLIMITED_TIMELINE_TABS_TITLE" = "Unbegrenzte Timeline-Tabs";
 "UNLIMITED_TIMELINE_TABS_DETAIL" = "Hebt die Grenze für angeheftete Startseiten-Tabs auf und erlaubt jede Art von Tab.";
-"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "Nicht nötig, solange eigene Timelines ausgeblendet sind.";
+"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "Nicht nötig, solange Listen und Communities ausgeblendet sind.";
+"HOME_TABS_DETAIL" = "Wähle, welche Tabs die Startseite zeigt.";
+"HOME_TABS_SECTION_SHOWN" = "Auf der Startseite";
+"HOME_TABS_KEEP_ONE" = "„Für dich“ oder „Folge ich“ bleibt immer";
+"HOME_TABS_PINNED_NAME" = "Listen und Communities";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Für dich ausgewählte Tweets, von Accounts, denen du folgst, und anderen.";
+"HOME_TABS_SAMPLE_FOLLOWING" = "Tweets von Accounts, denen du folgst.";
+"HOME_TABS_SAMPLE_SECOND" = "Guten Morgen!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Tweets, die zu einem Eintrag dieser Liste passen, werden aus deiner Timeline gefiltert.";

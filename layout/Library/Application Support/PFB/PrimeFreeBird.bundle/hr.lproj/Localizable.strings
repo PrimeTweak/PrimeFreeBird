@@ -134,13 +134,8 @@
 "HIDE_SPACES_TITLE" = "Sakrij traku Prostora";
 "HIDE_SPACES_DETAIL" = "Ukloni traku Prostora s vrha Naslovnice.";
 "HIDE_FOR_YOU_TITLE" = "Sakrij karticu Za vas";
-"HIDE_FOR_YOU_DETAIL" = "Ukloni Za vas s kartica Naslovnice. Naslovnica se otvara na Pratim.";
-"HIDE_FOR_YOU_DETAIL_HELD" = "Naslovnica zadržava barem jednu od dvije kartice.";
 "HIDE_FOLLOWING_TITLE" = "Sakrij karticu Pratim";
-"HIDE_FOLLOWING_DETAIL" = "Ukloni Pratim s kartica Naslovnice. Naslovnica se otvara na Za vas.";
-"HIDE_FOLLOWING_DETAIL_HELD" = "Naslovnica zadržava barem jednu od dvije kartice.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Sakrij prilagođene vremenske crte";
-"HIDE_CUSTOM_TIMELINES_DETAIL" = "Ukloni prikvačene popise i zajednice s kartica Naslovnice, kao i gumb Dodaj.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Zvukovi osvježavanja";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "Reproduciraj klasične zvukove kad povučeš za osvježavanje.";
 "REFRESH_PULL_SOUND_TITLE" = "Zvuk povlačenja";
@@ -511,7 +506,14 @@
 "TIMELINES_GROUP_HOME" = "Naslovnica";
 "UNLIMITED_TIMELINE_TABS_TITLE" = "Neograničene kartice vremenske crte";
 "UNLIMITED_TIMELINE_TABS_DETAIL" = "Ukloni ograničenje prikvačenih kartica Naslovnice i dopusti svaku vrstu kartice.";
-"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "Nije potrebno dok su prilagođene vremenske crte skrivene.";
+"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "Nije potrebno dok su popisi i zajednice skriveni.";
+"HOME_TABS_DETAIL" = "Odaberi koje kartice prikazuje Naslovnica.";
+"HOME_TABS_SECTION_SHOWN" = "Na Naslovnici";
+"HOME_TABS_KEEP_ONE" = "Za vas ili Pratim uvijek ostaje";
+"HOME_TABS_PINNED_NAME" = "Popisi i zajednice";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Tweetovi odabrani za tebe, s računa koje pratiš i drugih.";
+"HOME_TABS_SAMPLE_FOLLOWING" = "Tweetovi s računa koje pratiš.";
+"HOME_TABS_SAMPLE_SECOND" = "Dobro jutro!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Tweetovi koji odgovaraju bilo čemu s ovog popisa filtriraju se s tvoje vremenske crte.";

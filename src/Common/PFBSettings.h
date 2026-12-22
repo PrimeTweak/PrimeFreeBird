@@ -3,8 +3,8 @@
 #import <Foundation/Foundation.h>
 
 // The settings registry: each page's rows (headers, toggles, buttons) with their
-// defaults, and the page titles. Keys set from a picker, a pill, the Explore bar or
-// the profile tab menu have no row of their own.
+// defaults, and the page titles. Keys set from a picker, a pill, a Tabs page or the
+// profile tab menu have no row of their own.
 @interface PFBSettings : NSObject
 
 + (NSArray<NSDictionary*>*)settingsForPage:(NSString*)pageKey;
@@ -15,7 +15,7 @@
 + (NSInteger)integerForKey:(NSString*)key;
 
 // Every option key the registry declares, across all pages, with the pill keys rows carry
-// and the Explore tab keys the Tabs page sets.
+// and the tab keys the Tabs pages set.
 + (NSArray<NSString*>*)allOptionKeys;
 
 @end
@@ -26,3 +26,5 @@ FOUNDATION_EXPORT NSString* PFBCurrentKeyForLegacyKey(NSString* key);
 FOUNDATION_EXPORT id PFBValueWithCurrentKeys(id value);
 // The Explore tab keys, in the bar's order (Explore, Trending, News, Sports, Entertainment).
 FOUNDATION_EXPORT NSArray<NSString*>* PFBExploreTabKeys(void);
+// The Home tab keys, in the row's order: For you, Following, then the pinned timelines.
+FOUNDATION_EXPORT NSArray<NSString*>* PFBHomeTabKeys(void);

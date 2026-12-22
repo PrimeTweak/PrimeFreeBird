@@ -140,7 +140,6 @@ void PFBCompatTourLog(NSString* format, ...) {
     }
 }
 
-
 NSString* PFBCompatTourJournalText(void) {
     NSString* text = [NSString stringWithContentsOfFile:tourJournalPath() encoding:NSUTF8StringEncoding error:nil];
     text = [text stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];

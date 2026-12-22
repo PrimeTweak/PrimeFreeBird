@@ -763,4 +763,3 @@ static void pfbConfirmRemoveFollower(UIViewController* from, NSString* userID, N
 }
 
 %end
-

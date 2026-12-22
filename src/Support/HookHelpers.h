@@ -215,7 +215,6 @@ void PFBSeedReplyWebViewCookies(WKWebView* webView, void (^done)(void));
 // subdomain, never a substring, so x.com.example.net does not pass.
 BOOL PFBIsXDomain(NSString* domainOrHost);
 
-
 // Sort replies as stored; a stored YES (1) reads as Recent (ReplySorting.x).
 typedef NS_ENUM(NSInteger, PFBReplySortChoice) {
     PFBReplySortOff = 0,

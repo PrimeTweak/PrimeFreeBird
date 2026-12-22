@@ -523,7 +523,6 @@ static void pfbApplyTwitterBand(UIView* band) {
 
 %end
 
-
 // MARK: - Timeline item filters
 
 // Resolves the class by name so mangled Swift names work; NSStringFromClass

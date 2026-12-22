@@ -134,13 +134,8 @@
 "HIDE_SPACES_TITLE" = "Hide Spaces bar";
 "HIDE_SPACES_DETAIL" = "Remove the Spaces bar at the top of Home.";
 "HIDE_FOR_YOU_TITLE" = "Hide For you tab";
-"HIDE_FOR_YOU_DETAIL" = "Remove For you from the Home tabs. Home opens on Following.";
-"HIDE_FOR_YOU_DETAIL_HELD" = "Home keeps at least one of the two tabs.";
 "HIDE_FOLLOWING_TITLE" = "Hide Following tab";
-"HIDE_FOLLOWING_DETAIL" = "Remove Following from the Home tabs. Home opens on For you.";
-"HIDE_FOLLOWING_DETAIL_HELD" = "Home keeps at least one of the two tabs.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Hide custom timelines";
-"HIDE_CUSTOM_TIMELINES_DETAIL" = "Remove pinned Lists and Communities from the Home tabs, and the Add button.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Pull-to-refresh sounds";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "Play the classic sounds when you pull to refresh.";
 "REFRESH_PULL_SOUND_TITLE" = "Pull sound";
@@ -511,7 +506,14 @@
 "TIMELINES_GROUP_HOME" = "Home";
 "UNLIMITED_TIMELINE_TABS_TITLE" = "Unlimited timeline tabs";
 "UNLIMITED_TIMELINE_TABS_DETAIL" = "Lift the limit on pinned Home tabs and allow every kind of tab.";
-"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "Not needed while custom timelines are hidden.";
+"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "Not needed while Lists and Communities are hidden.";
+"HOME_TABS_DETAIL" = "Choose which tabs Home shows.";
+"HOME_TABS_SECTION_SHOWN" = "In Home";
+"HOME_TABS_KEEP_ONE" = "For you or Following always stays";
+"HOME_TABS_PINNED_NAME" = "Lists and Communities";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Tweets picked for you, from the accounts you follow and beyond.";
+"HOME_TABS_SAMPLE_FOLLOWING" = "Tweets from the accounts you follow.";
+"HOME_TABS_SAMPLE_SECOND" = "Good morning!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Tweets that match anything in this list are filtered out of your timeline.";

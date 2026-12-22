@@ -30,7 +30,6 @@ static BOOL pfbIsChatConversationBar(UIView* view) {
     return NO;
 }
 
-
 // A navigation transition fades the bar. Refusing that fade leaves the
 // transition unable to settle, and the bar oscillates between the two
 // screens' heights. Fades pass through for 0.8 s after each push or pop.

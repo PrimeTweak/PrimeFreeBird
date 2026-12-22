@@ -1,4 +1,4 @@
-// A small home screen of Twitter in the accent color, laid out by hand on the Accent page's card.
+// A small home screen of Twitter, laid out by hand on the card of the page that shows it.
 
 #import "Features/Appearance/ThemeColor/PFBAccentPreviewView.h"
 #import "Common/PFBBundle.h"
@@ -19,6 +19,9 @@ static const CGFloat kPFBPreviewActionGlyph = 18.0;
 static const CGFloat kPFBPreviewBarHeight = 56.0;
 static const CGFloat kPFBPreviewGlyph = 24.0;
 static const CGFloat kPFBPreviewDot = 9.0;
+// Between tabs too long to share the row evenly, and between the centers of the top bar's buttons.
+static const CGFloat kPFBPreviewTabGap = 32.0;
+static const CGFloat kPFBPreviewButtonStep = 42.0;
 
 // A Twitter glyph in one color, or none where the app cannot draw it.
 static UIImage* PFBPreviewGlyph(NSString* name, CGFloat size, UIColor* color) {
@@ -42,27 +45,200 @@ static CGRect PFBPreviewMirrored(CGRect frame, CGFloat width, BOOL rtl) {
     return frame;
 }
 
+// Places a part; one that had no place yet goes there at once, out of any animation around.
+static void PFBPreviewPlace(UIView* part, CGRect frame) {
+    if (CGRectIsEmpty(part.frame)) {
+        [UIView performWithoutAnimation:^{
+          part.frame = frame;
+        }];
+    } else {
+        part.frame = frame;
+    }
+}
+
+// MARK: - Tweet
+
+// A Tweet of Twitter's account: its avatar beside the byline, the text, and the action row.
+@interface PFBPreviewTweet : UIView
+@property (nonatomic, copy) NSString* text;
+// Reply, Retweet, Like and Views with their counts, then Share.
+- (instancetype)initWithCounts:(NSArray<NSNumber*>*)numbers;
+- (void)applyInk:(UIColor*)ink gray:(UIColor*)gray accent:(UIColor*)accent;
+- (CGFloat)heightForWidth:(CGFloat)width;
+// The height with a text of one line.
+- (CGFloat)shortHeight;
+@end
+
+@implementation PFBPreviewTweet {
+    UIView* _avatar;
+    UIImageView* _bird;
+    UILabel* _byline;
+    UILabel* _words;
+    NSArray<UIImageView*>* _actions;
+    NSArray<UILabel*>* _counts;
+}
+
+- (instancetype)initWithCounts:(NSArray<NSNumber*>*)numbers {
+    self = [super initWithFrame:CGRectZero];
+    if (self) {
+        _avatar = [[UIView alloc] init];
+        _avatar.layer.cornerRadius = kPFBPreviewAvatar / 2.0;
+        _bird = [[UIImageView alloc] init];
+        _bird.contentMode = UIViewContentModeCenter;
+        [_avatar addSubview:_bird];
+        _byline = [[UILabel alloc] init];
+        _words = [[UILabel alloc] init];
+        _words.numberOfLines = 0;
+        for (UIView* part in @[ _avatar, _byline, _words ]) {
+            [self addSubview:part];
+        }
+        NSMutableArray<UIImageView*>* actions = [NSMutableArray array];
+        NSMutableArray<UILabel*>* counts = [NSMutableArray array];
+        for (NSUInteger i = 0; i < 5; i++) {
+            UIImageView* action = [[UIImageView alloc] init];
+            action.contentMode = UIViewContentModeCenter;
+            UILabel* count = [[UILabel alloc] init];
+            count.adjustsFontSizeToFitWidth = YES;
+            count.minimumScaleFactor = 0.7;
+            count.text = i < numbers.count ? [NSNumberFormatter localizedStringFromNumber:numbers[i]
+                                                                              numberStyle:NSNumberFormatterDecimalStyle]
+                                           : nil;
+            [self addSubview:action];
+            [self addSubview:count];
+            [actions addObject:action];
+            [counts addObject:count];
+        }
+        _actions = actions;
+        _counts = counts;
+    }
+    return self;
+}
+
+// The links, mentions and hashtags of the text take the accent; its words keep the text color.
+- (void)applyInk:(UIColor*)ink gray:(UIColor*)gray accent:(UIColor*)accent {
+    // The avatar: the bird in white on the accent, as on the compose button.
+    _avatar.backgroundColor = accent;
+    _bird.image = PFBPreviewBird(24.0);
+    _bird.tintColor = [UIColor whiteColor];
+    UIFont* regular = PFBScaledFont([TwitterChirpFont(TwitterFontStyleRegular) fontWithSize:15]);
+    NSMutableAttributedString* byline = [[NSMutableAttributedString alloc]
+        initWithString:@"Twitter"
+            attributes:@{
+                NSFontAttributeName: PFBScaledFont([TwitterChirpFont(TwitterFontStyleSemibold) fontWithSize:15]),
+                NSForegroundColorAttributeName: ink,
+            }];
+    [byline appendAttributedString:[[NSAttributedString alloc] initWithString:@" @Twitter"
+                                                                   attributes:@{
+                                                                       NSFontAttributeName: regular,
+                                                                       NSForegroundColorAttributeName: gray,
+                                                                   }]];
+    _byline.attributedText = byline;
+
+    NSString* text = self.text ?: @"";
+    NSMutableAttributedString* words =
+        [[NSMutableAttributedString alloc] initWithString:text
+                                               attributes:@{
+                                                   NSFontAttributeName: regular,
+                                                   NSForegroundColorAttributeName: ink,
+                                               }];
+    NSRegularExpression* entities = [NSRegularExpression regularExpressionWithPattern:@"[@#]\\w+|[\\w.-]+\\.com\\b"
+                                                                              options:0
+                                                                                error:nil];
+    for (NSTextCheckingResult* match in [entities matchesInString:text options:0 range:NSMakeRange(0, text.length)]) {
+        [words addAttribute:NSForegroundColorAttributeName value:accent range:match.range];
+    }
+    _words.attributedText = words;
+
+    NSArray<NSString*>* glyphs = @[ @"reply_stroke", @"retweet_stroke", @"heart_stroke", @"bar_chart", @"share_stroke" ];
+    UIFont* countFont = PFBScaledFont([TwitterChirpFont(TwitterFontStyleRegular) fontWithSize:13]);
+    for (NSUInteger i = 0; i < _actions.count; i++) {
+        _actions[i].image = PFBPreviewGlyph(glyphs[i], kPFBPreviewActionGlyph, gray);
+        _counts[i].font = countFont;
+        _counts[i].textColor = gray;
+    }
+    [self setNeedsLayout];
+}
+
+- (CGFloat)actionsHeight {
+    return MAX(kPFBPreviewActions, ceil(_counts.firstObject.font.lineHeight));
+}
+
+- (CGFloat)textWidthForWidth:(CGFloat)width {
+    return MAX(0, width - 2 * kPFBPreviewPadding - kPFBPreviewAvatar - 10.0);
+}
+
+- (CGFloat)bylineHeight {
+    return ceil([_byline sizeThatFits:CGSizeMake(CGFLOAT_MAX, CGFLOAT_MAX)].height);
+}
+
+- (CGFloat)heightWithText:(CGFloat)text {
+    return 2 * kPFBPreviewPadding +
+           MAX(kPFBPreviewAvatar, [self bylineHeight] + 2.0 + text + 8.0 + [self actionsHeight]);
+}
+
+- (CGFloat)heightForWidth:(CGFloat)width {
+    CGSize room = CGSizeMake([self textWidthForWidth:width], CGFLOAT_MAX);
+    return [self heightWithText:ceil([_words sizeThatFits:room].height)];
+}
+
+- (CGFloat)shortHeight {
+    return [self heightWithText:[self bylineHeight]];
+}
+
+// The actions spread under the text, Share at the end.
+- (void)layoutSubviews {
+    [super layoutSubviews];
+    CGFloat width = CGRectGetWidth(self.bounds);
+    BOOL rtl = self.effectiveUserInterfaceLayoutDirection == UIUserInterfaceLayoutDirectionRightToLeft;
+    CGFloat top = kPFBPreviewPadding;
+    CGFloat textX = kPFBPreviewPadding + kPFBPreviewAvatar + 10.0;
+    CGFloat textWidth = [self textWidthForWidth:width];
+    CGFloat bylineHeight = [self bylineHeight];
+    CGFloat textHeight = ceil([_words sizeThatFits:CGSizeMake(textWidth, CGFLOAT_MAX)].height);
+    _avatar.frame = PFBPreviewMirrored(CGRectMake(kPFBPreviewPadding, top, kPFBPreviewAvatar, kPFBPreviewAvatar),
+                                       width, rtl);
+    _bird.frame = _avatar.bounds;
+    _byline.frame = PFBPreviewMirrored(CGRectMake(textX, top, textWidth, bylineHeight), width, rtl);
+    _words.frame = PFBPreviewMirrored(CGRectMake(textX, top + bylineHeight + 2.0, textWidth, textHeight), width, rtl);
+    CGFloat actionsY = top + bylineHeight + 2.0 + textHeight + 8.0;
+    CGFloat actionsHeight = [self actionsHeight];
+    CGFloat slot = MAX(0, textWidth - kPFBPreviewActionGlyph - 4.0) / 4.0;
+    for (NSUInteger i = 0; i < _actions.count; i++) {
+        BOOL share = i + 1 == _actions.count;
+        CGFloat x = share ? textX + textWidth - kPFBPreviewActionGlyph : textX + slot * (CGFloat)i;
+        _actions[i].frame = PFBPreviewMirrored(CGRectMake(x, actionsY, kPFBPreviewActionGlyph, actionsHeight),
+                                               width, rtl);
+        CGFloat countWidth = share ? 0 : MAX(0, slot - kPFBPreviewActionGlyph - 8.0);
+        _counts[i].frame = PFBPreviewMirrored(
+            CGRectMake(x + kPFBPreviewActionGlyph + 4.0, actionsY, countWidth, actionsHeight), width, rtl);
+        _counts[i].textAlignment = rtl ? NSTextAlignmentRight : NSTextAlignmentLeft;
+    }
+}
+
+@end
+
+// MARK: - Screen
+
 @implementation PFBAccentPreviewView {
     UIView* _screen;
     UIView* _reader;
     UIImageView* _readerPhoto;
     UIImageView* _logo;
-    UILabel* _forYou;
-    UILabel* _following;
+    NSArray<UIImageView*>* _buttons;
+    NSArray<UILabel*>* _names;
     UIView* _underline;
     UIView* _divider;
-    UIView* _avatar;
-    UIImageView* _bird;
-    UILabel* _byline;
-    UILabel* _text;
-    NSArray<UIImageView*>* _actions;
-    NSArray<UILabel*>* _counts;
+    NSArray<PFBPreviewTweet*>* _tweets;
+    UIView* _tweetDivider;
     PFBShowcaseSurface* _bar;
     UIView* _pill;
     NSArray<UIImageView*>* _tabs;
     UIView* _dot;
     UIView* _compose;
     UIImageView* _composeGlyph;
+    NSArray<NSString*>* _shownNames;
+    NSArray<NSString*>* _shownTexts;
+    NSArray<NSString*>* _shownButtons;
     UIColor* _accent;
     BOOL _tintsSelectedTab;
     BOOL _tintsLogo;
@@ -78,6 +254,7 @@ static CGRect PFBPreviewMirrored(CGRect frame, CGFloat width, BOOL rtl) {
         _screen.layer.cornerRadius = 20.0;
         _screen.layer.cornerCurve = kCACornerCurveContinuous;
         _screen.layer.borderWidth = 0.5;
+        _screen.clipsToBounds = YES;
         [self addSubview:_screen];
 
         _reader = [[UIView alloc] init];
@@ -90,48 +267,30 @@ static CGRect PFBPreviewMirrored(CGRect frame, CGFloat width, BOOL rtl) {
         [_reader addSubview:_readerPhoto];
         _logo = [[UIImageView alloc] init];
         _logo.contentMode = UIViewContentModeCenter;
-        PFBBundle* bundle = [PFBBundle sharedBundle];
-        _forYou = [[UILabel alloc] init];
-        _forYou.text = [bundle localizedTwitterStringForKey:@"HOME_TIMELINE_TITLE"];
-        _forYou.textAlignment = NSTextAlignmentCenter;
-        _following = [[UILabel alloc] init];
-        _following.text = [bundle localizedTwitterStringForKey:@"HOME_TIMELINE_LATEST_TITLE"];
-        _following.textAlignment = NSTextAlignmentCenter;
         _underline = [[UIView alloc] init];
         _underline.layer.cornerRadius = 2.0;
         _divider = [[UIView alloc] init];
-        _avatar = [[UIView alloc] init];
-        _avatar.layer.cornerRadius = kPFBPreviewAvatar / 2.0;
-        _bird = [[UIImageView alloc] init];
-        _bird.contentMode = UIViewContentModeCenter;
-        [_avatar addSubview:_bird];
-        _byline = [[UILabel alloc] init];
-        _text = [[UILabel alloc] init];
-        _text.numberOfLines = 0;
-        for (UIView* part in @[ _reader, _logo, _forYou, _following, _underline, _divider, _avatar, _byline, _text ]) {
+        _tweetDivider = [[UIView alloc] init];
+        for (UIView* part in @[ _reader, _logo, _underline, _divider, _tweetDivider ]) {
             [_screen addSubview:part];
         }
-
-        // Reply, Retweet, Like and Views with their counts, then Share.
-        NSMutableArray<UIImageView*>* actions = [NSMutableArray array];
-        NSMutableArray<UILabel*>* counts = [NSMutableArray array];
-        NSArray<NSNumber*>* numbers = @[ @24, @112, @865, @4210 ];
-        for (NSUInteger i = 0; i < 5; i++) {
-            UIImageView* action = [[UIImageView alloc] init];
-            action.contentMode = UIViewContentModeCenter;
-            UILabel* count = [[UILabel alloc] init];
-            count.adjustsFontSizeToFitWidth = YES;
-            count.minimumScaleFactor = 0.7;
-            count.text = i < numbers.count ? [NSNumberFormatter localizedStringFromNumber:numbers[i]
-                                                                              numberStyle:NSNumberFormatterDecimalStyle]
-                                           : nil;
-            [_screen addSubview:action];
-            [_screen addSubview:count];
-            [actions addObject:action];
-            [counts addObject:count];
+        _buttons = @[ [[UIImageView alloc] init], [[UIImageView alloc] init] ];
+        _names = @[ [[UILabel alloc] init], [[UILabel alloc] init], [[UILabel alloc] init] ];
+        _tweets = @[
+            [[PFBPreviewTweet alloc] initWithCounts:@[ @24, @112, @865, @4210 ]],
+            [[PFBPreviewTweet alloc] initWithCounts:@[ @8, @41, @302, @1980 ]],
+        ];
+        for (UIImageView* button in _buttons) {
+            button.contentMode = UIViewContentModeCenter;
+            [_screen addSubview:button];
         }
-        _actions = actions;
-        _counts = counts;
+        for (UILabel* name in _names) {
+            name.textAlignment = NSTextAlignmentCenter;
+            [_screen addSubview:name];
+        }
+        for (PFBPreviewTweet* tweet in _tweets) {
+            [_screen addSubview:tweet];
+        }
 
         _bar = [[PFBShowcaseSurface alloc] initWithCornerRadius:-1];
         _pill = [[UIView alloc] init];
@@ -158,7 +317,13 @@ static CGRect PFBPreviewMirrored(CGRect frame, CGFloat width, BOOL rtl) {
         [_compose addSubview:_composeGlyph];
         [_screen addSubview:_bar];
         [_screen addSubview:_compose];
-        [self applyTheme];
+        PFBBundle* bundle = [PFBBundle sharedBundle];
+        [self showTabs:@[
+            [bundle localizedTwitterStringForKey:@"HOME_TIMELINE_TITLE"],
+            [bundle localizedTwitterStringForKey:@"HOME_TIMELINE_LATEST_TITLE"]
+        ]
+                tweets:@[ [bundle localizedStringForKey:@"THEME_PREVIEW_TWEET"] ]
+               buttons:@[]];
     }
     return self;
 }
@@ -170,22 +335,23 @@ static CGRect PFBPreviewMirrored(CGRect frame, CGFloat width, BOOL rtl) {
     [self applyTheme];
 }
 
-// The sample's link, mention and hashtag take the accent; its words keep the text color.
-- (NSAttributedString*)sampleText {
-    NSString* text = [[PFBBundle sharedBundle] localizedStringForKey:@"THEME_PREVIEW_TWEET"];
-    NSMutableAttributedString* sample = [[NSMutableAttributedString alloc]
-        initWithString:text
-            attributes:@{
-                NSFontAttributeName: PFBScaledFont([TwitterChirpFont(TwitterFontStyleRegular) fontWithSize:15]),
-                NSForegroundColorAttributeName: PFBSettingsTextColor(),
-            }];
-    NSRegularExpression* entities = [NSRegularExpression regularExpressionWithPattern:@"[@#]\\w+|[\\w.-]+\\.com\\b"
-                                                                              options:0
-                                                                                error:nil];
-    for (NSTextCheckingResult* match in [entities matchesInString:text options:0 range:NSMakeRange(0, text.length)]) {
-        [sample addAttribute:NSForegroundColorAttributeName value:_accent range:match.range];
+- (void)showTabs:(NSArray<NSString*>*)names tweets:(NSArray<NSString*>*)texts buttons:(NSArray<NSString*>*)glyphs {
+    _shownNames = [names subarrayWithRange:NSMakeRange(0, MIN(names.count, _names.count))];
+    _shownTexts = [texts subarrayWithRange:NSMakeRange(0, MIN(texts.count, _tweets.count))];
+    _shownButtons = [glyphs subarrayWithRange:NSMakeRange(0, MIN(glyphs.count, _buttons.count))];
+    for (NSUInteger i = 0; i < _names.count; i++) {
+        _names[i].text = i < _shownNames.count ? _shownNames[i] : nil;
+        _names[i].alpha = i < _shownNames.count ? 1.0 : 0.0;
     }
-    return sample;
+    for (NSUInteger i = 0; i < _tweets.count; i++) {
+        _tweets[i].text = i < _shownTexts.count ? _shownTexts[i] : nil;
+        _tweets[i].alpha = i < _shownTexts.count ? 1.0 : 0.0;
+    }
+    for (NSUInteger i = 0; i < _buttons.count; i++) {
+        _buttons[i].alpha = i < _shownButtons.count ? 1.0 : 0.0;
+    }
+    _underline.alpha = _shownNames.count ? 1.0 : 0.0;
+    [self applyTheme];
 }
 
 // Vector glyphs bake in their fill color, so they are drawn again on every change.
@@ -202,38 +368,19 @@ static CGRect PFBPreviewMirrored(CGRect frame, CGFloat width, BOOL rtl) {
     _reader.backgroundColor = [UIColor tertiarySystemFillColor];
     _logo.image = PFBPreviewBird(28.0);
     _logo.tintColor = _tintsLogo ? accent : ink;
+    for (NSUInteger i = 0; i < _shownButtons.count; i++) {
+        _buttons[i].image = PFBPreviewGlyph(_shownButtons[i], kPFBPreviewGlyph, ink);
+    }
     UIFont* tabFont = PFBScaledFont([TwitterChirpFont(TwitterFontStyleSemibold) fontWithSize:15]);
-    _forYou.font = tabFont;
-    _forYou.textColor = ink;
-    _following.font = tabFont;
-    _following.textColor = gray;
+    for (NSUInteger i = 0; i < _names.count; i++) {
+        _names[i].font = tabFont;
+        _names[i].textColor = i == 0 ? ink : gray;
+    }
     _underline.backgroundColor = chosen;
     _divider.backgroundColor = line;
-    // The Tweet's avatar: the bird in white on the accent, as on the compose button.
-    _avatar.backgroundColor = accent;
-    _bird.image = PFBPreviewBird(24.0);
-    _bird.tintColor = [UIColor whiteColor];
-    NSMutableAttributedString* byline = [[NSMutableAttributedString alloc]
-        initWithString:@"Twitter"
-            attributes:@{
-                NSFontAttributeName: PFBScaledFont([TwitterChirpFont(TwitterFontStyleSemibold) fontWithSize:15]),
-                NSForegroundColorAttributeName: ink,
-            }];
-    [byline appendAttributedString:[[NSAttributedString alloc]
-                                       initWithString:@" @Twitter"
-                                           attributes:@{
-                                               NSFontAttributeName: PFBScaledFont(
-                                                   [TwitterChirpFont(TwitterFontStyleRegular) fontWithSize:15]),
-                                               NSForegroundColorAttributeName: gray,
-                                           }]];
-    _byline.attributedText = byline;
-    _text.attributedText = [self sampleText];
-    NSArray<NSString*>* actions = @[ @"reply_stroke", @"retweet_stroke", @"heart_stroke", @"bar_chart", @"share_stroke" ];
-    UIFont* countFont = PFBScaledFont([TwitterChirpFont(TwitterFontStyleRegular) fontWithSize:13]);
-    for (NSUInteger i = 0; i < _actions.count; i++) {
-        _actions[i].image = PFBPreviewGlyph(actions[i], kPFBPreviewActionGlyph, gray);
-        _counts[i].font = countFont;
-        _counts[i].textColor = gray;
+    _tweetDivider.backgroundColor = line;
+    for (PFBPreviewTweet* tweet in _tweets) {
+        [tweet applyInk:ink gray:gray accent:accent];
     }
     _pill.backgroundColor = [UIColor tertiarySystemFillColor];
     NSArray<NSString*>* glyphs = @[ @"home", @"search_stroke", @"notifications_stroke", @"chat_bubble_stroke" ];
@@ -254,35 +401,52 @@ static CGRect PFBPreviewMirrored(CGRect frame, CGFloat width, BOOL rtl) {
     [self applyTheme];
 }
 
-// The timeline tabs and the action row grow with the text size.
+// The timeline tabs grow with the text size, and take no room without names.
 - (CGFloat)tabsHeight {
-    return MAX(kPFBPreviewTabs, ceil(_forYou.font.lineHeight) + 18.0);
-}
-
-- (CGFloat)actionsHeight {
-    return MAX(kPFBPreviewActions, ceil(_counts.firstObject.font.lineHeight));
-}
-
-- (CGFloat)textWidthForScreenWidth:(CGFloat)width {
-    return MAX(0, width - 2 * kPFBPreviewPadding - kPFBPreviewAvatar - 10.0);
-}
-
-// The Tweet: its padding around the avatar beside the byline, the text and the action row.
-- (CGFloat)tweetHeightForScreenWidth:(CGFloat)width {
-    CGFloat textWidth = [self textWidthForScreenWidth:width];
-    CGFloat byline = ceil([_byline sizeThatFits:CGSizeMake(textWidth, CGFLOAT_MAX)].height);
-    CGFloat text = ceil([_text sizeThatFits:CGSizeMake(textWidth, CGFLOAT_MAX)].height);
-    return 2 * kPFBPreviewPadding + MAX(kPFBPreviewAvatar, byline + 2.0 + text + 8.0 + [self actionsHeight]);
+    return _shownNames.count ? MAX(kPFBPreviewTabs, ceil(_names.firstObject.font.lineHeight) + 18.0) : 0.0;
 }
 
 - (CGFloat)screenHeightForWidth:(CGFloat)width {
-    return kPFBPreviewTopBar + [self tabsHeight] + [self tweetHeightForScreenWidth:width] + kPFBPreviewBarHeight +
-           kPFBAccentPreviewInset;
+    CGFloat tweets = 0;
+    for (NSUInteger i = 0; i < _shownTexts.count; i++) {
+        tweets += [_tweets[i] heightForWidth:width];
+    }
+    CGFloat content = self.keepsHeight ? 2 * [_tweets.firstObject shortHeight] : [self tabsHeight] + tweets;
+    return kPFBPreviewTopBar + content + kPFBPreviewBarHeight + kPFBAccentPreviewInset;
 }
 
 - (CGSize)sizeThatFits:(CGSize)size {
     CGFloat screenWidth = MAX(0, size.width - 2 * kPFBAccentPreviewInset);
     return CGSizeMake(size.width, 2 * kPFBAccentPreviewInset + [self screenHeightForWidth:screenWidth]);
+}
+
+// The tabs share the row evenly while their names fit; longer ones follow each other from the leading
+// edge, cut at the screen's end as Twitter's scroll there. The line sits under the first.
+- (void)layoutTabsInWidth:(CGFloat)width rtl:(BOOL)rtl {
+    CGFloat top = kPFBPreviewTopBar;
+    CGFloat height = [self tabsHeight];
+    NSUInteger count = _shownNames.count;
+    if (!count) {
+        return;
+    }
+    CGFloat widths[3] = {0};
+    CGFloat slot = width / (CGFloat)count;
+    BOOL even = YES;
+    for (NSUInteger i = 0; i < count; i++) {
+        widths[i] = ceil([_names[i] sizeThatFits:CGSizeMake(CGFLOAT_MAX, height)].width);
+        even = even && (count < 3 || widths[i] <= slot - 16.0);
+    }
+    CGFloat x = even ? 0 : kPFBPreviewPadding;
+    for (NSUInteger i = 0; i < count; i++) {
+        CGFloat room = even ? slot : widths[i];
+        PFBPreviewPlace(_names[i], PFBPreviewMirrored(CGRectMake(x, top, room, height - 4.0), width, rtl));
+        if (i == 0) {
+            CGFloat line = MIN(room, MAX(40.0, widths[0]));
+            PFBPreviewPlace(_underline,
+                            PFBPreviewMirrored(CGRectMake(x + (room - line) / 2.0, top + height - 4.0, line, 4.0), width, rtl));
+        }
+        x += even ? slot : widths[i] + kPFBPreviewTabGap;
+    }
 }
 
 - (void)layoutSubviews {
@@ -291,46 +455,30 @@ static CGRect PFBPreviewMirrored(CGRect frame, CGFloat width, BOOL rtl) {
     CGFloat width = MAX(0, CGRectGetWidth(self.bounds) - 2 * kPFBAccentPreviewInset);
     _screen.frame = CGRectMake(kPFBAccentPreviewInset, kPFBAccentPreviewInset, width, [self screenHeightForWidth:width]);
 
-    // The top bar: the account's avatar, and the bird in the middle.
+    // The top bar: the account's avatar, the bird in the middle, and the buttons, the first at the edge.
     _reader.frame = PFBPreviewMirrored(
         CGRectMake(kPFBPreviewPadding, (kPFBPreviewTopBar - 26.0) / 2.0, 26.0, 26.0), width, rtl);
     _readerPhoto.frame = _reader.bounds;
     _logo.frame = CGRectMake((width - 32.0) / 2.0, (kPFBPreviewTopBar - 32.0) / 2.0, 32.0, 32.0);
+    CGFloat buttonX = width - kPFBPreviewPadding - kPFBPreviewGlyph;
+    for (UIImageView* button in _buttons) {
+        button.frame = PFBPreviewMirrored(CGRectMake(buttonX, (kPFBPreviewTopBar - kPFBPreviewGlyph) / 2.0,
+                                                     kPFBPreviewGlyph, kPFBPreviewGlyph),
+                                          width, rtl);
+        buttonX -= kPFBPreviewButtonStep;
+    }
 
-    // The timeline tabs, For you chosen, its underline on the divider.
-    CGFloat half = width / 2.0;
-    CGFloat tabsY = kPFBPreviewTopBar;
-    CGFloat tabsHeight = [self tabsHeight];
-    _forYou.frame = PFBPreviewMirrored(CGRectMake(0, tabsY, half, tabsHeight - 4.0), width, rtl);
-    _following.frame = PFBPreviewMirrored(CGRectMake(half, tabsY, half, tabsHeight - 4.0), width, rtl);
-    CGFloat lineWidth = MIN(half, MAX(40.0, ceil([_forYou sizeThatFits:CGSizeMake(half, CGFLOAT_MAX)].width)));
-    _underline.frame = PFBPreviewMirrored(
-        CGRectMake((half - lineWidth) / 2.0, tabsY + tabsHeight - 4.0, lineWidth, 4.0), width, rtl);
-    _divider.frame = CGRectMake(0, tabsY + tabsHeight, width, 0.5);
-
-    // The Tweet beside its avatar, then its actions spread under the text, Share at the end.
-    CGFloat top = tabsY + tabsHeight + kPFBPreviewPadding;
-    CGFloat textX = kPFBPreviewPadding + kPFBPreviewAvatar + 10.0;
-    CGFloat textWidth = [self textWidthForScreenWidth:width];
-    CGFloat bylineHeight = ceil([_byline sizeThatFits:CGSizeMake(textWidth, CGFLOAT_MAX)].height);
-    CGFloat textHeight = ceil([_text sizeThatFits:CGSizeMake(textWidth, CGFLOAT_MAX)].height);
-    _avatar.frame = PFBPreviewMirrored(CGRectMake(kPFBPreviewPadding, top, kPFBPreviewAvatar, kPFBPreviewAvatar),
-                                       width, rtl);
-    _bird.frame = _avatar.bounds;
-    _byline.frame = PFBPreviewMirrored(CGRectMake(textX, top, textWidth, bylineHeight), width, rtl);
-    _text.frame = PFBPreviewMirrored(CGRectMake(textX, top + bylineHeight + 2.0, textWidth, textHeight), width, rtl);
-    CGFloat actionsY = top + bylineHeight + 2.0 + textHeight + 8.0;
-    CGFloat actionsHeight = [self actionsHeight];
-    CGFloat slot = MAX(0, textWidth - kPFBPreviewActionGlyph - 4.0) / 4.0;
-    for (NSUInteger i = 0; i < _actions.count; i++) {
-        BOOL share = i + 1 == _actions.count;
-        CGFloat x = share ? textX + textWidth - kPFBPreviewActionGlyph : textX + slot * (CGFloat)i;
-        _actions[i].frame = PFBPreviewMirrored(CGRectMake(x, actionsY, kPFBPreviewActionGlyph, actionsHeight),
-                                               width, rtl);
-        CGFloat countWidth = share ? 0 : MAX(0, slot - kPFBPreviewActionGlyph - 8.0);
-        _counts[i].frame = PFBPreviewMirrored(
-            CGRectMake(x + kPFBPreviewActionGlyph + 4.0, actionsY, countWidth, actionsHeight), width, rtl);
-        _counts[i].textAlignment = rtl ? NSTextAlignmentRight : NSTextAlignmentLeft;
+    // The timeline tabs over their divider, then the Tweets, going under the bar when they are long.
+    [self layoutTabsInWidth:width rtl:rtl];
+    CGFloat y = kPFBPreviewTopBar + [self tabsHeight];
+    _divider.frame = CGRectMake(0, y, width, 0.5);
+    for (PFBPreviewTweet* tweet in _tweets) {
+        CGFloat height = [tweet heightForWidth:width];
+        PFBPreviewPlace(tweet, CGRectMake(0, y, width, height));
+        y += height;
+        if (tweet == _tweets.firstObject) {
+            _tweetDivider.frame = CGRectMake(0, y, width, self.keepsHeight ? 0.5 : 0);
+        }
     }
 
     // The bar beside the compose button, as at the bottom of the app; Home is the selected tab.

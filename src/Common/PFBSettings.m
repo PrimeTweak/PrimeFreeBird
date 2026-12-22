@@ -14,6 +14,10 @@ NSArray<NSString*>* PFBExploreTabKeys(void) {
     return keys;
 }
 
+NSArray<NSString*>* PFBHomeTabKeys(void) {
+    return @[ @"hide_for_you", @"hide_following", @"hide_custom_timelines" ];
+}
+
 static NSDictionary<NSString*, NSDictionary*>* PFBSettingsPages(void) {
     static NSDictionary<NSString*, NSDictionary*>* pages;
     static dispatch_once_t onceToken;
@@ -201,17 +205,17 @@ static NSDictionary<NSString*, NSDictionary*>* PFBSettingsPages(void) {
                       @"default": @NO},
                     @{@"key": @"refresh_fade",
                       @"default": @YES},
-                    @{@"key": @"hide_for_you",
-                      @"disabledWhen": @"hide_following",
-                      @"default": @NO},
-                    @{@"key": @"hide_following",
-                      @"disabledWhen": @"hide_for_you",
-                      @"default": @NO},
-                    @{@"key": @"hide_custom_timelines",
-                      @"default": @YES},
                     @{@"key": @"unlimited_timeline_tabs",
                       @"disabledWhen": @"hide_custom_timelines",
-                      @"default": @YES}
+                      @"default": @YES},
+                    @{
+                        @"titleKey": @"EXPLORE_TABS_TITLE",
+                        @"subtitleKey": @"HOME_TABS_DETAIL",
+                        @"action": @"showHomeTabs:",
+                        @"opensPage": @YES,
+                        @"icon": @"column_split_stroke",
+                        @"type": @"button"
+                    }
                 ]
             },
             @"tweets": @{
@@ -823,7 +827,7 @@ static void PFBMigrateLegacyKeys(void) {
 }
 
 // Defaults for keys no registry row carries as its own: set from a keyless row, a pill or
-// the Explore bar. Without an entry here settingForKey: returns nil and the fallback reads
+// a Tabs page. Without an entry here settingForKey: returns nil and the fallback reads
 // @"default" from nil, yielding NO or 0 by accident rather than by decision.
 static NSDictionary* PFBKeylessDefaults(void) {
     static NSDictionary* map = nil;
@@ -839,10 +843,11 @@ static NSDictionary* PFBKeylessDefaults(void) {
             // Carried by a pill rather than a row of its own, so the registry
             // holds no default for it.
             @"video_starts_muted": @YES,
-            // Carried by the Tabs page, same reason. Only the two that default to
+            // Carried by the Tabs pages, same reason. Only those that default to
             // YES are named; the rest default to NO on their own.
             @"hide_tab_trending": @YES,
             @"hide_tab_entertainment": @YES,
+            @"hide_custom_timelines": @YES,
         };
     });
     return map;
@@ -892,6 +897,7 @@ static NSDictionary* PFBKeylessDefaults(void) {
         }
     }
     [keys addObjectsFromArray:PFBExploreTabKeys()];
+    [keys addObjectsFromArray:PFBHomeTabKeys()];
     return keys;
 }
 

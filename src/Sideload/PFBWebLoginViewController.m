@@ -482,7 +482,6 @@ static UIImage* pfbLoginBirdImage(CGSize size) {
     }];
 }
 
-
 - (void)webView:(WKWebView*)webView
     didFailProvisionalNavigation:(WKNavigation*)navigation
                        withError:(NSError*)error {

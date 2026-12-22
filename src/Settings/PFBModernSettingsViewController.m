@@ -33,7 +33,6 @@
     PFBThemeScreenLeave(self);
 }
 
-
 #pragma mark - Section Headers
 
 // Twitter's new settings list has no description above its rows.
@@ -241,7 +240,7 @@
         [[UIView alloc] initWithFrame:CGRectMake(0, 0, footerWidth, fitSize.height + 16)];
     [footer addSubview:creditLabel];
     self.tableView.tableFooterView = footer;
-    
+
     [self.view addSubview:self.tableView];
 }
 

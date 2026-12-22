@@ -134,13 +134,8 @@
 "HIDE_SPACES_TITLE" = "Sembunyikan bilah Spaces";
 "HIDE_SPACES_DETAIL" = "Hapus bilah Spaces di bagian atas Beranda.";
 "HIDE_FOR_YOU_TITLE" = "Sembunyikan tab Untuk Anda";
-"HIDE_FOR_YOU_DETAIL" = "Hapus Untuk Anda dari tab Beranda. Beranda terbuka di Mengikuti.";
-"HIDE_FOR_YOU_DETAIL_HELD" = "Beranda menyimpan setidaknya satu dari dua tab.";
 "HIDE_FOLLOWING_TITLE" = "Sembunyikan tab Mengikuti";
-"HIDE_FOLLOWING_DETAIL" = "Hapus Mengikuti dari tab Beranda. Beranda terbuka di Untuk Anda.";
-"HIDE_FOLLOWING_DETAIL_HELD" = "Beranda menyimpan setidaknya satu dari dua tab.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Sembunyikan linimasa khusus";
-"HIDE_CUSTOM_TIMELINES_DETAIL" = "Hapus Daftar dan Komunitas yang disematkan dari tab Beranda, serta tombol Tambah.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Suara tarik untuk menyegarkan";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "Putar suara klasik saat Anda menarik untuk menyegarkan.";
 "REFRESH_PULL_SOUND_TITLE" = "Suara tarik";
@@ -511,7 +506,14 @@
 "TIMELINES_GROUP_HOME" = "Beranda";
 "UNLIMITED_TIMELINE_TABS_TITLE" = "Tab linimasa tanpa batas";
 "UNLIMITED_TIMELINE_TABS_DETAIL" = "Cabut batas tab yang disematkan di Beranda dan izinkan semua jenis tab.";
-"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "Tidak diperlukan selama linimasa kustom disembunyikan.";
+"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "Tidak diperlukan selama Daftar dan Komunitas disembunyikan.";
+"HOME_TABS_DETAIL" = "Pilih tab yang ditampilkan Beranda.";
+"HOME_TABS_SECTION_SHOWN" = "Di Beranda";
+"HOME_TABS_KEEP_ONE" = "Untuk Anda atau Mengikuti selalu tetap ada";
+"HOME_TABS_PINNED_NAME" = "Daftar dan Komunitas";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Tweet pilihan untuk Anda, dari akun yang Anda ikuti dan lainnya.";
+"HOME_TABS_SAMPLE_FOLLOWING" = "Tweet dari akun yang Anda ikuti.";
+"HOME_TABS_SAMPLE_SECOND" = "Selamat pagi!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Tweet yang cocok dengan isi daftar ini disaring dari linimasa Anda.";

@@ -134,13 +134,8 @@
 "HIDE_SPACES_TITLE" = "Sohbet Odaları çubuğunu gizle";
 "HIDE_SPACES_DETAIL" = "Anasayfa’nın üstündeki Sohbet Odaları çubuğunu kaldır.";
 "HIDE_FOR_YOU_TITLE" = "Sana özel sekmesini gizle";
-"HIDE_FOR_YOU_DETAIL" = "Sana özel’i Anasayfa sekmelerinden kaldır. Anasayfa, Takip ediliyor ile açılır.";
-"HIDE_FOR_YOU_DETAIL_HELD" = "Anasayfa iki sekmeden en az birini tutar.";
 "HIDE_FOLLOWING_TITLE" = "Takip ediliyor sekmesini gizle";
-"HIDE_FOLLOWING_DETAIL" = "Takip ediliyor’u Anasayfa sekmelerinden kaldır. Anasayfa, Sana özel ile açılır.";
-"HIDE_FOLLOWING_DETAIL_HELD" = "Anasayfa iki sekmeden en az birini tutar.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Özel zaman akışlarını gizle";
-"HIDE_CUSTOM_TIMELINES_DETAIL" = "Anasayfa sekmelerinden sabitlenmiş Listeleri ve Toplulukları, ayrıca Ekle düğmesini kaldır.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Yenileme sesleri";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "Yenilemek için çektiğinde klasik sesleri çal.";
 "REFRESH_PULL_SOUND_TITLE" = "Çekme sesi";
@@ -511,7 +506,14 @@
 "TIMELINES_GROUP_HOME" = "Anasayfa";
 "UNLIMITED_TIMELINE_TABS_TITLE" = "Sınırsız zaman akışı sekmesi";
 "UNLIMITED_TIMELINE_TABS_DETAIL" = "Anasayfa’daki sabitlenmiş sekme sınırını kaldır ve her tür sekmeye izin ver.";
-"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "Özel zaman akışları gizliyken gerekmez.";
+"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "Listeler ve Topluluklar gizliyken gerekmez.";
+"HOME_TABS_DETAIL" = "Anasayfa’da hangi sekmelerin görüneceğini seç.";
+"HOME_TABS_SECTION_SHOWN" = "Anasayfa’da";
+"HOME_TABS_KEEP_ONE" = "Sana özel ya da Takip ediliyor hep kalır";
+"HOME_TABS_PINNED_NAME" = "Listeler ve Topluluklar";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Takip ettiğin ve diğer hesaplardan senin için seçilen Tweetler.";
+"HOME_TABS_SAMPLE_FOLLOWING" = "Takip ettiğin hesapların Tweetleri.";
+"HOME_TABS_SAMPLE_SECOND" = "Günaydın!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Bu listedeki herhangi bir şeyle eşleşen Tweetler zaman akışından filtrelenir.";

@@ -4,7 +4,7 @@
 #import "Settings/PFBTintedSwitch.h"
 
 @implementation PFBTintedSwitch
- 
+
 - (void)pfbRefreshTint {
     UIColor* target = nil;
     if ([PFBSettings boolForKey:@"color_pfb_switches"]) {
@@ -21,17 +21,17 @@
         }];
     }
 }
- 
+
 - (void)didMoveToWindow {
     [super didMoveToWindow];
     if (self.window) {
         [self pfbRefreshTint];
     }
 }
- 
+
 - (void)tintColorDidChange {
     [super tintColorDidChange];
     [self pfbRefreshTint];
 }
- 
+
 @end

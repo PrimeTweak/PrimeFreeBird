@@ -134,13 +134,8 @@
 "HIDE_SPACES_TITLE" = "隱藏音訊空間列";
 "HIDE_SPACES_DETAIL" = "移除首頁頂端的音訊空間列。";
 "HIDE_FOR_YOU_TITLE" = "隱藏「為你推薦」分頁";
-"HIDE_FOR_YOU_DETAIL" = "從首頁分頁移除「為你推薦」。首頁會開啟「正在跟隨」。";
-"HIDE_FOR_YOU_DETAIL_HELD" = "首頁至少保留這兩個分頁中的一個。";
 "HIDE_FOLLOWING_TITLE" = "隱藏「正在跟隨」分頁";
-"HIDE_FOLLOWING_DETAIL" = "從首頁分頁移除「正在跟隨」。首頁會開啟「為你推薦」。";
-"HIDE_FOLLOWING_DETAIL_HELD" = "首頁至少保留這兩個分頁中的一個。";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "隱藏自訂時間軸";
-"HIDE_CUSTOM_TIMELINES_DETAIL" = "從首頁分頁移除已釘選的列表和社群，以及新增按鈕。";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "重新整理音效";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "下拉重新整理時播放經典音效。";
 "REFRESH_PULL_SOUND_TITLE" = "下拉音效";
@@ -511,7 +506,14 @@
 "TIMELINES_GROUP_HOME" = "首頁";
 "UNLIMITED_TIMELINE_TABS_TITLE" = "無限制時間軸分頁";
 "UNLIMITED_TIMELINE_TABS_DETAIL" = "取消首頁釘選分頁的數量上限，並允許各種分頁。";
-"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "自訂時間軸隱藏時不需要。";
+"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "列表和社群隱藏時不需要。";
+"HOME_TABS_DETAIL" = "選擇首頁顯示的分頁。";
+"HOME_TABS_SECTION_SHOWN" = "在首頁中";
+"HOME_TABS_KEEP_ONE" = "「為你推薦」或「正在跟隨」一律保留一個";
+"HOME_TABS_PINNED_NAME" = "列表和社群";
+"HOME_TABS_SAMPLE_FOR_YOU" = "為你挑選的推文，來自你跟隨的帳號及其他帳號。";
+"HOME_TABS_SAMPLE_FOLLOWING" = "你跟隨的帳號的推文。";
+"HOME_TABS_SAMPLE_SECOND" = "早安！";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "符合此清單中任何項目的推文都會從時間軸中篩除。";

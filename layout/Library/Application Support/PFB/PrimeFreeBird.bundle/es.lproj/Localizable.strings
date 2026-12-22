@@ -134,13 +134,8 @@
 "HIDE_SPACES_TITLE" = "Ocultar barra de Espacios";
 "HIDE_SPACES_DETAIL" = "Quita la barra de Espacios en la parte superior de Inicio.";
 "HIDE_FOR_YOU_TITLE" = "Ocultar pestaña Para ti";
-"HIDE_FOR_YOU_DETAIL" = "Quita Para ti de las pestañas de Inicio, que se abre en Siguiendo.";
-"HIDE_FOR_YOU_DETAIL_HELD" = "Inicio conserva al menos una de las dos pestañas.";
 "HIDE_FOLLOWING_TITLE" = "Ocultar pestaña Siguiendo";
-"HIDE_FOLLOWING_DETAIL" = "Quita Siguiendo de las pestañas de Inicio, que se abre en Para ti.";
-"HIDE_FOLLOWING_DETAIL_HELD" = "Inicio conserva al menos una de las dos pestañas.";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "Ocultar cronologías personalizadas";
-"HIDE_CUSTOM_TIMELINES_DETAIL" = "Quita de las pestañas de Inicio las Listas y Comunidades fijadas, y el botón Añadir.";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "Sonidos al actualizar";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "Reproduce los sonidos clásicos al deslizar para actualizar.";
 "REFRESH_PULL_SOUND_TITLE" = "Sonido al tirar";
@@ -511,7 +506,14 @@
 "TIMELINES_GROUP_HOME" = "Inicio";
 "UNLIMITED_TIMELINE_TABS_TITLE" = "Pestañas de cronología ilimitadas";
 "UNLIMITED_TIMELINE_TABS_DETAIL" = "Quita el límite de pestañas fijadas en Inicio y permite cualquier tipo de pestaña.";
-"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "No hace falta mientras las cronologías personalizadas estén ocultas.";
+"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "No hace falta mientras las Listas y Comunidades estén ocultas.";
+"HOME_TABS_DETAIL" = "Elige qué pestañas muestra Inicio.";
+"HOME_TABS_SECTION_SHOWN" = "En Inicio";
+"HOME_TABS_KEEP_ONE" = "Para ti o Siguiendo siempre se queda";
+"HOME_TABS_PINNED_NAME" = "Listas y Comunidades";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Tweets elegidos para ti, de las cuentas que sigues y de otras.";
+"HOME_TABS_SAMPLE_FOLLOWING" = "Tweets de las cuentas que sigues.";
+"HOME_TABS_SAMPLE_SECOND" = "¡Buenos días!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Los Tweets que coinciden con algo de esta lista se filtran de tu cronología.";

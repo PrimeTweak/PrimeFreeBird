@@ -53,8 +53,6 @@ typedef NS_ENUM(NSInteger, PFBShowcaseButtonStyle) {
 // A symbol after the label, as the chevrons of a menu.
 @property (nonatomic, copy, nullable) NSString* trailingSymbolName;
 @property (nonatomic, strong) UIFont* labelFont;
-// The ground under an outlined capsule that floats over a page; clear unless set.
-@property (nonatomic, strong, nullable) UIColor* groundColor;
 @end
 
 typedef NS_ENUM(NSInteger, PFBShowcaseAccessory) {

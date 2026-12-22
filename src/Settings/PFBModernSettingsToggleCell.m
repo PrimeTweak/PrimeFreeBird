@@ -4,7 +4,7 @@
 #import "Settings/PFBTintedSwitch.h"
 
 @implementation PFBModernSettingsToggleCell
- 
+
 - (instancetype)initWithStyle:(UITableViewCellStyle)style
               reuseIdentifier:(NSString*)reuseIdentifier {
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
@@ -82,12 +82,12 @@
     }
     return self;
 }
- 
+
 - (void)configureWithTitle:(NSString*)title subtitle:(NSString*)subtitle {
     self.titleLabel.text = title;
     self.subtitleLabel.text = subtitle;
 }
- 
+
 // Held, the title and the switch dim; the line under them, which says why, stays readable.
 - (void)setRowEnabled:(BOOL)enabled {
     self.toggleSwitch.enabled = enabled;
@@ -151,7 +151,7 @@
           }
         }];
 }
- 
+
 - (void)applyTheme {
     self.titleLabel.font = PFBSettingsTitleFont();
     self.subtitleLabel.font = PFBSettingsDetailFont();
@@ -162,10 +162,10 @@
     self.pillButton.backgroundColor = PFBSettingsFaintColor();
     [(PFBTintedSwitch*)self.toggleSwitch pfbRefreshTint];
 }
- 
+
 - (void)traitCollectionDidChange:(UITraitCollection*)previousTraitCollection {
     [super traitCollectionDidChange:previousTraitCollection];
     [self applyTheme];
 }
- 
+
 @end

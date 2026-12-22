@@ -134,13 +134,8 @@
 "HIDE_SPACES_TITLE" = "スペースバーを非表示";
 "HIDE_SPACES_DETAIL" = "ホーム上部のスペースバーを非表示にします。";
 "HIDE_FOR_YOU_TITLE" = "「おすすめ」タブを非表示";
-"HIDE_FOR_YOU_DETAIL" = "ホームのタブから「おすすめ」を削除し、ホームを「フォロー中」で開きます。";
-"HIDE_FOR_YOU_DETAIL_HELD" = "ホームには2つのタブのうち少なくとも1つが残ります。";
 "HIDE_FOLLOWING_TITLE" = "「フォロー中」タブを非表示";
-"HIDE_FOLLOWING_DETAIL" = "ホームのタブから「フォロー中」を削除し、ホームを「おすすめ」で開きます。";
-"HIDE_FOLLOWING_DETAIL_HELD" = "ホームには2つのタブのうち少なくとも1つが残ります。";
 "HIDE_CUSTOM_TIMELINES_TITLE" = "カスタムタイムラインを非表示";
-"HIDE_CUSTOM_TIMELINES_DETAIL" = "ホームのタブから固定したリストとコミュニティ、「追加」ボタンを削除します。";
 "RESTORE_REFRESH_SOUNDS_TITLE" = "更新時のサウンド";
 "RESTORE_REFRESH_SOUNDS_DETAIL" = "引っ張って更新するときにクラシックなサウンドを鳴らします。";
 "REFRESH_PULL_SOUND_TITLE" = "引っ張るときの音";
@@ -511,7 +506,14 @@
 "TIMELINES_GROUP_HOME" = "ホーム";
 "UNLIMITED_TIMELINE_TABS_TITLE" = "タイムラインタブを無制限に";
 "UNLIMITED_TIMELINE_TABS_DETAIL" = "ホームに固定できるタブの上限をなくし、あらゆる種類のタブを使えるようにします。";
-"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "カスタムタイムラインを非表示にしている間は不要です。";
+"UNLIMITED_TIMELINE_TABS_DETAIL_HELD" = "リストとコミュニティを非表示にしている間は不要です。";
+"HOME_TABS_DETAIL" = "ホームに表示するタブを選びます。";
+"HOME_TABS_SECTION_SHOWN" = "ホームに表示";
+"HOME_TABS_KEEP_ONE" = "「おすすめ」か「フォロー中」は必ず残ります";
+"HOME_TABS_PINNED_NAME" = "リストとコミュニティ";
+"HOME_TABS_SAMPLE_FOR_YOU" = "フォロー中のアカウントやその他から、あなたに合わせて選ばれたツイート。";
+"HOME_TABS_SAMPLE_FOLLOWING" = "フォロー中のアカウントのツイート。";
+"HOME_TABS_SAMPLE_SECOND" = "おはようございます！";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "このリストのいずれかに一致するツイートはタイムラインから除外されます。";

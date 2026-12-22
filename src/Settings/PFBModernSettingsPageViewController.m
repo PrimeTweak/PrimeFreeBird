@@ -8,6 +8,7 @@
 #import "Features/Timelines/PFBMutedWordsViewController.h"
 #import "Features/Branding/AppIcon/PFBAppIconViewController.h"
 #import "Features/Search/PFBExploreTabsViewController.h"
+#import "Features/Timelines/PFBHomeTabsViewController.h"
 #import "Common/PFBSettingsBackup.h"
 #import "Features/Appearance/CustomTabBar/PFBNativeTabSelectionStore.h"
 #import "Features/Appearance/ThemeColor/PFBPalette.h"
@@ -73,8 +74,8 @@ NSURL* PFBAccountAvatarURL(TFNTwitterAccount* account) {
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
     PFBThemeScreenEnter(self);
-    // Back from a screen one of its rows opened, the new look shows the values as they now stand.
-    if (self.nativeLook) {
+    // Back from a screen one of its rows opened, the page shows the values as they now stand.
+    if (!self.inSheet) {
         [self.tableView reloadData];
     }
 }
@@ -791,9 +792,16 @@ NSURL* PFBAccountAvatarURL(TFNTwitterAccount* account) {
     [self.navigationController pushViewController:appIconVC animated:YES];
 }
 
-// The Tabs page of Search, titled as the App icon page is.
 - (void)showExploreTabs:(NSDictionary*)sender {
-    PFBExploreTabsViewController* tabsVC = [[PFBExploreTabsViewController alloc] init];
+    [self showTabsPage:[[PFBExploreTabsViewController alloc] init]];
+}
+
+- (void)showHomeTabs:(NSDictionary*)sender {
+    [self showTabsPage:[[PFBHomeTabsViewController alloc] init]];
+}
+
+// A Tabs page, titled as the App icon page is.
+- (void)showTabsPage:(PFBTabsPageViewController*)tabsVC {
     tabsVC.account = self.account;
     NSString* title = [[PFBBundle sharedBundle] localizedStringForKey:@"EXPLORE_TABS_TITLE"];
     if (self.nativeLook) {
@@ -1302,7 +1310,6 @@ NSURL* PFBAccountAvatarURL(TFNTwitterAccount* account) {
     }
     [self.tableView endUpdates];
 }
-
 
 // MARK: - Diagnostics
 
