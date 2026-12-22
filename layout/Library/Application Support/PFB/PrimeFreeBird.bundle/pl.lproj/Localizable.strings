@@ -511,9 +511,8 @@
 "HOME_TABS_SECTION_SHOWN" = "Na Stronie głównej";
 "HOME_TABS_KEEP_ONE" = "Dla Ciebie lub Obserwujesz zawsze zostaje";
 "HOME_TABS_PINNED_NAME" = "Listy i Grupy dyskusyjne";
-"HOME_TABS_SAMPLE_FOR_YOU" = "Tweety wybrane dla ciebie, z obserwowanych kont i nie tylko.";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Tweety wybrane dla ciebie.";
 "HOME_TABS_SAMPLE_FOLLOWING" = "Tweety z obserwowanych kont.";
-"HOME_TABS_SAMPLE_SECOND" = "Dzień dobry!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Tweety pasujące do czegokolwiek z tej listy są odfiltrowywane z osi czasu.";

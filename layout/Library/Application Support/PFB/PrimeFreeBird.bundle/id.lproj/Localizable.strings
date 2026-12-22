@@ -511,9 +511,8 @@
 "HOME_TABS_SECTION_SHOWN" = "Di Beranda";
 "HOME_TABS_KEEP_ONE" = "Untuk Anda atau Mengikuti selalu tetap ada";
 "HOME_TABS_PINNED_NAME" = "Daftar dan Komunitas";
-"HOME_TABS_SAMPLE_FOR_YOU" = "Tweet pilihan untuk Anda, dari akun yang Anda ikuti dan lainnya.";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Tweet pilihan untuk Anda.";
 "HOME_TABS_SAMPLE_FOLLOWING" = "Tweet dari akun yang Anda ikuti.";
-"HOME_TABS_SAMPLE_SECOND" = "Selamat pagi!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Tweet yang cocok dengan isi daftar ini disaring dari linimasa Anda.";

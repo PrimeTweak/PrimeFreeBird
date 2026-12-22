@@ -511,9 +511,8 @@
 "HOME_TABS_SECTION_SHOWN" = "在主页中";
 "HOME_TABS_KEEP_ONE" = "“为你推荐”或“正在关注”始终保留一个";
 "HOME_TABS_PINNED_NAME" = "列表和社群";
-"HOME_TABS_SAMPLE_FOR_YOU" = "为你挑选的推文，来自你关注的账号及其他账号。";
+"HOME_TABS_SAMPLE_FOR_YOU" = "为你挑选的推文。";
 "HOME_TABS_SAMPLE_FOLLOWING" = "你关注的账号的推文。";
-"HOME_TABS_SAMPLE_SECOND" = "早上好！";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "与此列表中任一项匹配的推文会从时间线中过滤掉。";

@@ -57,49 +57,65 @@ static const CGFloat kPFBBarGeometry[3][2] = {{3.0, 7.0}, {6.0, 12.5}, {9.0, 18.
 // The settings gear's side in the same bar.
 static const CGFloat kPFBHomeGlyphSide = 27.33;
 
-// The thickness of the strokes, the same for the bars and the clock, in whole pixels.
-static CGFloat PFBHomeStroke(void) {
+static CGFloat PFBWholePixels(CGFloat length) {
     CGFloat pixels = MAX(1.0, [UIGraphicsImageRendererFormat preferredFormat].scale);
-    return round(kPFBHomeGlyphSide * 2.07 / 24.0 * pixels) / pixels;
+    return round(length * pixels) / pixels;
+}
+
+// The thickness of the strokes, the same for the bars and the clock, on icons of that side.
+static CGFloat PFBHomeStroke(CGFloat side) {
+    return PFBWholePixels(side * 2.07 / 24.0);
+}
+
+// Draws an icon of that side, on whole pixels.
+static UIImage* PFBHomeGlyph(CGFloat side, void (^draw)(CGContextRef context)) {
+    UIGraphicsImageRendererFormat* format = [UIGraphicsImageRendererFormat preferredFormat];
+    format.opaque = NO;
+    UIGraphicsImageRenderer* renderer = [[UIGraphicsImageRenderer alloc] initWithSize:CGSizeMake(side, side)
+                                                                               format:format];
+    return [renderer imageWithActions:^(UIGraphicsImageRendererContext* context) {
+      draw(context.CGContext);
+    }];
 }
 
 // Every edge falls on a whole pixel, so the bars stay solid black without a gray outline.
 static UIImage* PFBFilterBarsGlyph(void) {
-    const CGFloat kUnit = 24.0;
-    UIGraphicsImageRendererFormat* format =
-        [UIGraphicsImageRendererFormat preferredFormat];
-    format.opaque = NO;
-    CGFloat pixels = MAX(1.0, format.scale);
-    CGFloat (^whole)(CGFloat) = ^CGFloat(CGFloat length) {
-        return round(length * pixels) / pixels;
-    };
-    CGFloat scale = kPFBHomeGlyphSide / kUnit;
-    CGFloat side = whole(kPFBHomeGlyphSide);
-    CGFloat thickness = PFBHomeStroke();
-    UIGraphicsImageRenderer* renderer =
-        [[UIGraphicsImageRenderer alloc] initWithSize:CGSizeMake(side, side)
-                                               format:format];
-    UIImage* drawn = [renderer
-        imageWithActions:^(UIGraphicsImageRendererContext* context) {
-            [[UIColor blackColor] setFill];
-            for (NSInteger i = 0; i < 3; i++) {
-                CGFloat inset = whole(kPFBBarGeometry[i][0] * scale);
-                CGFloat top = whole(kPFBBarGeometry[i][1] * scale - thickness / 2.0);
-                CGContextFillRect(context.CGContext,
-                                  CGRectMake(inset, top, side - 2.0 * inset, thickness));
-            }
-        }];
-    return drawn;
+    CGFloat scale = kPFBHomeGlyphSide / 24.0;
+    CGFloat side = PFBWholePixels(kPFBHomeGlyphSide);
+    CGFloat thickness = PFBHomeStroke(kPFBHomeGlyphSide);
+    return PFBHomeGlyph(side, ^(CGContextRef context) {
+      [[UIColor blackColor] setFill];
+      for (NSInteger i = 0; i < 3; i++) {
+          CGFloat inset = PFBWholePixels(kPFBBarGeometry[i][0] * scale);
+          CGFloat top = PFBWholePixels(kPFBBarGeometry[i][1] * scale - thickness / 2.0);
+          CGContextFillRect(context, CGRectMake(inset, top, side - 2.0 * inset, thickness));
+      }
+    });
 }
 
-// Twitter's clock: its strokes take 2 of its 24 units, so 12 strokes across they match the bars'.
+// Twitter's clock drawn about as wide as the bars, which its own glyph is not, with their strokes. Its
+// hands keep their proportions; the upright one falls on whole pixels as the ring's sides do.
+UIImage* PFBHomeClockGlyph(CGFloat side, UIColor* color) {
+    CGFloat box = PFBWholePixels(side);
+    CGFloat stroke = PFBHomeStroke(side);
+    CGFloat inset = PFBWholePixels((box - side * 17.5 / 24.0) / 2.0);
+    CGFloat reach = (box - 2.0 * inset) / 20.0;
+    CGFloat center = box / 2.0;
+    CGFloat hand = PFBWholePixels(center - stroke / 2.0) + stroke / 2.0;
+    return PFBHomeGlyph(box, ^(CGContextRef context) {
+      [color setStroke];
+      CGFloat ring = inset + stroke / 2.0;
+      UIBezierPath* path = [UIBezierPath bezierPathWithOvalInRect:CGRectInset(CGRectMake(0, 0, box, box), ring, ring)];
+      [path moveToPoint:CGPointMake(hand, PFBWholePixels(center - 5.5 * reach))];
+      [path addLineToPoint:CGPointMake(hand, center)];
+      [path addLineToPoint:CGPointMake(hand + 5.0 * reach, center + 2.0 * reach)];
+      path.lineWidth = stroke;
+      [path stroke];
+    });
+}
+
 static UIImage* PFBSnoozeGlyph(void) {
-    UIImage* glyph = nil;
-    if ([UIImage respondsToSelector:@selector(tfn_vectorImageNamed:fitsSize:fillColor:)]) {
-        CGFloat side = 12.0 * PFBHomeStroke();
-        glyph = [UIImage tfn_vectorImageNamed:@"clock" fitsSize:CGSizeMake(side, side) fillColor:[UIColor blackColor]];
-    }
-    return glyph ?: [UIImage systemImageNamed:@"clock"];
+    return PFBHomeClockGlyph(kPFBHomeGlyphSide, [UIColor blackColor]);
 }
 
 static NSString* pfbFiltersLabel(void) {

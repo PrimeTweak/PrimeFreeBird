@@ -66,8 +66,10 @@ void PFBApplyHideCustomTimelinesSetting(void);
 void PFBApplyHiddenHomeTab(void);
 void PFBHoldHomeTabRow(BOOL held);
 BOOL PFBHomeWantsSnooze(UIViewController* home);
-// Home's added top bar buttons, placed again after a change (QuickMutedWords.x).
+// Home's added top bar buttons, placed again after a change, and the clock of the Snooze Topics one on
+// an icon of the given side, as strong as the Filters bars beside it (QuickMutedWords.x).
 void PFBRefreshHomeBarButtons(UIViewController* home);
+UIImage* PFBHomeClockGlyph(CGFloat side, UIColor* color);
 
 // Runs the timeline filter again on the timelines already on screen (Timeline.x).
 void pfbReapplyTimelineFilter(void);

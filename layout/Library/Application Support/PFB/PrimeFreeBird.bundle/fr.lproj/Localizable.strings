@@ -507,9 +507,8 @@
 "HOME_TABS_SECTION_SHOWN" = "Dans l’Accueil";
 "HOME_TABS_KEEP_ONE" = "Pour vous ou Abonnements reste toujours";
 "HOME_TABS_PINNED_NAME" = "Listes et Communautés";
-"HOME_TABS_SAMPLE_FOR_YOU" = "Des Tweets choisis pour vous, de vos abonnements et d’ailleurs.";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Des Tweets choisis pour vous.";
 "HOME_TABS_SAMPLE_FOLLOWING" = "Les Tweets de vos abonnements.";
-"HOME_TABS_SAMPLE_SECOND" = "Bonjour !";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Les Tweets qui correspondent à cette liste sont retirés de votre fil.";

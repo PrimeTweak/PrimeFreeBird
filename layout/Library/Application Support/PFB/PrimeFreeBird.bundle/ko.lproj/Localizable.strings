@@ -511,9 +511,8 @@
 "HOME_TABS_SECTION_SHOWN" = "홈에 표시";
 "HOME_TABS_KEEP_ONE" = "추천이나 팔로우 중 하나는 항상 남습니다";
 "HOME_TABS_PINNED_NAME" = "리스트와 커뮤니티";
-"HOME_TABS_SAMPLE_FOR_YOU" = "팔로우하는 계정과 그 밖의 계정에서 고른 추천 트윗입니다.";
+"HOME_TABS_SAMPLE_FOR_YOU" = "나를 위해 고른 트윗입니다.";
 "HOME_TABS_SAMPLE_FOLLOWING" = "팔로우하는 계정의 트윗입니다.";
-"HOME_TABS_SAMPLE_SECOND" = "좋은 아침이에요!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "이 목록의 항목과 일치하는 트윗은 타임라인에서 걸러집니다.";

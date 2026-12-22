@@ -511,9 +511,8 @@
 "HOME_TABS_SECTION_SHOWN" = "Auf der Startseite";
 "HOME_TABS_KEEP_ONE" = "„Für dich“ oder „Folge ich“ bleibt immer";
 "HOME_TABS_PINNED_NAME" = "Listen und Communities";
-"HOME_TABS_SAMPLE_FOR_YOU" = "Für dich ausgewählte Tweets, von Accounts, denen du folgst, und anderen.";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Tweets, für dich ausgewählt.";
 "HOME_TABS_SAMPLE_FOLLOWING" = "Tweets von Accounts, denen du folgst.";
-"HOME_TABS_SAMPLE_SECOND" = "Guten Morgen!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Tweets, die zu einem Eintrag dieser Liste passen, werden aus deiner Timeline gefiltert.";

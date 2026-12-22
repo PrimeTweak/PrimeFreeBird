@@ -380,12 +380,12 @@ static NSInteger NearestAccentOption(UIColor* color) {
     CGFloat previewHeight = [self.preview sizeThatFits:CGSizeMake(inner, CGFLOAT_MAX)].height;
     self.preview.frame = CGRectMake(0, 0, inner, previewHeight);
     self.previewCard.frame = CGRectMake(side, CGRectGetMaxY(self.introLabel.frame) + 20.0, inner, previewHeight);
-    CGFloat barWidth = MAX(0, inner - 2 * kPFBAccentPreviewInset);
-    self.colorBar.frame = CGRectMake(kPFBAccentPreviewInset, kPFBAccentPreviewInset, barWidth, kColorBarHeight);
+    CGFloat barWidth = MAX(0, inner - 2 * kPFBPreviewInset);
+    self.colorBar.frame = CGRectMake(kPFBPreviewInset, kPFBPreviewInset, barWidth, kColorBarHeight);
     [self layoutColorBar];
     CGFloat nameTop = CGRectGetMaxY(self.colorBar.frame) + 10.0;
     CGFloat nameHeight = ceil(self.colorName.font.lineHeight);
-    self.colorName.frame = CGRectMake(kPFBAccentPreviewInset, nameTop, barWidth, nameHeight);
+    self.colorName.frame = CGRectMake(kPFBPreviewInset, nameTop, barWidth, nameHeight);
     self.paletteCard.frame =
         CGRectMake(side, CGRectGetMaxY(self.previewCard.frame) + kCardGap, inner, nameTop + nameHeight + 14.0);
     CGFloat hintsBottom = PFBShowcaseLayoutHints(self.hints, CGRectGetMaxY(self.paletteCard.frame) + 24.0, width);

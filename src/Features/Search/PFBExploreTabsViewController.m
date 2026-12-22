@@ -16,7 +16,7 @@
         localizedStringForKey:[NSString stringWithFormat:@"%@_TAB_NAME", key.uppercaseString]];
 }
 
-- (UIView<PFBTabsPreview>*)makePreview {
+- (PFBPreviewView*)makePreview {
     return [[PFBExplorePreviewView alloc] init];
 }
 
@@ -25,7 +25,7 @@
     for (NSString* key in keys) {
         [names addObject:[self nameForKey:key]];
     }
-    [(PFBExplorePreviewView*)self.preview showTabs:names];
+    [self.preview showTabs:names];
 }
 
 - (BOOL)isHeld {

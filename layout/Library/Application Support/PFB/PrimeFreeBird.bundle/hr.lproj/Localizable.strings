@@ -511,9 +511,8 @@
 "HOME_TABS_SECTION_SHOWN" = "Na Naslovnici";
 "HOME_TABS_KEEP_ONE" = "Za vas ili Pratim uvijek ostaje";
 "HOME_TABS_PINNED_NAME" = "Popisi i zajednice";
-"HOME_TABS_SAMPLE_FOR_YOU" = "Tweetovi odabrani za tebe, s računa koje pratiš i drugih.";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Tweetovi odabrani za tebe.";
 "HOME_TABS_SAMPLE_FOLLOWING" = "Tweetovi s računa koje pratiš.";
-"HOME_TABS_SAMPLE_SECOND" = "Dobro jutro!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Tweetovi koji odgovaraju bilo čemu s ovog popisa filtriraju se s tvoje vremenske crte.";

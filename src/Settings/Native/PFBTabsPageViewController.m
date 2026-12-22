@@ -5,6 +5,7 @@
 #import "Settings/Native/PFBTabsPageViewController.h"
 #import "Common/PFBBundle.h"
 #import "Common/PFBSettings.h"
+#import "Settings/Native/PFBPreviewView.h"
 #import "Settings/Native/PFBShowcase.h"
 #import "Settings/PFBModernSettingsPageViewController.h"
 #import "Settings/PFBModernSettingsSessionCardCell.h"
@@ -149,7 +150,7 @@ static const CGFloat kCardPadding = 12.0;
 @property (nonatomic, strong) UIScrollView* scroll;
 @property (nonatomic, strong) UILabel* introLabel;
 @property (nonatomic, strong) UIView* previewCard;
-@property (nonatomic, strong) UIView<PFBTabsPreview>* preview;
+@property (nonatomic, strong) PFBPreviewView* preview;
 @property (nonatomic, strong) PFBTabsGroup* shownGroup;
 @property (nonatomic, strong) PFBTabsGroup* hiddenGroup;
 @property (nonatomic, strong) NSArray<PFBTabChip*>* chips;
@@ -196,7 +197,7 @@ static const CGFloat kCardPadding = 12.0;
     self.preview = [self.page makePreview];
     [self.previewCard addSubview:self.preview];
     [self.scroll addSubview:self.previewCard];
-    __weak UIView<PFBTabsPreview>* preview = self.preview;
+    __weak PFBPreviewView* preview = self.preview;
     [PFBModernSettingsSessionCardCell fetchAvatarFromURL:self.account ? PFBAccountAvatarURL(self.account) : nil
                                               completion:^(UIImage* photo) {
                                                 [preview showReaderPhoto:photo];
@@ -306,6 +307,7 @@ static const CGFloat kCardPadding = 12.0;
                      animations:^{
                        [self refreshStates];
                        [self layoutPage];
+                       [self.preview layoutIfNeeded];
                      }
                      completion:nil];
 }

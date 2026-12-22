@@ -511,9 +511,8 @@
 "HOME_TABS_SECTION_SHOWN" = "في الرئيسية";
 "HOME_TABS_KEEP_ONE" = "يبقى «لك» أو «متابَعة» دائمًا";
 "HOME_TABS_PINNED_NAME" = "القوائم والمجتمعات";
-"HOME_TABS_SAMPLE_FOR_YOU" = "تغريدات مختارة لك، من الحسابات التي تتابعها وغيرها.";
+"HOME_TABS_SAMPLE_FOR_YOU" = "تغريدات مختارة لك.";
 "HOME_TABS_SAMPLE_FOLLOWING" = "تغريدات من الحسابات التي تتابعها.";
-"HOME_TABS_SAMPLE_SECOND" = "صباح الخير!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "تُستبعد من خطك الزمني التغريدات التي تطابق أي شيء في هذه القائمة.";

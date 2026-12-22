@@ -511,9 +511,8 @@
 "HOME_TABS_SECTION_SHOWN" = "Anasayfa’da";
 "HOME_TABS_KEEP_ONE" = "Sana özel ya da Takip ediliyor hep kalır";
 "HOME_TABS_PINNED_NAME" = "Listeler ve Topluluklar";
-"HOME_TABS_SAMPLE_FOR_YOU" = "Takip ettiğin ve diğer hesaplardan senin için seçilen Tweetler.";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Senin için seçilen Tweetler.";
 "HOME_TABS_SAMPLE_FOLLOWING" = "Takip ettiğin hesapların Tweetleri.";
-"HOME_TABS_SAMPLE_SECOND" = "Günaydın!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Bu listedeki herhangi bir şeyle eşleşen Tweetler zaman akışından filtrelenir.";

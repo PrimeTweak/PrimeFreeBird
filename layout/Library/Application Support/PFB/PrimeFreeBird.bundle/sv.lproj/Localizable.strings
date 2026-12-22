@@ -511,9 +511,8 @@
 "HOME_TABS_SECTION_SHOWN" = "På Hem";
 "HOME_TABS_KEEP_ONE" = "För dig eller Följer finns alltid kvar";
 "HOME_TABS_PINNED_NAME" = "Listor och grupper";
-"HOME_TABS_SAMPLE_FOR_YOU" = "Tweets utvalda för dig, från konton du följer och andra.";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Tweets utvalda för dig.";
 "HOME_TABS_SAMPLE_FOLLOWING" = "Tweets från konton du följer.";
-"HOME_TABS_SAMPLE_SECOND" = "God morgon!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Tweets som matchar något i listan filtreras bort från din tidslinje.";

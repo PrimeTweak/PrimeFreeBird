@@ -511,9 +511,8 @@
 "HOME_TABS_SECTION_SHOWN" = "ホームに表示";
 "HOME_TABS_KEEP_ONE" = "「おすすめ」か「フォロー中」は必ず残ります";
 "HOME_TABS_PINNED_NAME" = "リストとコミュニティ";
-"HOME_TABS_SAMPLE_FOR_YOU" = "フォロー中のアカウントやその他から、あなたに合わせて選ばれたツイート。";
+"HOME_TABS_SAMPLE_FOR_YOU" = "あなたに合わせて選ばれたツイート。";
 "HOME_TABS_SAMPLE_FOLLOWING" = "フォロー中のアカウントのツイート。";
-"HOME_TABS_SAMPLE_SECOND" = "おはようございます！";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "このリストのいずれかに一致するツイートはタイムラインから除外されます。";

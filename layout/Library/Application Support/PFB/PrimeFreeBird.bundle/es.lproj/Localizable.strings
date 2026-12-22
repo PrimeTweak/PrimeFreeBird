@@ -511,9 +511,8 @@
 "HOME_TABS_SECTION_SHOWN" = "En Inicio";
 "HOME_TABS_KEEP_ONE" = "Para ti o Siguiendo siempre se queda";
 "HOME_TABS_PINNED_NAME" = "Listas y Comunidades";
-"HOME_TABS_SAMPLE_FOR_YOU" = "Tweets elegidos para ti, de las cuentas que sigues y de otras.";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Tweets elegidos para ti.";
 "HOME_TABS_SAMPLE_FOLLOWING" = "Tweets de las cuentas que sigues.";
-"HOME_TABS_SAMPLE_SECOND" = "¡Buenos días!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Los Tweets que coinciden con algo de esta lista se filtran de tu cronología.";

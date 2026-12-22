@@ -511,9 +511,8 @@
 "HOME_TABS_SECTION_SHOWN" = "На «Главной»";
 "HOME_TABS_KEEP_ONE" = "«Для вас» или «Вы читаете» всегда остаётся";
 "HOME_TABS_PINNED_NAME" = "Списки и сообщества";
-"HOME_TABS_SAMPLE_FOR_YOU" = "Твиты, подобранные для вас: из ваших подписок и не только.";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Твиты, подобранные для вас.";
 "HOME_TABS_SAMPLE_FOLLOWING" = "Твиты из ваших подписок.";
-"HOME_TABS_SAMPLE_SECOND" = "Доброе утро!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Твиты, совпадающие с чем-либо из этого списка, отфильтровываются из ленты.";

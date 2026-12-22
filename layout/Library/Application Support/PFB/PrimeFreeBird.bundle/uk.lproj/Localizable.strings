@@ -511,9 +511,8 @@
 "HOME_TABS_SECTION_SHOWN" = "На «Головній»";
 "HOME_TABS_KEEP_ONE" = "«Для вас» або «Підписки» завжди лишається";
 "HOME_TABS_PINNED_NAME" = "Списки та спільноти";
-"HOME_TABS_SAMPLE_FOR_YOU" = "Твіти, дібрані для вас: із ваших підписок і не тільки.";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Твіти, дібрані для вас.";
 "HOME_TABS_SAMPLE_FOLLOWING" = "Твіти з ваших підписок.";
-"HOME_TABS_SAMPLE_SECOND" = "Доброго ранку!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Твіти, що збігаються з будь-чим із цього списку, відфільтровуються зі стрічки.";

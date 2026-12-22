@@ -4,8 +4,7 @@
 #import "Features/Timelines/PFBHomeTabsViewController.h"
 #import "Common/PFBBundle.h"
 #import "Common/PFBSettings.h"
-#import "Features/Appearance/ThemeColor/PFBAccentPreviewView.h"
-#import "Support/Helpers.h"
+#import "Features/Timelines/PFBHomePreviewView.h"
 #import "Support/HookHelpers.h"
 
 static NSString* const kPFBForYouKey = @"hide_for_you";
@@ -27,34 +26,25 @@ static NSString* const kPFBPinnedKey = @"hide_custom_timelines";
                                                                                      : @"HOME_TIMELINE_LATEST_TITLE"];
 }
 
-- (UIView<PFBTabsPreview>*)makePreview {
-    PFBAccentPreviewView* preview = [[PFBAccentPreviewView alloc] init];
-    preview.keepsHeight = YES;
+- (PFBPreviewView*)makePreview {
+    PFBHomePreviewView* preview = [[PFBHomePreviewView alloc] init];
+    preview.showsFilters = YES;
     return preview;
 }
 
+// Snooze Topics shows as on Home: on For you, without the row.
 - (void)showKept:(NSArray<NSString*>*)keys {
-    PFBBundle* bundle = [PFBBundle sharedBundle];
     BOOL row = keys.count > 1;
     BOOL forYou = [keys containsObject:kPFBForYouKey];
     NSMutableArray<NSString*>* names = [NSMutableArray array];
     for (NSString* key in row ? keys : @[]) {
         [names addObject:[self nameForKey:key]];
     }
-    NSMutableArray<NSString*>* tweets = [NSMutableArray
-        arrayWithObject:[bundle localizedStringForKey:forYou ? @"HOME_TABS_SAMPLE_FOR_YOU" : @"HOME_TABS_SAMPLE_FOLLOWING"]];
-    if (!row) {
-        [tweets addObject:[bundle localizedStringForKey:@"HOME_TABS_SAMPLE_SECOND"]];
-    }
-    // Home's own buttons: Filters, then Snooze Topics on For you without the row.
-    NSArray<NSString*>* buttons = forYou && !row ? @[ @"filter_bars", @"clock" ] : @[ @"filter_bars" ];
-    PFBAccentPreviewView* preview = (PFBAccentPreviewView*)self.preview;
-    [preview showTabs:names tweets:tweets buttons:buttons];
-    [preview applyAccent:PFBBrandAccentColor() tintsSelectedTab:PFBThemedTabBarWanted() tintsLogo:PFBTintedLogoWanted()];
-    // On screen, the sample moves with the chips.
-    if (preview.window) {
-        [preview layoutIfNeeded];
-    }
+    PFBHomePreviewView* preview = (PFBHomePreviewView*)self.preview;
+    preview.tweet = [[PFBBundle sharedBundle]
+        localizedStringForKey:forYou ? @"HOME_TABS_SAMPLE_FOR_YOU" : @"HOME_TABS_SAMPLE_FOLLOWING"];
+    preview.showsSnooze = forYou && !row;
+    [preview showTabs:names];
 }
 
 // With both stored, Following is the one Home keeps (HideForYou.x).

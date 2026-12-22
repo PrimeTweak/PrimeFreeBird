@@ -511,9 +511,8 @@
 "HOME_TABS_SECTION_SHOWN" = "In Home";
 "HOME_TABS_KEEP_ONE" = "For you or Following always stays";
 "HOME_TABS_PINNED_NAME" = "Lists and Communities";
-"HOME_TABS_SAMPLE_FOR_YOU" = "Tweets picked for you, from the accounts you follow and beyond.";
+"HOME_TABS_SAMPLE_FOR_YOU" = "Tweets picked for you.";
 "HOME_TABS_SAMPLE_FOLLOWING" = "Tweets from the accounts you follow.";
-"HOME_TABS_SAMPLE_SECOND" = "Good morning!";
 
 /* ===== MUTED WORDS ===== */
 "MUTED_WORDS_SUBTITLE" = "Tweets that match anything in this list are filtered out of your timeline.";
