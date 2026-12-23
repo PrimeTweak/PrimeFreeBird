@@ -52,6 +52,9 @@
 "APPEARANCE_GROUP_STYLE" = "النمط";
 "INTERFACE_STYLE_TITLE" = "النمط المرئي";
 "INTERFACE_STYLE_SUBTITLE" = "اختر بين المظهر القياسي وتصميم Liquid Glass.";
+"TWEET_ZOOM_TITLE" = "تكبير التغريدة";
+"TWEET_ZOOM_DETAIL" = "تكبير التغريدة عند فتحها.";
+"TWEET_ZOOM_DETAIL_HELD" = "يتطلب Liquid Glass.";
 "GLASS_TOASTS_TITLE" = "إشعارات زجاجية";
 "GLASS_TOASTS_DETAIL" = "منح إشعارات تويتر مظهر الشريط السفلي.";
 "HIDE_SCROLL_EDGE_BLUR_TITLE" = "شريط علوي ناعم";
@@ -208,8 +211,8 @@
 "TWEET_TO_IMAGE_DETAIL" = "تصدير التغريدة كصورة بالضغط المطوّل على زر المشاركة.";
 "DISABLE_VIDEO_CAPTIONS_TITLE" = "إخفاء الترجمات";
 "DISABLE_VIDEO_CAPTIONS_DETAIL" = "إزالة الترجمات التلقائية من الفيديوهات.";
-"AUTO_HIGHEST_LOAD_TITLE" = "صور بالدقة الكاملة";
-"AUTO_HIGHEST_LOAD_DETAIL" = "عرض الصور بأعلى دقة.";
+"AUTO_HIGHEST_LOAD_TITLE" = "وسائط بالدقة الكاملة";
+"AUTO_HIGHEST_LOAD_DETAIL" = "عرض الصور بأعلى دقة، وفيديوهات ملء الشاشة بدقة تصل إلى 1080p.";
 "ENABLE_IMAGE_PRELOADING_TITLE" = "تحميل الوسائط مسبقًا";
 "ENABLE_IMAGE_PRELOADING_DETAIL" = "تحميل الصور والفيديوهات مسبقًا لتمرير أكثر سلاسة.";
 "FORCE_TWEET_FULL_FRAME_TITLE" = "صور غير مقصوصة";
@@ -810,6 +813,7 @@
 "LAUNCH_SCREEN_TITLE" = "شاشة البدء الكلاسيكية";
 "EXPAND_TCO_LINKS_TITLE" = "روابط كاملة";
 "REMOVE_RELATED_TWEETS_TITLE" = "إخفاء التغريدات ذات الصلة";
+"COMPLETE_RETWEETS_TITLE" = "إعادات تغريد كاملة";
 "KEEP_READING_POSITION_TITLE" = "الاحتفاظ بمكانك عند إعادة التحميل";
 "CLASSIC_TWEET_DETAIL_TITLE" = "صفحة التغريدة الكلاسيكية";
 "WEB_LOGIN_TITLE" = "تسجيل الدخول عبر الويب";

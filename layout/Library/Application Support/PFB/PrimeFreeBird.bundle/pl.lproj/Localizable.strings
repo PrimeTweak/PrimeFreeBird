@@ -52,6 +52,9 @@
 "APPEARANCE_GROUP_STYLE" = "Styl";
 "INTERFACE_STYLE_TITLE" = "Styl wizualny";
 "INTERFACE_STYLE_SUBTITLE" = "Wybierz wygląd Standardowy lub projekt Liquid Glass.";
+"TWEET_ZOOM_TITLE" = "Powiększanie Tweeta";
+"TWEET_ZOOM_DETAIL" = "Powiększ Tweeta przy otwieraniu.";
+"TWEET_ZOOM_DETAIL_HELD" = "Wymaga Liquid Glass.";
 "GLASS_TOASTS_TITLE" = "Szklane powiadomienia";
 "GLASS_TOASTS_DETAIL" = "Nadaj powiadomieniom Twittera wygląd dolnego paska.";
 "HIDE_SCROLL_EDGE_BLUR_TITLE" = "Miękki górny pasek";
@@ -208,8 +211,8 @@
 "TWEET_TO_IMAGE_DETAIL" = "Eksportuje Tweeta jako obraz po przytrzymaniu przycisku Udostępnij.";
 "DISABLE_VIDEO_CAPTIONS_TITLE" = "Ukryj napisy";
 "DISABLE_VIDEO_CAPTIONS_DETAIL" = "Usuwa automatyczne napisy z filmów.";
-"AUTO_HIGHEST_LOAD_TITLE" = "Zdjęcia w pełnej rozdzielczości";
-"AUTO_HIGHEST_LOAD_DETAIL" = "Ładuj zdjęcia w najwyższej rozdzielczości.";
+"AUTO_HIGHEST_LOAD_TITLE" = "Multimedia w pełnej rozdzielczości";
+"AUTO_HIGHEST_LOAD_DETAIL" = "Ładuj zdjęcia w najwyższej rozdzielczości, a filmy pełnoekranowe do 1080p.";
 "ENABLE_IMAGE_PRELOADING_TITLE" = "Wczytuj media z wyprzedzeniem";
 "ENABLE_IMAGE_PRELOADING_DETAIL" = "Wczytuje zdjęcia i filmy z wyprzedzeniem dla płynniejszego przewijania.";
 "FORCE_TWEET_FULL_FRAME_TITLE" = "Zdjęcia bez przycinania";
@@ -810,6 +813,7 @@
 "LAUNCH_SCREEN_TITLE" = "Klasyczny ekran startowy";
 "EXPAND_TCO_LINKS_TITLE" = "Pełne linki";
 "REMOVE_RELATED_TWEETS_TITLE" = "Ukryj powiązane Tweety";
+"COMPLETE_RETWEETS_TITLE" = "Pełne Retweety";
 "KEEP_READING_POSITION_TITLE" = "Zachowaj miejsce przy przeładowaniu";
 "CLASSIC_TWEET_DETAIL_TITLE" = "Klasyczna strona Tweeta";
 "WEB_LOGIN_TITLE" = "Logowanie przez sieć";

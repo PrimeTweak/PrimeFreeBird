@@ -127,7 +127,16 @@
 @interface TFNButton : UIButton
 @end
 
+// A Tweet as the server describes it.
+@interface TFNTwitterCanonicalStatus : NSObject
+// The ID of the Tweet a Retweet repeats; 0 for any other Tweet.
+@property (readonly, nonatomic) long long retweetedStatusID;
+@end
+
 @interface TFNTwitterStatus : NSObject
+@property (readonly, nonatomic) TFNTwitterCanonicalStatus* canonicalStatus;
+// The Tweet a Retweet repeats. Twitter takes a Tweet for a Retweet when this is set.
+@property (strong, nonatomic) TFNTwitterStatus* retweetedStatus;
 @property (readonly, nonatomic) _Bool isPromoted;
 @property (readonly, nonatomic) TFSTwitterEntitySet* entities;
 @property (readonly, copy, nonatomic) NSString* fromUserName;
@@ -136,7 +145,18 @@
 @property (readonly, nonatomic) long long retweetCount;
 @end
 
+// A pair of values Twitter returns as one.
+@interface TFSTuple : NSObject
+@property (readonly, nonatomic) id first;
+@property (readonly, nonatomic) id second;
+@end
+
 @interface TFNTwitterAccountModel : NSObject
+// Reads Tweets from the phone, without the Tweets they refer to. The answer pairs them with the
+// open reads, which Twitter closes at the end.
+- (void)_lookupLegacyStatusesForIDs:(NSArray<NSNumber*>*)ids
+                         enforceQoS:(BOOL)enforceQoS
+                         completion:(void (^)(TFSTuple* found))completion;
 // The block runs before the call returns when the status is cached, else later on the
 // main queue; the status may be nil.
 - (void)lookUpStatusForID:(long long)statusID completionBlock:(void (^)(TFNTwitterStatus* status))block;

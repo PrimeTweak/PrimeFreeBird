@@ -1,5 +1,5 @@
 // Hides ads, timeline message cards, trending videos and Videos for you in timelines and the
-// video feed.
+// video feed, and stops Twitter's App Store rating request.
 
 #import "Support/HookHelpers.h"
 #import "Common/PFBCompatibility.h"
@@ -474,6 +474,23 @@ static NSData* PageWithoutVideosForYou(NSData* data, NSString* operation) {
         return %orig;
     }
     return %orig(request, response, source, page, temporarySavedFile);
+}
+
+%end
+
+// MARK: - App Store rating request
+
+%hook T1AppEventHandler
+
+// After a like or a Tweet, Twitter checks here whether to ask for a rating.
+- (void)_t1_promptUserToRateAppConditionally {
+    PFBCompatReach(PFBCompatPath_rating_request);
+    if ([PFBSettings boolForKey:@"hide_timeline_prompts"]) {
+        PFBCOMPAT_ACTION(PFBCompat_hide_timeline_prompts, @"App Store rating request stopped");
+        return;
+    }
+    PFBCOMPAT_OBSERVE(PFBCompat_hide_timeline_prompts, @"App Store rating check found");
+    %orig;
 }
 
 %end

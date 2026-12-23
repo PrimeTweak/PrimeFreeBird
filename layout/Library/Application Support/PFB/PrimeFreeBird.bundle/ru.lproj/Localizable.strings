@@ -52,6 +52,9 @@
 "APPEARANCE_GROUP_STYLE" = "Стиль";
 "INTERFACE_STYLE_TITLE" = "Визуальный стиль";
 "INTERFACE_STYLE_SUBTITLE" = "Выберите стандартный вид или дизайн Liquid Glass.";
+"TWEET_ZOOM_TITLE" = "Увеличение твита";
+"TWEET_ZOOM_DETAIL" = "Увеличивать твит при открытии.";
+"TWEET_ZOOM_DETAIL_HELD" = "Нужен Liquid Glass.";
 "GLASS_TOASTS_TITLE" = "Стеклянные уведомления";
 "GLASS_TOASTS_DETAIL" = "Придать уведомлениям Twitter вид нижней панели.";
 "HIDE_SCROLL_EDGE_BLUR_TITLE" = "Мягкая верхняя панель";
@@ -208,8 +211,8 @@
 "TWEET_TO_IMAGE_DETAIL" = "Экспортирует твит как изображение по долгому нажатию на «Поделиться».";
 "DISABLE_VIDEO_CAPTIONS_TITLE" = "Скрыть субтитры";
 "DISABLE_VIDEO_CAPTIONS_DETAIL" = "Убирает автоматические субтитры с видео.";
-"AUTO_HIGHEST_LOAD_TITLE" = "Фото в полном разрешении";
-"AUTO_HIGHEST_LOAD_DETAIL" = "Показывать фото в максимальном разрешении.";
+"AUTO_HIGHEST_LOAD_TITLE" = "Медиа в полном разрешении";
+"AUTO_HIGHEST_LOAD_DETAIL" = "Показывать фото в максимальном разрешении, а полноэкранные видео — до 1080p.";
 "ENABLE_IMAGE_PRELOADING_TITLE" = "Предзагрузка медиа";
 "ENABLE_IMAGE_PRELOADING_DETAIL" = "Заранее загружает фото и видео для более плавной прокрутки.";
 "FORCE_TWEET_FULL_FRAME_TITLE" = "Фото без обрезки";
@@ -810,6 +813,7 @@
 "LAUNCH_SCREEN_TITLE" = "Классический экран запуска";
 "EXPAND_TCO_LINKS_TITLE" = "Полные ссылки";
 "REMOVE_RELATED_TWEETS_TITLE" = "Скрыть похожие твиты";
+"COMPLETE_RETWEETS_TITLE" = "Полные ретвиты";
 "KEEP_READING_POSITION_TITLE" = "Сохранять место при перезагрузке";
 "CLASSIC_TWEET_DETAIL_TITLE" = "Классическая страница твита";
 "WEB_LOGIN_TITLE" = "Веб-вход";

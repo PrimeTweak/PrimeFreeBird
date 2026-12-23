@@ -52,6 +52,9 @@
 "APPEARANCE_GROUP_STYLE" = "Stil";
 "INTERFACE_STYLE_TITLE" = "Visuell stil";
 "INTERFACE_STYLE_SUBTITLE" = "Välj mellan Standard-utseendet och Liquid Glass-designen.";
+"TWEET_ZOOM_TITLE" = "Tweet-zoom";
+"TWEET_ZOOM_DETAIL" = "Zooma in på en Tweet när du öppnar den.";
+"TWEET_ZOOM_DETAIL_HELD" = "Kräver Liquid Glass.";
 "GLASS_TOASTS_TITLE" = "Glasnotiser";
 "GLASS_TOASTS_DETAIL" = "Ge Twitters notiser samma utseende som nedre fältet.";
 "HIDE_SCROLL_EDGE_BLUR_TITLE" = "Mjuk toppfält";
@@ -208,8 +211,8 @@
 "TWEET_TO_IMAGE_DETAIL" = "Exportera en Tweet som bild genom att trycka länge på Dela.";
 "DISABLE_VIDEO_CAPTIONS_TITLE" = "Dölj undertexter";
 "DISABLE_VIDEO_CAPTIONS_DETAIL" = "Ta bort de automatiska undertexterna på videor.";
-"AUTO_HIGHEST_LOAD_TITLE" = "Foton i full upplösning";
-"AUTO_HIGHEST_LOAD_DETAIL" = "Läs in foton i högsta upplösning.";
+"AUTO_HIGHEST_LOAD_TITLE" = "Medier i full upplösning";
+"AUTO_HIGHEST_LOAD_DETAIL" = "Läs in foton i högsta upplösning och helskärmsvideor i upp till 1080p.";
 "ENABLE_IMAGE_PRELOADING_TITLE" = "Förladda media";
 "ENABLE_IMAGE_PRELOADING_DETAIL" = "Läs in foton och videor i förväg för mjukare scrollning.";
 "FORCE_TWEET_FULL_FRAME_TITLE" = "Obeskurna foton";
@@ -810,6 +813,7 @@
 "LAUNCH_SCREEN_TITLE" = "Klassisk startskärm";
 "EXPAND_TCO_LINKS_TITLE" = "Fullständiga länkar";
 "REMOVE_RELATED_TWEETS_TITLE" = "Dölj relaterade Tweets";
+"COMPLETE_RETWEETS_TITLE" = "Fullständiga Retweets";
 "KEEP_READING_POSITION_TITLE" = "Behåll din plats vid omladdning";
 "CLASSIC_TWEET_DETAIL_TITLE" = "Klassisk Tweet-sida";
 "WEB_LOGIN_TITLE" = "Webbinloggning";

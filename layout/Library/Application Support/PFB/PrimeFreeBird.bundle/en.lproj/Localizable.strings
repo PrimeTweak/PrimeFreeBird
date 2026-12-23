@@ -52,6 +52,9 @@
 "APPEARANCE_GROUP_STYLE" = "Style";
 "INTERFACE_STYLE_TITLE" = "Visual style";
 "INTERFACE_STYLE_SUBTITLE" = "Choose between the Standard look and the Liquid Glass design.";
+"TWEET_ZOOM_TITLE" = "Tweet zoom";
+"TWEET_ZOOM_DETAIL" = "Zoom into a Tweet when you open it.";
+"TWEET_ZOOM_DETAIL_HELD" = "Needs Liquid Glass.";
 "GLASS_TOASTS_TITLE" = "Glass toasts";
 "GLASS_TOASTS_DETAIL" = "Give Twitter’s toasts the bottom bar’s look.";
 "HIDE_SCROLL_EDGE_BLUR_TITLE" = "Soft top bar";
@@ -208,8 +211,8 @@
 "TWEET_TO_IMAGE_DETAIL" = "Export a Tweet as an image with a long press on Share.";
 "DISABLE_VIDEO_CAPTIONS_TITLE" = "Hide captions";
 "DISABLE_VIDEO_CAPTIONS_DETAIL" = "Remove the automatic captions shown on videos.";
-"AUTO_HIGHEST_LOAD_TITLE" = "Full-resolution photos";
-"AUTO_HIGHEST_LOAD_DETAIL" = "Load photos at the highest resolution.";
+"AUTO_HIGHEST_LOAD_TITLE" = "Full-resolution media";
+"AUTO_HIGHEST_LOAD_DETAIL" = "Load photos at the highest resolution, and full-screen videos up to 1080p.";
 "ENABLE_IMAGE_PRELOADING_TITLE" = "Preload media";
 "ENABLE_IMAGE_PRELOADING_DETAIL" = "Load photos and videos ahead of time for smoother scrolling.";
 "FORCE_TWEET_FULL_FRAME_TITLE" = "Uncropped photos";
@@ -810,6 +813,7 @@
 "LAUNCH_SCREEN_TITLE" = "Classic launch screen";
 "EXPAND_TCO_LINKS_TITLE" = "Full links";
 "REMOVE_RELATED_TWEETS_TITLE" = "Hide related Tweets";
+"COMPLETE_RETWEETS_TITLE" = "Complete Retweets";
 "KEEP_READING_POSITION_TITLE" = "Keep your place on reload";
 "CLASSIC_TWEET_DETAIL_TITLE" = "Classic Tweet page";
 "WEB_LOGIN_TITLE" = "Web login";

@@ -52,6 +52,9 @@
 "APPEARANCE_GROUP_STYLE" = "样式";
 "INTERFACE_STYLE_TITLE" = "视觉样式";
 "INTERFACE_STYLE_SUBTITLE" = "在标准外观和 Liquid Glass 设计之间选择。";
+"TWEET_ZOOM_TITLE" = "推文缩放";
+"TWEET_ZOOM_DETAIL" = "打开推文时从原处放大。";
+"TWEET_ZOOM_DETAIL_HELD" = "需要 Liquid Glass。";
 "GLASS_TOASTS_TITLE" = "玻璃提示";
 "GLASS_TOASTS_DETAIL" = "让 Twitter 的提示采用底部栏的外观。";
 "HIDE_SCROLL_EDGE_BLUR_TITLE" = "柔和的顶部栏";
@@ -208,8 +211,8 @@
 "TWEET_TO_IMAGE_DETAIL" = "长按“分享”按钮，将推文导出为图片。";
 "DISABLE_VIDEO_CAPTIONS_TITLE" = "隐藏字幕";
 "DISABLE_VIDEO_CAPTIONS_DETAIL" = "移除视频上的自动字幕。";
-"AUTO_HIGHEST_LOAD_TITLE" = "全分辨率图片";
-"AUTO_HIGHEST_LOAD_DETAIL" = "以最高分辨率加载图片。";
+"AUTO_HIGHEST_LOAD_TITLE" = "全分辨率媒体";
+"AUTO_HIGHEST_LOAD_DETAIL" = "以最高分辨率加载图片，全屏视频最高 1080p。";
 "ENABLE_IMAGE_PRELOADING_TITLE" = "预加载媒体";
 "ENABLE_IMAGE_PRELOADING_DETAIL" = "提前加载照片和视频，让滚动更流畅。";
 "FORCE_TWEET_FULL_FRAME_TITLE" = "完整显示照片";
@@ -810,6 +813,7 @@
 "LAUNCH_SCREEN_TITLE" = "经典启动画面";
 "EXPAND_TCO_LINKS_TITLE" = "完整链接";
 "REMOVE_RELATED_TWEETS_TITLE" = "隐藏相关推文";
+"COMPLETE_RETWEETS_TITLE" = "补全转推";
 "KEEP_READING_POSITION_TITLE" = "重新加载时保留阅读位置";
 "CLASSIC_TWEET_DETAIL_TITLE" = "经典推文页面";
 "WEB_LOGIN_TITLE" = "网页登录";

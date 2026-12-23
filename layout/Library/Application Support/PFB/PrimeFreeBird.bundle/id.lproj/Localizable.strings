@@ -52,6 +52,9 @@
 "APPEARANCE_GROUP_STYLE" = "Gaya";
 "INTERFACE_STYLE_TITLE" = "Gaya visual";
 "INTERFACE_STYLE_SUBTITLE" = "Pilih antara tampilan Standar dan desain Liquid Glass.";
+"TWEET_ZOOM_TITLE" = "Zoom Tweet";
+"TWEET_ZOOM_DETAIL" = "Perbesar Tweet saat membukanya.";
+"TWEET_ZOOM_DETAIL_HELD" = "Perlu Liquid Glass.";
 "GLASS_TOASTS_TITLE" = "Toast kaca";
 "GLASS_TOASTS_DETAIL" = "Beri toast Twitter tampilan bilah bawah.";
 "HIDE_SCROLL_EDGE_BLUR_TITLE" = "Bilah atas lembut";
@@ -208,8 +211,8 @@
 "TWEET_TO_IMAGE_DETAIL" = "Ekspor Tweet sebagai gambar dengan menekan lama tombol Bagikan.";
 "DISABLE_VIDEO_CAPTIONS_TITLE" = "Sembunyikan subtitle";
 "DISABLE_VIDEO_CAPTIONS_DETAIL" = "Hapus subtitel otomatis pada video.";
-"AUTO_HIGHEST_LOAD_TITLE" = "Foto resolusi penuh";
-"AUTO_HIGHEST_LOAD_DETAIL" = "Muat foto dalam resolusi tertinggi.";
+"AUTO_HIGHEST_LOAD_TITLE" = "Media resolusi penuh";
+"AUTO_HIGHEST_LOAD_DETAIL" = "Muat foto dalam resolusi tertinggi dan video layar penuh hingga 1080p.";
 "ENABLE_IMAGE_PRELOADING_TITLE" = "Muat media lebih awal";
 "ENABLE_IMAGE_PRELOADING_DETAIL" = "Muat foto dan video lebih dulu agar gulir lebih mulus.";
 "FORCE_TWEET_FULL_FRAME_TITLE" = "Foto tidak dipangkas";
@@ -810,6 +813,7 @@
 "LAUNCH_SCREEN_TITLE" = "Layar pembuka klasik";
 "EXPAND_TCO_LINKS_TITLE" = "Tautan lengkap";
 "REMOVE_RELATED_TWEETS_TITLE" = "Sembunyikan Tweet terkait";
+"COMPLETE_RETWEETS_TITLE" = "Retweet lengkap";
 "KEEP_READING_POSITION_TITLE" = "Tetap di posisi saat memuat ulang";
 "CLASSIC_TWEET_DETAIL_TITLE" = "Halaman Tweet klasik";
 "WEB_LOGIN_TITLE" = "Masuk web";

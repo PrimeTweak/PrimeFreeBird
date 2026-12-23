@@ -52,6 +52,9 @@
 "APPEARANCE_GROUP_STYLE" = "スタイル";
 "INTERFACE_STYLE_TITLE" = "表示スタイル";
 "INTERFACE_STYLE_SUBTITLE" = "標準の見た目とLiquid Glassデザインから選びます。";
+"TWEET_ZOOM_TITLE" = "ツイートのズーム";
+"TWEET_ZOOM_DETAIL" = "ツイートを開くとき、その場から拡大します。";
+"TWEET_ZOOM_DETAIL_HELD" = "Liquid Glassが必要です。";
 "GLASS_TOASTS_TITLE" = "ガラスのトースト";
 "GLASS_TOASTS_DETAIL" = "Twitterのトーストを下部バーと同じ見た目にします。";
 "HIDE_SCROLL_EDGE_BLUR_TITLE" = "やわらかいトップバー";
@@ -208,8 +211,8 @@
 "TWEET_TO_IMAGE_DETAIL" = "ツイートを「共有」の長押しで画像としてエクスポートできます。";
 "DISABLE_VIDEO_CAPTIONS_TITLE" = "字幕を非表示";
 "DISABLE_VIDEO_CAPTIONS_DETAIL" = "動画に表示される自動字幕を取り除きます。";
-"AUTO_HIGHEST_LOAD_TITLE" = "フル解像度の写真";
-"AUTO_HIGHEST_LOAD_DETAIL" = "写真を可能な限り最高の解像度で読み込みます。";
+"AUTO_HIGHEST_LOAD_TITLE" = "フル解像度のメディア";
+"AUTO_HIGHEST_LOAD_DETAIL" = "写真は可能な限り最高の解像度で、全画面動画は最大1080pで読み込みます。";
 "ENABLE_IMAGE_PRELOADING_TITLE" = "メディアを先読み";
 "ENABLE_IMAGE_PRELOADING_DETAIL" = "スクロールが滑らかになるよう、写真と動画を先に読み込みます。";
 "FORCE_TWEET_FULL_FRAME_TITLE" = "写真をトリミングしない";
@@ -810,6 +813,7 @@
 "LAUNCH_SCREEN_TITLE" = "クラシックな起動画面";
 "EXPAND_TCO_LINKS_TITLE" = "完全なリンク";
 "REMOVE_RELATED_TWEETS_TITLE" = "関連ツイートを非表示";
+"COMPLETE_RETWEETS_TITLE" = "リツイートの補完";
 "KEEP_READING_POSITION_TITLE" = "再読み込み時に位置を維持";
 "CLASSIC_TWEET_DETAIL_TITLE" = "クラシックなツイート画面";
 "WEB_LOGIN_TITLE" = "ウェブログイン";

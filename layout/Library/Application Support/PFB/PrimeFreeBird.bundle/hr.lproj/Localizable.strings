@@ -52,6 +52,9 @@
 "APPEARANCE_GROUP_STYLE" = "Stil";
 "INTERFACE_STYLE_TITLE" = "Vizualni stil";
 "INTERFACE_STYLE_SUBTITLE" = "Odaberi između standardnog izgleda i dizajna Liquid Glass.";
+"TWEET_ZOOM_TITLE" = "Zumiranje tweeta";
+"TWEET_ZOOM_DETAIL" = "Zumiraj tweet kad ga otvoriš.";
+"TWEET_ZOOM_DETAIL_HELD" = "Treba Liquid Glass.";
 "GLASS_TOASTS_TITLE" = "Staklene obavijesti";
 "GLASS_TOASTS_DETAIL" = "Daj Twitterovim obavijestima izgled donje trake.";
 "HIDE_SCROLL_EDGE_BLUR_TITLE" = "Meka gornja traka";
@@ -208,8 +211,8 @@
 "TWEET_TO_IMAGE_DETAIL" = "Izvezi tweet kao sliku dugim pritiskom na „Dijeli“.";
 "DISABLE_VIDEO_CAPTIONS_TITLE" = "Sakrij titlove";
 "DISABLE_VIDEO_CAPTIONS_DETAIL" = "Ukloni automatske titlove na videozapisima.";
-"AUTO_HIGHEST_LOAD_TITLE" = "Fotografije u punoj razlučivosti";
-"AUTO_HIGHEST_LOAD_DETAIL" = "Učitavaj fotografije u najvećoj razlučivosti.";
+"AUTO_HIGHEST_LOAD_TITLE" = "Mediji u punoj razlučivosti";
+"AUTO_HIGHEST_LOAD_DETAIL" = "Učitavaj fotografije u najvećoj razlučivosti, a videozapise na cijelom zaslonu do 1080p.";
 "ENABLE_IMAGE_PRELOADING_TITLE" = "Unaprijed učitaj medije";
 "ENABLE_IMAGE_PRELOADING_DETAIL" = "Unaprijed učitaj fotografije i videozapise za glađe pomicanje.";
 "FORCE_TWEET_FULL_FRAME_TITLE" = "Neobrezane fotografije";
@@ -810,6 +813,7 @@
 "LAUNCH_SCREEN_TITLE" = "Klasični početni zaslon";
 "EXPAND_TCO_LINKS_TITLE" = "Pune poveznice";
 "REMOVE_RELATED_TWEETS_TITLE" = "Sakrij povezane tweetove";
+"COMPLETE_RETWEETS_TITLE" = "Potpuni retweetovi";
 "KEEP_READING_POSITION_TITLE" = "Zadrži mjesto pri ponovnom učitavanju";
 "CLASSIC_TWEET_DETAIL_TITLE" = "Klasična stranica tweeta";
 "WEB_LOGIN_TITLE" = "Web-prijava";

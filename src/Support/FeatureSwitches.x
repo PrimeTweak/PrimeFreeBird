@@ -77,6 +77,7 @@ static BOOL pfbSwitchIsAnswered(NSString* key) {
           @"app_customization_custom_primary_color_enabled",
           @"ios_liquid_glass_redesign_enabled", @"xchat_liquid_glass_convo_header_enabled",
           @"ios_liquid_glass_tab_bar_no_highlights_enabled",
+          @"ios_liquid_glass_post_zoom_enabled",
           @"hometimeline_pinned_tabs_topics_enabled",
           @"hometimeline_pinned_tabs_generic_timelines_enabled",
           @"hometimeline_pinned_tabs_limit",
@@ -104,6 +105,7 @@ static BOOL pfbSwitchIsAnswered(NSString* key) {
           @"grok_ios_edit_photo_post_button_enabled", @"grok_ios_imagine_2_cta_enabled",
           @"grok_ios_imagine_2_render_card_enabled",
           @"grok_ios_author_view_analyze_button_via_backend_enabled",
+          @"ios_ui_inline_actions_grok_replaces_view_count_enabled",
           @"grok_ios_profile_summary_enabled",
           @"post_about_hide_grok_pills_enabled", @"post_about_grok_features_enabled",
           @"xchat_ask_grok_enabled", @"grok_explain_text_selection_ask_grok_enabled",
@@ -120,6 +122,7 @@ static BOOL pfbSwitchIsAnswered(NSString* key) {
           @"ios_ui_multi_media_carousel_avatar_avoidance_enabled",
           @"ios_ui_quote_tweet_multi_media_carousel_enabled",
           @"ios_tav_default_closed_captions_enabled",
+          @"ios_tav_immersive_vod_raised_max_resolution_enabled",
           @"ios_audio_transcription_subtitles_vod_enabled",
           @"xchat_voice_messages_transcription_enabled",
           @"ios_tav_video_prefetch_range", @"ios_tav_video_prefetch_batch_size",
@@ -201,6 +204,17 @@ static NSNumber* FeatureSwitchOverrideValueForKey(NSString* key) {
     // and the accent color with them. It stays off.
     if ([key isEqualToString:@"ios_liquid_glass_tab_bar_no_highlights_enabled"]) {
         PFBCOMPAT_ACTION(PFBCompat_accent_color, @"glass tab highlights kept");
+        return @NO;
+    }
+
+    // A Tweet opened from a tab's first screen grows out of its place in the list rather than
+    // sliding in. Twitter asks at each opening, and only under its Liquid Glass navigation.
+    if ([key isEqualToString:@"ios_liquid_glass_post_zoom_enabled"]) {
+        if ([PFBSettings boolForKey:@"tweet_zoom"]) {
+            PFBCOMPAT_ACTION(PFBCompat_tweet_zoom, @"zoom allowed");
+            return @YES;
+        }
+        PFBCOMPAT_OBSERVE(PFBCompat_tweet_zoom, @"read by Twitter");
         return @NO;
     }
 
@@ -358,6 +372,18 @@ static NSNumber* FeatureSwitchOverrideValueForKey(NSString* key) {
                  @"grok_ios_author_view_analyze_button_via_backend_enabled"]) {
         if ([PFBSettings boolForKey:@"hide_grok_analyze"]) {
             PFBCOMPAT_ACTION(PFBCompat_hide_grok_analyze, @"Grok analyze off");
+            return @NO;
+        }
+        PFBCOMPAT_OBSERVE(PFBCompat_hide_grok_analyze, @"read by Twitter");
+        return nil;
+    }
+
+    // This switch gives Grok's button the view count's place under a Tweet. With the button
+    // hidden, that place would stay empty.
+    if ([key isEqualToString:@"ios_ui_inline_actions_grok_replaces_view_count_enabled"]) {
+        PFBCompatReach(PFBCompatPath_grok_view_count);
+        if ([PFBSettings boolForKey:@"hide_grok_analyze"]) {
+            PFBCOMPAT_ACTION(PFBCompat_hide_grok_analyze, @"view count kept in its place");
             return @NO;
         }
         PFBCOMPAT_OBSERVE(PFBCompat_hide_grok_analyze, @"read by Twitter");
@@ -559,6 +585,18 @@ static NSNumber* FeatureSwitchOverrideValueForKey(NSString* key) {
             return prefetch;
         }
         PFBCOMPAT_OBSERVE(PFBCompat_enable_image_preloading, @"read by Twitter");
+        return nil;
+    }
+
+    // Twitter caps a full-screen video at 1.33 times its size on screen: 720p for a wide video
+    // on an upright phone. This switch raises the cap to 1080p.
+    if ([key isEqualToString:@"ios_tav_immersive_vod_raised_max_resolution_enabled"]) {
+        PFBCompatReach(PFBCompatPath_full_screen_video);
+        if ([PFBSettings boolForKey:@"auto_highest_load"]) {
+            PFBCOMPAT_ACTION(PFBCompat_auto_highest_load, @"full-screen video cap raised");
+            return @YES;
+        }
+        PFBCOMPAT_OBSERVE(PFBCompat_auto_highest_load, @"read by Twitter");
         return nil;
     }
 
@@ -995,7 +1033,7 @@ static BOOL pfbChatStoreKey(NSString* key) {
 
 %end
 
-// MARK: - Full-resolution photos
+// MARK: - Full-resolution media, photo half
 
 // Whether auto_highest_load is on. The Compatibility sheet counts an action when it
 // is, and notes the read when it is not.

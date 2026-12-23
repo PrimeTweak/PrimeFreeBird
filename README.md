@@ -19,6 +19,7 @@
 - **Liquid Glass, enabled** — the stock app opts out of iOS 26's redesign; this switches it back on, or keeps the flat look.
 - **Soft top bar** — content fades under the top bar instead of a solid band with a line.
 - **Bar icons that match** — the settings gear, the search filters and the muted-words icon take the color of Twitter's own bar icons and keep it.
+- **Tweet zoom** — a Tweet you open grows out of its place in the timeline instead of sliding in.
 - **Glass toasts** — Twitter's toasts take the bottom bar's look.
 - **Bottom bar** — labels under the icons, a bar that never shrinks, and a fade under the bar.
 

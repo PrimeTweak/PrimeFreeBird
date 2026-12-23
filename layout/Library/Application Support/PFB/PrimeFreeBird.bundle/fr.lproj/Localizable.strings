@@ -48,6 +48,9 @@
 "APPEARANCE_GROUP_STYLE" = "Style";
 "INTERFACE_STYLE_TITLE" = "Style visuel";
 "INTERFACE_STYLE_SUBTITLE" = "Choisissez entre Standard et Liquid Glass.";
+"TWEET_ZOOM_TITLE" = "Zoom des Tweets";
+"TWEET_ZOOM_DETAIL" = "Zoome sur le Tweet que vous ouvrez.";
+"TWEET_ZOOM_DETAIL_HELD" = "Nécessite Liquid Glass.";
 "GLASS_TOASTS_TITLE" = "Toasts en verre";
 "GLASS_TOASTS_DETAIL" = "Donne aux toasts de Twitter l’apparence de la barre du bas.";
 "HIDE_SCROLL_EDGE_BLUR_TITLE" = "Barre du haut adoucie";
@@ -204,8 +207,8 @@
 "TWEET_TO_IMAGE_DETAIL" = "Exporte un Tweet en image d’un appui long sur Partager.";
 "DISABLE_VIDEO_CAPTIONS_TITLE" = "Masquer les sous-titres";
 "DISABLE_VIDEO_CAPTIONS_DETAIL" = "Retire les sous-titres automatiques affichés sur les vidéos.";
-"AUTO_HIGHEST_LOAD_TITLE" = "Photos en pleine résolution";
-"AUTO_HIGHEST_LOAD_DETAIL" = "Charge les photos en résolution maximale.";
+"AUTO_HIGHEST_LOAD_TITLE" = "Médias en pleine résolution";
+"AUTO_HIGHEST_LOAD_DETAIL" = "Charge les photos en résolution maximale et les vidéos plein écran jusqu’en 1080p.";
 "ENABLE_IMAGE_PRELOADING_TITLE" = "Précharger les médias";
 "ENABLE_IMAGE_PRELOADING_DETAIL" = "Charge les photos et vidéos à l’avance pour un défilement plus fluide.";
 "FORCE_TWEET_FULL_FRAME_TITLE" = "Photos entières";
@@ -806,6 +809,7 @@
 "LAUNCH_SCREEN_TITLE" = "Écran de lancement classique";
 "EXPAND_TCO_LINKS_TITLE" = "Liens complets";
 "REMOVE_RELATED_TWEETS_TITLE" = "Masquer les Tweets similaires";
+"COMPLETE_RETWEETS_TITLE" = "Retweets complets";
 "KEEP_READING_POSITION_TITLE" = "Garder votre place au rechargement";
 "CLASSIC_TWEET_DETAIL_TITLE" = "Page de Tweet classique";
 "WEB_LOGIN_TITLE" = "Connexion web";

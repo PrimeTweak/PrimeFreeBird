@@ -66,6 +66,9 @@ static NSDictionary<NSString*, NSDictionary*>* PFBSettingsPages(void) {
                         @"action": @"showInterfaceStylePicker:",
                         @"type": @"button"
                     },
+                    @{@"key": @"tweet_zoom",
+                      @"default": @YES,
+                      @"disabledUnless": @"enable_liquid_glass"},
                     @{@"key": @"glass_toasts",
                       @"default": @YES},
                     @{@"key": @"hide_scroll_edge_blur",

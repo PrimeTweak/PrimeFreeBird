@@ -52,6 +52,9 @@
 "APPEARANCE_GROUP_STYLE" = "Stil";
 "INTERFACE_STYLE_TITLE" = "Görsel stil";
 "INTERFACE_STYLE_SUBTITLE" = "Standart görünüm ile Liquid Glass tasarımı arasında seç.";
+"TWEET_ZOOM_TITLE" = "Tweet yakınlaştırma";
+"TWEET_ZOOM_DETAIL" = "Açtığın Tweet’i yakınlaştır.";
+"TWEET_ZOOM_DETAIL_HELD" = "Liquid Glass gerekir.";
 "GLASS_TOASTS_TITLE" = "Cam bildirimler";
 "GLASS_TOASTS_DETAIL" = "Twitter bildirimlerine alt çubuğun görünümünü ver.";
 "HIDE_SCROLL_EDGE_BLUR_TITLE" = "Yumuşak üst çubuk";
@@ -208,8 +211,8 @@
 "TWEET_TO_IMAGE_DETAIL" = "Paylaş’a uzun basarak bir Tweeti görsel olarak dışa aktar.";
 "DISABLE_VIDEO_CAPTIONS_TITLE" = "Altyazıları gizle";
 "DISABLE_VIDEO_CAPTIONS_DETAIL" = "Videolardaki otomatik altyazıları kaldır.";
-"AUTO_HIGHEST_LOAD_TITLE" = "Tam çözünürlüklü fotoğraflar";
-"AUTO_HIGHEST_LOAD_DETAIL" = "Fotoğrafları en yüksek çözünürlükte görüntüle.";
+"AUTO_HIGHEST_LOAD_TITLE" = "Tam çözünürlüklü medya";
+"AUTO_HIGHEST_LOAD_DETAIL" = "Fotoğrafları en yüksek çözünürlükte, tam ekran videoları 1080p’ye kadar görüntüle.";
 "ENABLE_IMAGE_PRELOADING_TITLE" = "Medyayı önceden yükle";
 "ENABLE_IMAGE_PRELOADING_DETAIL" = "Daha akıcı kaydırma için fotoğraf ve videoları önceden yükle.";
 "FORCE_TWEET_FULL_FRAME_TITLE" = "Kırpılmamış fotoğraflar";
@@ -810,6 +813,7 @@
 "LAUNCH_SCREEN_TITLE" = "Klasik açılış ekranı";
 "EXPAND_TCO_LINKS_TITLE" = "Tam bağlantılar";
 "REMOVE_RELATED_TWEETS_TITLE" = "İlgili Tweetleri gizle";
+"COMPLETE_RETWEETS_TITLE" = "Tam Retweetler";
 "KEEP_READING_POSITION_TITLE" = "Yeniden yüklemede yerini koru";
 "CLASSIC_TWEET_DETAIL_TITLE" = "Klasik Tweet sayfası";
 "WEB_LOGIN_TITLE" = "Web girişi";

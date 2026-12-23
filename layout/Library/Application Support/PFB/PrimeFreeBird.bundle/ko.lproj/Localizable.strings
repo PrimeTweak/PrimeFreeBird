@@ -52,6 +52,9 @@
 "APPEARANCE_GROUP_STYLE" = "스타일";
 "INTERFACE_STYLE_TITLE" = "화면 스타일";
 "INTERFACE_STYLE_SUBTITLE" = "표준 모양과 Liquid Glass 디자인 중에서 선택합니다.";
+"TWEET_ZOOM_TITLE" = "트윗 확대";
+"TWEET_ZOOM_DETAIL" = "트윗을 열 때 제자리에서 확대합니다.";
+"TWEET_ZOOM_DETAIL_HELD" = "Liquid Glass가 필요합니다.";
 "GLASS_TOASTS_TITLE" = "유리 토스트";
 "GLASS_TOASTS_DETAIL" = "Twitter 토스트를 하단 바와 같은 모습으로 표시합니다.";
 "HIDE_SCROLL_EDGE_BLUR_TITLE" = "부드러운 상단 바";
@@ -208,8 +211,8 @@
 "TWEET_TO_IMAGE_DETAIL" = "공유 버튼을 길게 눌러 트윗을 사진으로 내보냅니다.";
 "DISABLE_VIDEO_CAPTIONS_TITLE" = "자막 제거";
 "DISABLE_VIDEO_CAPTIONS_DETAIL" = "동영상에 표시되는 자동 자막을 제거합니다.";
-"AUTO_HIGHEST_LOAD_TITLE" = "최대 해상도 사진";
-"AUTO_HIGHEST_LOAD_DETAIL" = "가능한 최대 해상도로 사진을 로드합니다.";
+"AUTO_HIGHEST_LOAD_TITLE" = "최대 해상도 미디어";
+"AUTO_HIGHEST_LOAD_DETAIL" = "사진은 가능한 최대 해상도로, 전체 화면 동영상은 최대 1080p로 로드합니다.";
 "ENABLE_IMAGE_PRELOADING_TITLE" = "미디어 미리 불러오기";
 "ENABLE_IMAGE_PRELOADING_DETAIL" = "스크롤이 매끄럽도록 사진과 동영상을 미리 불러옵니다.";
 "FORCE_TWEET_FULL_FRAME_TITLE" = "사진을 자르지 않고 표시";
@@ -810,6 +813,7 @@
 "LAUNCH_SCREEN_TITLE" = "클래식 시작 화면";
 "EXPAND_TCO_LINKS_TITLE" = "전체 링크";
 "REMOVE_RELATED_TWEETS_TITLE" = "관련 트윗 숨기기";
+"COMPLETE_RETWEETS_TITLE" = "리트윗 보완";
 "KEEP_READING_POSITION_TITLE" = "새로고침 시 위치 유지";
 "CLASSIC_TWEET_DETAIL_TITLE" = "클래식 트윗 화면";
 "WEB_LOGIN_TITLE" = "웹 로그인";
