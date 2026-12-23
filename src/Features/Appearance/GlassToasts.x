@@ -1,6 +1,6 @@
 // Glass toasts. On Twitter's own glass (12.44, Liquid Glass) the toast stays Twitter's: a layer of the
-// background color under its words, the words in the tab bar's gray, the button on a light gray pill.
-// Otherwise the tweak's capsule at the top, as wide as its words, the button on the right.
+// background color under its words, the words in the tab bar's gray, the button on a light gray pill;
+// the card shown while a Tweet is sent too. Otherwise the tweak's capsule, the button on the right.
 
 #import "Support/HookHelpers.h"
 #import "Support/TFNHeaders.h"
@@ -11,6 +11,9 @@
 
 // The hooked Twitter views, declared for the compiler.
 @interface XDSToastContentView : UIView
+@end
+
+@interface XDSActivityProgressView : UIView
 @end
 
 @interface T1ToastContainerView (PFBGlassToasts)
@@ -299,10 +302,14 @@ static void PFBGlassToastColor(UIView* container, id toast) {
 // How deep the toast's words are looked for: past Twitter's glass and the views that host its content.
 static const NSInteger kPFBGlassToastWordsDepth = 16;
 
-// On the layer, every word and icon in the gray the tab bar gives unselected tabs: the text color
-// at 60 % (measured in the bar). Set only when it differs.
+// The gray the tab bar gives unselected tabs: the text color at 60 % (measured in the bar).
+static UIColor* PFBGlassToastGray(void) {
+    return [[UIColor labelColor] colorWithAlphaComponent:0.6];
+}
+
+// On the layer, every word and icon in that gray. Set only when it differs.
 static void PFBGlassToastGrayText(UIView* container) {
-    UIColor* gray = [[UIColor labelColor] colorWithAlphaComponent:0.6];
+    UIColor* gray = PFBGlassToastGray();
     PFBWalkAllSubviews(container, kPFBGlassToastWordsDepth, ^(UIView* view) {
       if ([view isKindOfClass:[UIButton class]]) {
           UIButton* button = (UIButton*)view;
@@ -359,16 +366,17 @@ static UIButton* PFBGlassToastButton(UIView* container) {
           button = part;
       }
     });
+    if (button) {
+        PFBCompatReach(PFBCompatPath_glass_toast_button);
+    }
     return button;
 }
 
 // The button on its light gray pill; off, Twitter's own color comes back.
-static void PFBGlassToastButtonPill(UIView* container, BOOL light) {
-    UIButton* button = PFBGlassToastButton(container);
+static void PFBGlassToastButtonPill(UIButton* button, BOOL light) {
     if (!button) {
         return;
     }
-    PFBCompatReach(PFBCompatPath_glass_toast_button);
     id twitterColor = objc_getAssociatedObject(button, kPFBGlassToastButtonColorKey);
     if (!light) {
         if (twitterColor) {
@@ -387,10 +395,9 @@ static void PFBGlassToastButtonPill(UIView* container, BOOL light) {
     }
 }
 
-// The view inside Twitter's glass that clips the toast's content to the glass's shape (measured: 16 pt
-// corners). nil while the content is not in the glass yet; noted when it is but nothing clips it.
-static UIView* PFBGlassToastHost(UIView* glass) {
-    Class contentClass = NSClassFromString(@"XDSToastContentView");
+// The view inside Twitter's glass that clips the content to the glass's shape (measured: 16 pt corners).
+// nil while the content is not in the glass yet; noted when it is but nothing clips it.
+static UIView* PFBGlassToastHost(UIView* glass, Class contentClass) {
     __block UIView* content = nil;
     PFBWalkAllSubviews(glass, kPFBGlassToastWordsDepth, ^(UIView* view) {
       if (!content && !view.hidden && contentClass && [view isKindOfClass:contentClass]) {
@@ -408,19 +415,17 @@ static UIView* PFBGlassToastHost(UIView* glass) {
     return nil;
 }
 
-// The layer first in the host, so the words and the button stay above it; off, it goes.
-static void PFBGlassToastLayer(UIView* glass, BOOL on) {
-    UIView* backing = objc_getAssociatedObject(glass, kPFBGlassToastLayerKey);
-    if (!on) {
-        [backing removeFromSuperview];
-        objc_setAssociatedObject(glass, kPFBGlassToastLayerKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-        return;
-    }
-    UIView* host = PFBGlassToastHost(glass);
+static void PFBGlassToastRemoveLayer(UIView* glass) {
+    [objc_getAssociatedObject(glass, kPFBGlassToastLayerKey) removeFromSuperview];
+    objc_setAssociatedObject(glass, kPFBGlassToastLayerKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+}
+
+// The layer first in the host, so the words and the button stay above it.
+static void PFBGlassToastLayer(UIView* glass, UIView* host) {
     if (!host) {
         return;
     }
-    PFBCompatReach(PFBCompatPath_glass_toast_layer);
+    UIView* backing = objc_getAssociatedObject(glass, kPFBGlassToastLayerKey);
     if (!backing) {
         backing = [[UIView alloc] init];
         backing.userInteractionEnabled = NO;
@@ -512,8 +517,8 @@ static void PFBGlassToastDress(UIView* container, BOOL styled) {
         }
         if (twitterGlass) {
             objc_setAssociatedObject(twitterGlass, kPFBGlassToastTintedKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-            PFBGlassToastLayer(twitterGlass, NO);
-            PFBGlassToastButtonPill(container, NO);
+            PFBGlassToastRemoveLayer(twitterGlass);
+            PFBGlassToastButtonPill(PFBGlassToastButton(container), NO);
         }
         PFBCOMPAT_OBSERVE(PFBCompat_glass_toasts, @"Twitter's toast found");
         return;
@@ -529,10 +534,14 @@ static void PFBGlassToastDress(UIView* container, BOOL styled) {
             PFBCOMPAT_OBSERVE(PFBCompat_glass_toasts, @"Twitter's toast without its glass");
             return;
         }
+        UIView* host = PFBGlassToastHost(twitterGlass, NSClassFromString(@"XDSToastContentView"));
+        if (host) {
+            PFBCompatReach(PFBCompatPath_glass_toast_layer);
+        }
         PFBGlassToastTint(twitterGlass, styled);
-        PFBGlassToastLayer(twitterGlass, YES);
+        PFBGlassToastLayer(twitterGlass, host);
         PFBGlassToastGrayText(container);
-        PFBGlassToastButtonPill(container, YES);
+        PFBGlassToastButtonPill(PFBGlassToastButton(container), YES);
         PFBCOMPAT_ACTION(PFBCompat_glass_toasts, @"Twitter's toast on a background-color layer, words in the bar's gray, button on a gray pill");
         return;
     }
@@ -565,6 +574,54 @@ static void PFBGlassToastDress(UIView* container, BOOL styled) {
         PFBGlassToastFit(container);
     }
     PFBCOMPAT_ACTION(PFBCompat_glass_toasts, @"toast drawn as the glass capsule");
+}
+
+// A part of Twitter's progress card, by its field's name; noted when the card no longer has it.
+static UIView* PFBGlassToastCardPart(UIView* card, const char* name) {
+    Ivar ivar = class_getInstanceVariable(object_getClass(card), name);
+    id part = ivar ? object_getIvar(card, ivar) : nil;
+    if (![part isKindOfClass:[UIView class]]) {
+        PFBCompatNoteFailure(PFBCompat_glass_toasts, [NSString stringWithFormat:@"Twitter's progress card has no %s", name]);
+        return nil;
+    }
+    return part;
+}
+
+// The card's ring, check and cross are shape layers: their strokes in the words' gray.
+static void PFBGlassToastGrayRing(UIView* icon) {
+    UIColor* gray = [PFBGlassToastGray() resolvedColorWithTraitCollection:icon.traitCollection];
+    for (CALayer* layer in icon.layer.sublayers) {
+        if ([layer isKindOfClass:[CAShapeLayer class]] &&
+            !CGColorEqualToColor(((CAShapeLayer*)layer).strokeColor, gray.CGColor)) {
+            ((CAShapeLayer*)layer).strokeColor = gray.CGColor;
+        }
+    }
+}
+
+// The card Twitter shows while a Tweet is sent: a toast's glass around a ring, words and a button. It
+// is dressed like a toast. A card on screen when the option is turned off keeps this look until it goes.
+static void PFBGlassToastDressCard(UIView* card) {
+    UIView* glass = PFBGlassToastTwitterGlass(card);
+    if (!glass || CGRectIsEmpty(card.bounds)) {
+        return;
+    }
+    PFBCompatReach(PFBCompatPath_glass_toast_card);
+    if (!PFBGlassToastsOn()) {
+        PFBCOMPAT_OBSERVE(PFBCompat_glass_toasts, @"Twitter's progress card found");
+        return;
+    }
+    // The glass gets its corners when it is laid out, and the layer goes in the view they clip.
+    [card layoutIfNeeded];
+    UIView* button = PFBGlassToastCardPart(card, "actionButton");
+    [CATransaction begin];
+    [CATransaction setDisableActions:YES];
+    PFBGlassToastTint(glass, NO);
+    PFBGlassToastLayer(glass, PFBGlassToastHost(glass, [UILabel class]));
+    PFBGlassToastGrayText(card);
+    PFBGlassToastGrayRing(PFBGlassToastCardPart(card, "iconView"));
+    PFBGlassToastButtonPill([button isKindOfClass:[UIButton class]] ? (UIButton*)button : nil, YES);
+    [CATransaction commit];
+    PFBCOMPAT_ACTION(PFBCompat_glass_toasts, @"Twitter's progress card dressed like its toasts");
 }
 
 %hook TFNToastViewController
@@ -666,6 +723,18 @@ static void PFBGlassToastDress(UIView* container, BOOL styled) {
 - (void)layoutSubviews {
     %orig;
     PFBGlassToastDress(self, NO);
+}
+
+%end
+
+// Twitter's cards for the Tweets being sent, one view each.
+%hook XDSActivityProgressView
+
+- (void)layoutSubviews {
+    %orig;
+    for (UIView* card in self.subviews) {
+        PFBGlassToastDressCard(card);
+    }
 }
 
 %end

@@ -289,6 +289,7 @@ typedef NS_ENUM(NSInteger, PFBCompatPath) {
     PFBCompatPath_glass_toast_width,
     PFBCompatPath_glass_toast_button,
     PFBCompatPath_glass_toast_layer,
+    PFBCompatPath_glass_toast_card,
     PFBCompatPath_search_band,
     PFBCompatPath_refresh_logo,
     PFBCompatPath_sensitive_box,
