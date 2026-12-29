@@ -26,8 +26,7 @@ PrimeFreeBird adds the switches Twitter never had, inside Twitter’s own settin
 
 ## Features
 
-<details>
-<summary><h3>General</h3> &nbsp;Privacy, app behavior, and links.</summary>
+### General
 
 <table>
 <tbody><tr><td nowrap><img src="images/icons/padlock.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><img align="right" src="icon_rounded.png" alt="" width="5000" height="0"><b>Lock Twitter</b><br>Require Face ID, Touch ID or your passcode to open Twitter. It locks again when you leave, and stays covered in the app switcher.</td></tr></tbody>
@@ -44,10 +43,7 @@ PrimeFreeBird adds the switches Twitter never had, inside Twitter’s own settin
 <tbody><tr><td nowrap><img src="images/icons/block-web-ads.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>Block web ads</b><br>Pages opened in Twitter’s in-app browser load without their ads, trackers, cookie banners and walls against ad blockers.</td></tr></tbody>
 </table>
 
-</details>
-
-<details>
-<summary><h3>Appearance</h3> &nbsp;Style, fonts, colors, bottom bar, and menu.</summary>
+### Appearance
 
 <table>
 <tbody><tr><td nowrap><img src="images/icons/visual-style.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><img align="right" src="icon_rounded.png" alt="" width="5000" height="0"><b>Visual style</b><br>Choose between the <em>Standard</em> look and <em>Liquid Glass</em>, the translucent design of iOS 26.</td></tr></tbody>
@@ -67,10 +63,7 @@ PrimeFreeBird adds the switches Twitter never had, inside Twitter’s own settin
 <tbody><tr><td nowrap><img src="images/icons/menu.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>Menu</b><br>Choose which items the account menu shows, and which tabs History shows.</td></tr></tbody>
 </table>
 
-</details>
-
-<details>
-<summary><h3>Timelines</h3> &nbsp;Promotions, filters, position, and Home.</summary>
+### Timelines
 
 <table>
 <tbody><tr><td nowrap><img src="images/icons/hide-promoted.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><img align="right" src="icon_rounded.png" alt="" width="5000" height="0"><b>Hide ads</b><br>Remove promoted Tweets, trends, and video ads.</td></tr></tbody>
@@ -96,10 +89,7 @@ PrimeFreeBird adds the switches Twitter never had, inside Twitter’s own settin
 <tbody><tr><td nowrap><img src="images/icons/home-tabs.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>Tabs</b><br>Hide For you or Following, and the Lists and Communities pinned to Home. With only For you left, a clock button opens Snooze Topics.</td></tr></tbody>
 </table>
 
-</details>
-
-<details>
-<summary><h3>Tweets</h3> &nbsp;Composing, buttons, replies, and sensitive content.</summary>
+### Tweets
 
 <table>
 <tbody><tr><td nowrap><img src="images/icons/hide-tweet-button.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><img align="right" src="icon_rounded.png" alt="" width="5000" height="0"><b>Hide Tweet button</b><br>Remove the floating compose button.</td></tr></tbody>
@@ -121,10 +111,7 @@ PrimeFreeBird adds the switches Twitter never had, inside Twitter’s own settin
 <tbody><tr><td nowrap><img src="images/icons/bypass-age-verification.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>Bypass age verification</b><br>Skip the age check for sensitive content.</td></tr></tbody>
 </table>
 
-</details>
-
-<details>
-<summary><h3>Media</h3> &nbsp;Downloads, playback, quality, and layout.</summary>
+### Media
 
 <table>
 <tbody><tr><td nowrap><img src="images/icons/download-videos.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><img align="right" src="icon_rounded.png" alt="" width="5000" height="0"><b>Videos and GIFs</b><br>Save a video or GIF from its long-press menu, in Tweets and in Chat. Choose the quality of a video, or the format of a GIF.</td></tr></tbody>
@@ -148,10 +135,7 @@ PrimeFreeBird adds the switches Twitter never had, inside Twitter’s own settin
 <tbody><tr><td nowrap><img src="images/icons/pinch-to-zoom.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>Pinch to zoom</b><br>Pinch a photo in the timeline to zoom in place.</td></tr></tbody>
 </table>
 
-</details>
-
-<details>
-<summary><h3>Profiles</h3> &nbsp;Follows, bios, profile tabs, badges, and buttons.</summary>
+### Profiles
 
 <table>
 <tbody><tr><td nowrap><img src="images/icons/follow-confirm.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><img align="right" src="icon_rounded.png" alt="" width="5000" height="0"><b>Confirm follows</b><br>Ask before following an account.</td></tr></tbody>
@@ -169,10 +153,7 @@ PrimeFreeBird adds the switches Twitter never had, inside Twitter’s own settin
 <tbody><tr><td nowrap><img src="images/icons/hide-message-button.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>Hide Message button</b><br>Remove the Message button beside a Tweet’s author. Profiles keep theirs.</td></tr></tbody>
 </table>
 
-</details>
-
-<details>
-<summary><h3>Search</h3> &nbsp;Search history, advanced search, and Explore.</summary>
+### Search
 
 <table>
 <tbody><tr><td nowrap><img src="images/icons/no-history.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><img align="right" src="icon_rounded.png" alt="" width="5000" height="0"><b>Disable search history</b><br>Don’t save or show recent searches.</td></tr></tbody>
@@ -182,10 +163,7 @@ PrimeFreeBird adds the switches Twitter never had, inside Twitter’s own settin
 <tbody><tr><td nowrap><img src="images/icons/explore-tabs.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>Tabs</b><br>Choose which tabs Explore shows: Explore, Trending, News, Sports or Entertainment.</td></tr></tbody>
 </table>
 
-</details>
-
-<details>
-<summary><h3>Messages</h3> &nbsp;Notifications, typing, voice notes, and Grok.</summary>
+### Messages
 
 <table>
 <tbody><tr><td nowrap><img src="images/icons/hide-notifications.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><img align="right" src="icon_rounded.png" alt="" width="5000" height="0"><b>Hide notifications</b><br>Hide a notification with its ×, or from its Tweet’s menu. The eye at the top lists them and brings them back.</td></tr></tbody>
@@ -203,10 +181,7 @@ PrimeFreeBird adds the switches Twitter never had, inside Twitter’s own settin
 <tbody><tr><td nowrap><img src="images/icons/disable-auto-translate.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>Auto-translate</b><br>Let Twitter translate Tweets, bios, notes, and notifications automatically.</td></tr></tbody>
 </table>
 
-</details>
-
-<details>
-<summary><h3>Branding</h3> &nbsp;App icon, Twitter wording, Tweet button, and sounds.</summary>
+### Branding
 
 <table>
 <tbody><tr><td nowrap><img src="images/icons/restore-twitter-names.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><img align="right" src="icon_rounded.png" alt="" width="5000" height="0"><b>Twitter wording</b><br>Bring back the bird, and replace “X” with “Twitter”, “Post” with “Tweet”, and so on.</td></tr></tbody>
@@ -217,10 +192,7 @@ PrimeFreeBird adds the switches Twitter never had, inside Twitter’s own settin
 <tbody><tr><td nowrap><img src="images/icons/app-icon.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>App icon</b><br>Choose your Home Screen icon. The IPA comes with the classic and seasonal Twitter icons.</td></tr></tbody>
 </table>
 
-</details>
-
-<details>
-<summary><h3>Tools</h3> &nbsp;Web session, backup, and compatibility.</summary>
+### Tools
 
 <table>
 <tbody><tr><td nowrap><img src="images/icons/web-session.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><img align="right" src="icon_rounded.png" alt="" width="5000" height="0"><b>Web session</b><br>Sign in on the web once, so a sideloaded Twitter can send Tweets, join Spaces and use mute lists, Grok and Twitter’s web pages.</td></tr></tbody>
@@ -232,10 +204,7 @@ PrimeFreeBird adds the switches Twitter never had, inside Twitter’s own settin
 <tbody><tr><td nowrap><img src="images/icons/flex-twitter.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>FLEX explorer</b><br>Inspect the app’s screens and data. For developers.</td></tr></tbody>
 </table>
 
-</details>
-
-<details>
-<summary><h3>Always on</h3> &nbsp;What works without a switch.</summary>
+### Always on
 
 <table>
 <tbody><tr><td nowrap><img src="images/icons/expand-tco-links.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><img align="right" src="icon_rounded.png" alt="" width="5000" height="0"><b>Full links</b><br>Links open at their own address instead of going through t.co, and the tap isn’t counted.</td></tr></tbody>
@@ -248,8 +217,6 @@ PrimeFreeBird adds the switches Twitter never had, inside Twitter’s own settin
 <tbody><tr><td nowrap><img src="images/icons/launch-screen.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>Classic launch screen</b><br>Twitter opens on the white bird again.</td></tr></tbody>
 <tbody><tr><td nowrap><img src="images/icons/web-login.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>Web login</b><br>Sign in on Twitter’s web page, for a first account or another one.</td></tr></tbody>
 </table>
-
-</details>
 
 ## Installation
 

@@ -824,3 +824,11 @@
 "LEFT_ALIGNED_ALERTS_TITLE" = "Upozorenja poravnata ulijevo";
 "NO_AUTO_UNMUTE_TITLE" = "Bez zvuka na dodir";
 "FILTER_LANGUAGES_TITLE" = "Jezični filtar";
+
+/* ===== HOW IT WORKS ===== */
+"HOW_IT_WORKS_TITLE" = "Kako radi";
+"HOW_IT_WORKS_SWITCHES_TITLE" = "Prekidači";
+"HOW_IT_WORKS_SWITCHES_DETAIL" = "Uključeno znači da imaš ono što prekidač navodi. Isključeno znači da nemaš.";
+"HOW_IT_WORKS_SESSION_DETAIL" = "Nekim je opcijama potrebna. Prijavi se jednom, u Alatima.";
+"HOW_IT_WORKS_RESTART_TITLE" = "Ponovno pokretanje";
+"HOW_IT_WORKS_RESTART_DETAIL" = "Aplikacija te obavijesti kad promjena traži ponovno pokretanje.";

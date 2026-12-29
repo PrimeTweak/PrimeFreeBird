@@ -824,3 +824,11 @@
 "LEFT_ALIGNED_ALERTS_TITLE" = "Alertas alineadas a la izquierda";
 "NO_AUTO_UNMUTE_TITLE" = "Sin sonido al tocar";
 "FILTER_LANGUAGES_TITLE" = "Filtro de idiomas";
+
+/* ===== HOW IT WORKS ===== */
+"HOW_IT_WORKS_TITLE" = "Cómo funciona";
+"HOW_IT_WORKS_SWITCHES_TITLE" = "Interruptores";
+"HOW_IT_WORKS_SWITCHES_DETAIL" = "Activado, tienes lo que nombra el interruptor. Desactivado, no.";
+"HOW_IT_WORKS_SESSION_DETAIL" = "Algunas opciones la necesitan. Inicia sesión una vez, en Herramientas.";
+"HOW_IT_WORKS_RESTART_TITLE" = "Reinicio";
+"HOW_IT_WORKS_RESTART_DETAIL" = "La app te avisa cuando un cambio necesita reiniciar.";

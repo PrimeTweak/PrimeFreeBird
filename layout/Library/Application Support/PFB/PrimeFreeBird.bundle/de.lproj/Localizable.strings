@@ -824,3 +824,11 @@
 "LEFT_ALIGNED_ALERTS_TITLE" = "Linksbündige Hinweise";
 "NO_AUTO_UNMUTE_TITLE" = "Kein Ton beim Tippen";
 "FILTER_LANGUAGES_TITLE" = "Sprachfilter";
+
+/* ===== HOW IT WORKS ===== */
+"HOW_IT_WORKS_TITLE" = "So funktioniert’s";
+"HOW_IT_WORKS_SWITCHES_TITLE" = "Schalter";
+"HOW_IT_WORKS_SWITCHES_DETAIL" = "Ein heißt: Du hast, was der Schalter nennt. Aus heißt: Du hast es nicht.";
+"HOW_IT_WORKS_SESSION_DETAIL" = "Manche Optionen brauchen eine. Melde dich einmal unter Werkzeuge an.";
+"HOW_IT_WORKS_RESTART_TITLE" = "Neustart";
+"HOW_IT_WORKS_RESTART_DETAIL" = "Die App sagt dir, wenn eine Änderung einen Neustart braucht.";

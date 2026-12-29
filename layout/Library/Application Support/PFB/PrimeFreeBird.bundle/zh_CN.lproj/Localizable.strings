@@ -824,3 +824,11 @@
 "LEFT_ALIGNED_ALERTS_TITLE" = "左对齐的提示框";
 "NO_AUTO_UNMUTE_TITLE" = "轻点时不发声";
 "FILTER_LANGUAGES_TITLE" = "语言过滤器";
+
+/* ===== HOW IT WORKS ===== */
+"HOW_IT_WORKS_TITLE" = "使用说明";
+"HOW_IT_WORKS_SWITCHES_TITLE" = "开关";
+"HOW_IT_WORKS_SWITCHES_DETAIL" = "打开后，开关所说的内容生效；关闭后则不生效。";
+"HOW_IT_WORKS_SESSION_DETAIL" = "部分选项需要它。在“工具”中登录一次即可。";
+"HOW_IT_WORKS_RESTART_TITLE" = "重启";
+"HOW_IT_WORKS_RESTART_DETAIL" = "更改需要重启时，应用会提示你。";

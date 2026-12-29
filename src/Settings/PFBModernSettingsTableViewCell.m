@@ -120,6 +120,14 @@
     [self updateIconColors];
 }
 
+- (void)configureWithTitle:(NSString*)title subtitle:(NSString*)subtitle icon:(UIImage*)icon {
+    [self configureWithTitle:title subtitle:subtitle iconName:nil];
+    self.iconImageView.image = icon;
+    self.iconImageView.hidden = NO;
+    self.titleLeadingNoIcon.active = NO;
+    self.titleLeadingWithIcon.active = YES;
+}
+
 // Vector images bake in their fill color, so they are re-rendered on every theme change.
 - (void)updateIconColors {
     if (![UIImage respondsToSelector:@selector(tfn_vectorImageNamed:fitsSize:fillColor:)]) {

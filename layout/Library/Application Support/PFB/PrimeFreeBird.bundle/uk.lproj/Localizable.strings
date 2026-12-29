@@ -824,3 +824,11 @@
 "LEFT_ALIGNED_ALERTS_TITLE" = "Сповіщення вирівняні ліворуч";
 "NO_AUTO_UNMUTE_TITLE" = "Без звуку після дотику";
 "FILTER_LANGUAGES_TITLE" = "Мовний фільтр";
+
+/* ===== HOW IT WORKS ===== */
+"HOW_IT_WORKS_TITLE" = "Як це працює";
+"HOW_IT_WORKS_SWITCHES_TITLE" = "Перемикачі";
+"HOW_IT_WORKS_SWITCHES_DETAIL" = "Увімкнено — у вас є те, що названо в перемикачі. Вимкнено — немає.";
+"HOW_IT_WORKS_SESSION_DETAIL" = "Він потрібен для деяких функцій. Увійдіть один раз у розділі «Інструменти».";
+"HOW_IT_WORKS_RESTART_TITLE" = "Перезапуск";
+"HOW_IT_WORKS_RESTART_DETAIL" = "Застосунок повідомить, якщо для зміни потрібен перезапуск.";

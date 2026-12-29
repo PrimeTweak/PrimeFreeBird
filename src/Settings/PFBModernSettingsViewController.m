@@ -1,10 +1,10 @@
 // The settings root: the list of pages.
 
 #import "Settings/PFBModernSettingsViewController.h"
-#import "Support/TwitterChirpFont.h"
 #import "Common/PFBBundle.h"
 #import "Settings/PFBModernSettingsCells.h"
 #import "Settings/PFBModernSettingsPageViewController.h"
+#import "Settings/PFBSettingsFooter.h"
 #import "Settings/Native/PFBNativeSettingsRowCell.h"
 #import "Settings/Native/PFBShowcase.h"
 #import "Settings/Pages/PFBAppearanceSettingsViewController.h"
@@ -216,32 +216,26 @@
     self.tableView.showsVerticalScrollIndicator = NO;
     self.tableView.showsHorizontalScrollIndicator = NO;
 
-    // Footer: the product name and version, then the credit to the original work, with
-    // 16 pt of room below.
-    UILabel* creditLabel = [[UILabel alloc] init];
-    creditLabel.numberOfLines = 0;
-    creditLabel.textAlignment = NSTextAlignmentCenter;
-    creditLabel.font = [TwitterChirpFont(TwitterFontStyleRegular) fontWithSize:12];
-    creditLabel.textColor = [UIColor tertiaryLabelColor];
-    NSString* productLine = @PFB_VERSION_STRING;
-    NSString* attribution =
-        @"\nBased on NeoFreeBird — original work by @nyaathea & @BandarHL";
-    NSMutableAttributedString* credit = [[NSMutableAttributedString alloc]
-        initWithString:[productLine stringByAppendingString:attribution]];
-    [credit addAttribute:NSFontAttributeName
-                   value:[TwitterChirpFont(TwitterFontStyleBold) fontWithSize:14]
-                   range:NSMakeRange(0, productLine.length)];
-    creditLabel.attributedText = credit;
+    // The classic rows draw their icon at 10 pt and their title at 40; the native ones follow Twitter's.
+    PFBNativeSettingsRowStyle* style = [PFBNativeSettingsRowStyle shared];
+    PFBSettingsFooterView* footer = [[PFBSettingsFooterView alloc]
+        initWithIconCenter:self.native ? CGRectGetMidX(style.iconFrame) : 20
+                titleStart:self.native ? CGRectGetMinX(style.titleFrame) : 40];
+    [footer.howItWorks addTarget:self
+                          action:@selector(showHowItWorks)
+                forControlEvents:UIControlEventTouchUpInside];
     CGFloat footerWidth = self.view.bounds.size.width;
-    CGSize fitSize = [creditLabel sizeThatFits:CGSizeMake(footerWidth - 40, CGFLOAT_MAX)];
-    creditLabel.frame = CGRectMake(20, 0, footerWidth - 40, fitSize.height);
-    creditLabel.autoresizingMask = UIViewAutoresizingFlexibleWidth;
-    UIView* footer =
-        [[UIView alloc] initWithFrame:CGRectMake(0, 0, footerWidth, fitSize.height + 16)];
-    [footer addSubview:creditLabel];
+    footer.frame = CGRectMake(0, 0, footerWidth, [footer heightForWidth:footerWidth]);
     self.tableView.tableFooterView = footer;
 
     [self.view addSubview:self.tableView];
+}
+
+- (void)showHowItWorks {
+    [PFBNativeSettingsSheetController presentRows:[[PFBHowItWorksViewController alloc] init]
+                                           titled:[[PFBBundle sharedBundle] localizedStringForKey:@"HOW_IT_WORKS_TITLE"]
+                                             from:self
+                                           closed:nil];
 }
 
 #pragma mark - UITableViewDataSource

@@ -824,3 +824,11 @@
 "LEFT_ALIGNED_ALERTS_TITLE" = "Sola hizalı uyarılar";
 "NO_AUTO_UNMUTE_TITLE" = "Dokununca ses yok";
 "FILTER_LANGUAGES_TITLE" = "Dil filtresi";
+
+/* ===== HOW IT WORKS ===== */
+"HOW_IT_WORKS_TITLE" = "Nasıl çalışır";
+"HOW_IT_WORKS_SWITCHES_TITLE" = "Anahtarlar";
+"HOW_IT_WORKS_SWITCHES_DETAIL" = "Açıkken anahtarın adındaki şey geçerlidir. Kapalıyken değildir.";
+"HOW_IT_WORKS_SESSION_DETAIL" = "Bazı seçenekler bunu gerektirir. Araçlar bölümünden bir kez giriş yap.";
+"HOW_IT_WORKS_RESTART_TITLE" = "Yeniden başlatma";
+"HOW_IT_WORKS_RESTART_DETAIL" = "Bir değişiklik yeniden başlatma gerektirdiğinde uygulama sana bildirir.";

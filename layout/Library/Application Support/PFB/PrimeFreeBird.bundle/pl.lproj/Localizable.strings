@@ -824,3 +824,11 @@
 "LEFT_ALIGNED_ALERTS_TITLE" = "Alerty wyrównane do lewej";
 "NO_AUTO_UNMUTE_TITLE" = "Bez dźwięku po stuknięciu";
 "FILTER_LANGUAGES_TITLE" = "Filtr języków";
+
+/* ===== HOW IT WORKS ===== */
+"HOW_IT_WORKS_TITLE" = "Jak to działa";
+"HOW_IT_WORKS_SWITCHES_TITLE" = "Przełączniki";
+"HOW_IT_WORKS_SWITCHES_DETAIL" = "Włączony: masz to, co nazywa przełącznik. Wyłączony: nie masz.";
+"HOW_IT_WORKS_SESSION_DETAIL" = "Niektóre opcje jej wymagają. Zaloguj się raz w Narzędziach.";
+"HOW_IT_WORKS_RESTART_TITLE" = "Ponowne uruchomienie";
+"HOW_IT_WORKS_RESTART_DETAIL" = "Aplikacja informuje, gdy zmiana wymaga ponownego uruchomienia.";

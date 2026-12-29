@@ -824,3 +824,11 @@
 "LEFT_ALIGNED_ALERTS_TITLE" = "Peringatan rata kiri";
 "NO_AUTO_UNMUTE_TITLE" = "Tanpa suara saat diketuk";
 "FILTER_LANGUAGES_TITLE" = "Filter bahasa";
+
+/* ===== HOW IT WORKS ===== */
+"HOW_IT_WORKS_TITLE" = "Cara kerja";
+"HOW_IT_WORKS_SWITCHES_TITLE" = "Sakelar";
+"HOW_IT_WORKS_SWITCHES_DETAIL" = "Aktif: yang disebut sakelar berlaku. Nonaktif: tidak berlaku.";
+"HOW_IT_WORKS_SESSION_DETAIL" = "Beberapa opsi memerlukannya. Masuk sekali saja, di Alat.";
+"HOW_IT_WORKS_RESTART_TITLE" = "Mulai ulang";
+"HOW_IT_WORKS_RESTART_DETAIL" = "Aplikasi memberi tahu saat perubahan perlu dimulai ulang.";

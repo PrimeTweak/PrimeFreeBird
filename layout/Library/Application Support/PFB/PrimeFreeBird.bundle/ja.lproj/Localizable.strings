@@ -824,3 +824,11 @@
 "LEFT_ALIGNED_ALERTS_TITLE" = "アラートを左揃え";
 "NO_AUTO_UNMUTE_TITLE" = "タップで音を出さない";
 "FILTER_LANGUAGES_TITLE" = "言語フィルタ";
+
+/* ===== HOW IT WORKS ===== */
+"HOW_IT_WORKS_TITLE" = "使い方";
+"HOW_IT_WORKS_SWITCHES_TITLE" = "スイッチ";
+"HOW_IT_WORKS_SWITCHES_DETAIL" = "オンにすると、スイッチの名前のとおりになります。オフにすると、そうなりません。";
+"HOW_IT_WORKS_SESSION_DETAIL" = "一部のオプションで必要です。ツールで一度ログインしてください。";
+"HOW_IT_WORKS_RESTART_TITLE" = "再起動";
+"HOW_IT_WORKS_RESTART_DETAIL" = "再起動が必要な変更は、アプリがお知らせします。";

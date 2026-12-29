@@ -824,3 +824,11 @@
 "LEFT_ALIGNED_ALERTS_TITLE" = "Left-aligned alerts";
 "NO_AUTO_UNMUTE_TITLE" = "No sound on tap";
 "FILTER_LANGUAGES_TITLE" = "Language filter";
+
+/* ===== HOW IT WORKS ===== */
+"HOW_IT_WORKS_TITLE" = "How it works";
+"HOW_IT_WORKS_SWITCHES_TITLE" = "Switches";
+"HOW_IT_WORKS_SWITCHES_DETAIL" = "On means you have what the switch names. Off means you don’t.";
+"HOW_IT_WORKS_SESSION_DETAIL" = "Some options need one. Sign in once, in Tools.";
+"HOW_IT_WORKS_RESTART_TITLE" = "Restart";
+"HOW_IT_WORKS_RESTART_DETAIL" = "The app tells you when a change needs a restart.";

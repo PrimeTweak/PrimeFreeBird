@@ -820,3 +820,11 @@
 "LEFT_ALIGNED_ALERTS_TITLE" = "Alertes alignées à gauche";
 "NO_AUTO_UNMUTE_TITLE" = "Pas de son au toucher";
 "FILTER_LANGUAGES_TITLE" = "Filtre de langues";
+
+/* ===== HOW IT WORKS ===== */
+"HOW_IT_WORKS_TITLE" = "Comment ça marche";
+"HOW_IT_WORKS_SWITCHES_TITLE" = "Interrupteurs";
+"HOW_IT_WORKS_SWITCHES_DETAIL" = "Activé, vous avez ce que l’interrupteur nomme. Désactivé, vous ne l’avez pas.";
+"HOW_IT_WORKS_SESSION_DETAIL" = "Certaines options en ont besoin. Connectez-vous une fois, dans Outils.";
+"HOW_IT_WORKS_RESTART_TITLE" = "Redémarrage";
+"HOW_IT_WORKS_RESTART_DETAIL" = "L’app vous prévient quand un changement demande un redémarrage.";

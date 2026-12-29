@@ -824,3 +824,11 @@
 "LEFT_ALIGNED_ALERTS_TITLE" = "تنبيهات بمحاذاة اليسار";
 "NO_AUTO_UNMUTE_TITLE" = "بلا صوت عند اللمس";
 "FILTER_LANGUAGES_TITLE" = "مرشح اللغات";
+
+/* ===== HOW IT WORKS ===== */
+"HOW_IT_WORKS_TITLE" = "كيف يعمل";
+"HOW_IT_WORKS_SWITCHES_TITLE" = "المفاتيح";
+"HOW_IT_WORKS_SWITCHES_DETAIL" = "عند التشغيل تحصل على ما يذكره المفتاح، وعند الإيقاف لا تحصل عليه.";
+"HOW_IT_WORKS_SESSION_DETAIL" = "تحتاج إليها بعض الخيارات. سجّل الدخول مرة واحدة من الأدوات.";
+"HOW_IT_WORKS_RESTART_TITLE" = "إعادة التشغيل";
+"HOW_IT_WORKS_RESTART_DETAIL" = "يخبرك التطبيق عندما يتطلب التغيير إعادة التشغيل.";

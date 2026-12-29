@@ -824,3 +824,11 @@
 "LEFT_ALIGNED_ALERTS_TITLE" = "Vänsterjusterade aviseringsrutor";
 "NO_AUTO_UNMUTE_TITLE" = "Inget ljud vid tryck";
 "FILTER_LANGUAGES_TITLE" = "Språkfilter";
+
+/* ===== HOW IT WORKS ===== */
+"HOW_IT_WORKS_TITLE" = "Så fungerar det";
+"HOW_IT_WORKS_SWITCHES_TITLE" = "Reglage";
+"HOW_IT_WORKS_SWITCHES_DETAIL" = "På betyder att du har det reglaget anger. Av betyder att du inte har det.";
+"HOW_IT_WORKS_SESSION_DETAIL" = "Vissa alternativ behöver en. Logga in en gång, under Verktyg.";
+"HOW_IT_WORKS_RESTART_TITLE" = "Omstart";
+"HOW_IT_WORKS_RESTART_DETAIL" = "Appen säger till när en ändring kräver en omstart.";

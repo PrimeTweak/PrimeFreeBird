@@ -824,3 +824,11 @@
 "LEFT_ALIGNED_ALERTS_TITLE" = "靠左對齊的提示";
 "NO_AUTO_UNMUTE_TITLE" = "點一下不出聲";
 "FILTER_LANGUAGES_TITLE" = "語言篩選器";
+
+/* ===== HOW IT WORKS ===== */
+"HOW_IT_WORKS_TITLE" = "使用說明";
+"HOW_IT_WORKS_SWITCHES_TITLE" = "開關";
+"HOW_IT_WORKS_SWITCHES_DETAIL" = "開啟後，開關所說的內容會生效；關閉後則不會。";
+"HOW_IT_WORKS_SESSION_DETAIL" = "部分選項需要它。在「工具」登入一次即可。";
+"HOW_IT_WORKS_RESTART_TITLE" = "重新啟動";
+"HOW_IT_WORKS_RESTART_DETAIL" = "變更需要重新啟動時，App 會通知你。";

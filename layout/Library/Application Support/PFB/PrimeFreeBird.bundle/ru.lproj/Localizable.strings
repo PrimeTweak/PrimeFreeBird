@@ -824,3 +824,11 @@
 "LEFT_ALIGNED_ALERTS_TITLE" = "Выравнивание оповещений влево";
 "NO_AUTO_UNMUTE_TITLE" = "Без звука по касанию";
 "FILTER_LANGUAGES_TITLE" = "Языковой фильтр";
+
+/* ===== HOW IT WORKS ===== */
+"HOW_IT_WORKS_TITLE" = "Как это работает";
+"HOW_IT_WORKS_SWITCHES_TITLE" = "Переключатели";
+"HOW_IT_WORKS_SWITCHES_DETAIL" = "Включено — у вас есть то, что названо в переключателе. Выключено — нет.";
+"HOW_IT_WORKS_SESSION_DETAIL" = "Он нужен для некоторых функций. Войдите один раз в разделе «Инструменты».";
+"HOW_IT_WORKS_RESTART_TITLE" = "Перезапуск";
+"HOW_IT_WORKS_RESTART_DETAIL" = "Приложение сообщит, если для изменения нужен перезапуск.";
