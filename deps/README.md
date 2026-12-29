@@ -6,7 +6,7 @@ the folder root.
 
 ## flex
 
-https://github.com/TimOliver/fleXD (6.2.0), Tim Oliver's fork of FLEX
+https://github.com/TimOliver/fleXD (6.3.1), Tim Oliver's fork of FLEX
 redrawn for iOS 26, wrapped as the `libpfbFLEX` subproject (Makefile and
 injection filter plist in the folder root). The Makefile clones the pinned
 tag into `fleXD/` at build time - that folder is not tracked - and links
