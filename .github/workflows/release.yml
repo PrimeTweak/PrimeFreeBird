@@ -324,17 +324,17 @@ jobs:
             [ -f "$deb" ] || fail "$(basename "$deb") is missing."
             if [ "$scheme" = "rootless" ]; then
               arch="iphoneos-arm64"
-              prefix="./var/jb"
+              folder="var/jb/Library/MobileSubstrate/DynamicLibraries"
             else
               arch="iphoneos-arm"
-              prefix="."
+              folder="Library/MobileSubstrate/DynamicLibraries"
             fi
             [ "$(dpkg-deb -f "$deb" Package)" = "$package" ] || fail "$(basename "$deb") is not $package."
             [ "$(dpkg-deb -f "$deb" Version)" = "$VERSION" ] || fail "$(basename "$deb") is not version $VERSION."
             [ "$(dpkg-deb -f "$deb" Architecture)" = "$arch" ] || fail "$(basename "$deb") is not $arch."
             contents=$(dpkg-deb -c "$deb")
-            grep -qF " $prefix/Library/MobileSubstrate/DynamicLibraries/PrimeFreeBird.dylib" <<< "$contents" \
-              || fail "$(basename "$deb") has no PrimeFreeBird.dylib in $prefix/Library/MobileSubstrate/DynamicLibraries."
+            grep -qE " (\./)?$folder/PrimeFreeBird\.dylib\$" <<< "$contents" \
+              || fail "$(basename "$deb") has no PrimeFreeBird.dylib in $folder."
             echo "$(basename "$deb") is complete."
           done
 
