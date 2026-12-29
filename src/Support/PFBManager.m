@@ -31,29 +31,13 @@
 + (UIFont*)menuTitleFont {
     return PFBFontGroupFont(@selector(headline2BoldFont), [UIFont boldSystemFontOfSize:17.0]);
 }
+// The size in the address of a video, such as "1280x720", or "GIF" when it holds none.
 + (NSString*)getVideoQuality:(NSString*)url {
-    NSMutableArray* q = [NSMutableArray new];
-    NSArray* splits = [url componentsSeparatedByString:@"/"];
-    for (NSUInteger i = 0; i < [splits count]; i++) {
-        NSString* item = [splits objectAtIndex:i];
-        NSArray* dir = [item componentsSeparatedByString:@"x"];
-        for (NSUInteger k = 0; k < [dir count]; k++) {
-            NSString* item2 = [dir objectAtIndex:k];
-            if (!(item2.length == 0)) {
-                if ([PFBManager doesContainDigitsOnly:item2]) {
-                    if (!(item2.integerValue > 10000)) {
-                        if (!(q.count == 2)) {
-                            [q addObject:item2];
-                        }
-                    }
-                }
-            }
-        }
-    }
-    if (q.count == 0) {
+    if (url.length == 0) {
         return @"GIF";
     }
-    return [NSString stringWithFormat:@"%@x%@", q.firstObject, q.lastObject];
+    NSRange size = [url rangeOfString:@"(?<=/)[0-9]{2,5}x[0-9]{2,5}(?=/|$)" options:NSRegularExpressionSearch];
+    return size.location == NSNotFound ? @"GIF" : [url substringWithRange:size];
 }
 + (void)saveToPhotos:(NSURL*)url asGIF:(BOOL)gif completion:(void (^)(BOOL saved))completion {
     [[PHPhotoLibrary sharedPhotoLibrary]
@@ -111,17 +95,6 @@
 
 + (UIViewController*)PFBSettingsWithAccount:(TFNTwitterAccount*)twAccount native:(BOOL)native {
     return [[PFBModernSettingsViewController alloc] initWithAccount:twAccount native:native];
-}
-
-// YES when the string holds nothing but decimal digits (an empty string too).
-+ (BOOL)doesContainDigitsOnly:(NSString*)string {
-    NSCharacterSet* nonDigits =
-        [[NSCharacterSet decimalDigitCharacterSet] invertedSet];
-
-    BOOL containsDigitsOnly =
-        [string rangeOfCharacterFromSet:nonDigits].location == NSNotFound;
-
-    return containsDigitsOnly;
 }
 
 @end

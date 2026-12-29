@@ -210,7 +210,7 @@ PrimeFreeBird adds the switches Twitter never had, inside Twitter’s own settin
 
 <table>
 <tbody><tr><td nowrap><img src="images/icons/restore-twitter-names.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><img align="right" src="icon_rounded.png" alt="" width="5000" height="0"><b>Twitter wording</b><br>Bring back the bird, and replace “X” with “Twitter”, “Post” with “Tweet”, and so on.</td></tr></tbody>
-<tbody><tr><td nowrap><img src="images/icons/refresh-pill-label.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>New Tweets pill text</b><br>Show “posted” beside the profile pictures on the new Tweets pill.</td></tr></tbody>
+<tbody><tr><td nowrap><img src="images/icons/refresh-pill-label.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>New Tweets pill text</b><br>Show “Tweeted” beside the profile pictures on the new Tweets pill.</td></tr></tbody>
 <tbody><tr><td nowrap><img src="images/icons/restore-tweet-button.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>Classic Tweet button</b><br>Show the feather on a colored circle.</td></tr></tbody>
 <tbody><tr><td nowrap><img src="images/icons/classic-refresh.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>Classic refresh</b><br>Keep the logo still and bring back the spinning circle when you pull to refresh.</td></tr></tbody>
 <tbody><tr><td nowrap><img src="images/icons/restore-refresh-sounds.svg" alt="" width="36">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td><td><b>Pull-to-refresh sounds</b><br>Play the classic sounds when you pull to refresh, or two sounds of your own.</td></tr></tbody>
@@ -265,6 +265,7 @@ PrimeFreeBird adds the switches Twitter never had, inside Twitter’s own settin
 <tbody><tr><td><b>Data</b></td><td>Nothing is collected. Your settings stay on your phone.</td></tr></tbody>
 <tbody><tr><td><b>Files</b></td><td>IPA to sideload, rootless and rootful .deb</td></tr></tbody>
 <tbody><tr><td><b>Download</b></td><td><a href="../../releases">Releases</a></td></tr></tbody>
+<tbody><tr><td><b>License</b></td><td>GPL-3.0. See <code>LICENSE</code> and <code>THIRD_PARTY.md</code>.</td></tr></tbody>
 </table>
 
 ## Credits
