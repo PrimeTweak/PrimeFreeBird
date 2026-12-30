@@ -331,9 +331,6 @@ static const CGFloat kPFBShowcaseButtonPadding = 16.0;
     UIColor* border = nil;
     if (self.style == PFBShowcaseButtonStyleOutline) {
         border = PFBShowcasePaletteColor(@"primaryOutlinedButtonBorderColor", [UIColor separatorColor]);
-    } else if (self.style == PFBShowcaseButtonStyleDestructive) {
-        ink = PFBSettingsAlertColor();
-        border = [UIColor separatorColor];
     } else if (self.style == PFBShowcaseButtonStyleFilled) {
         ground = PFBShowcasePaletteColor(@"primaryButtonBackgroundColor", [UIColor labelColor]);
         ink = [UIColor systemBackgroundColor];
@@ -461,6 +458,7 @@ static const CGFloat kPFBShowcaseRowPadding = 13.0;
 - (void)prepareForReuse {
     [super prepareForReuse];
     _symbolColor = nil;
+    _titleColor = nil;
     _twitterGlyphName = nil;
     self.trailingView = nil;
     self.titleLines = 1;
@@ -485,6 +483,11 @@ static const CGFloat kPFBShowcaseRowPadding = 13.0;
 
 - (void)setSymbolColor:(UIColor*)symbolColor {
     _symbolColor = symbolColor;
+    [self applyTheme];
+}
+
+- (void)setTitleColor:(UIColor*)titleColor {
+    _titleColor = titleColor;
     [self applyTheme];
 }
 
@@ -524,7 +527,7 @@ static const CGFloat kPFBShowcaseRowPadding = 13.0;
     pfbApplySelectedBackground(self);
     UIColor* ink = PFBSettingsTextColor();
     _title.font = PFBScaledFont([TwitterChirpFont(TwitterFontStyleRegular) fontWithSize:16]);
-    _title.textColor = ink;
+    _title.textColor = self.titleColor ?: ink;
     _subtitle.font = PFBSettingsDetailFont();
     _subtitle.textColor = PFBSettingsSubtitleColor();
     _value.font = PFBScaledFont([TwitterChirpFont(TwitterFontStyleRegular) fontWithSize:15]);

@@ -722,11 +722,10 @@ static NSString* PFBReportReadLine(void) {
 @implementation PFBCompatibilityReportViewController {
     // The rows by section: one section in both looks.
     NSArray<NSArray<PFBReportRow*>*>* _sections;
-    // The new look's head, and its foot: the history, then Clear all.
+    // The new look's head, and its foot: the history.
     PFBReportShowcaseHeader* _showcaseHeader;
     UIView* _showcaseFooter;
     UILabel* _historyLabel;
-    PFBShowcaseButton* _clearAllButton;
     // While the copy row shows Copied.
     BOOL _copied;
     // Whether the foot stands where it belongs for the content and width it was placed for.
@@ -979,8 +978,8 @@ static NSString* PFBReportReadLine(void) {
     _sections = @[ rows ];
 }
 
-// The new look: the head's card, one row per verdict with the broken options first when there
-// are any, the copy, then the history and Clear all at the foot.
+// The new look: the head's card, then Options with one row per verdict, broken first when there
+// are any, and the copy; then Data with Clear all, and the history at the foot.
 - (void)rebuildNative:(NSArray<PFBCompatResult*>*)results {
     NSUInteger broken = 0;
     NSUInteger notTested = 0;
@@ -995,6 +994,7 @@ static NSString* PFBReportReadLine(void) {
         }
     }
     NSMutableArray<PFBReportRow*>* rows = [NSMutableArray array];
+    [rows addObject:PFBReportRowMake(PFBReportRowHeader, PFBReportText(@"COMPAT_GROUP_OPTIONS"), nil, nil)];
     if (broken > 0) {
         [rows addObject:PFBReportListRow(PFBReportText(@"COMPAT_BROKEN"), broken, PFBCompatVerdictBroken, @"xmark")];
     }
@@ -1006,6 +1006,12 @@ static NSString* PFBReportReadLine(void) {
     copy.iconName = _copied ? @"checkmark" : @"doc.on.doc";
     copy.enabled = YES;
     [rows addObject:copy];
+
+    [rows addObject:PFBReportRowMake(PFBReportRowHeader, PFBReportText(@"COMPAT_GROUP_DATA"), nil, nil)];
+    PFBReportRow* clearAll = PFBReportRowMake(PFBReportRowClearAll, PFBReportText(@"COMPAT_CLEAR_ALL"), nil, nil);
+    clearAll.iconName = @"trash";
+    clearAll.enabled = YES;
+    [rows addObject:clearAll];
     _sections = @[ rows ];
 
     _showcaseHeader = [[PFBReportShowcaseHeader alloc] initWithResults:results];
@@ -1015,11 +1021,7 @@ static NSString* PFBReportReadLine(void) {
         _historyLabel = [[UILabel alloc] init];
         _historyLabel.numberOfLines = 0;
         _historyLabel.textAlignment = NSTextAlignmentNatural;
-        _clearAllButton = [PFBShowcaseButton buttonWithStyle:PFBShowcaseButtonStyleDestructive];
-        _clearAllButton.label = PFBReportText(@"COMPAT_CLEAR_ALL");
-        [_clearAllButton addTarget:self action:@selector(confirmClearAll) forControlEvents:UIControlEventTouchUpInside];
         [_showcaseFooter addSubview:_historyLabel];
-        [_showcaseFooter addSubview:_clearAllButton];
     }
     _historyLabel.text = PFBReportHistoryText();
     _historyLabel.font = PFBSettingsDetailFont();
@@ -1029,9 +1031,9 @@ static NSString* PFBReportReadLine(void) {
     [self.view setNeedsLayout];
 }
 
-// The head at the table's width; at the foot, the history, then Clear all held to the bottom of the
-// page above Twitter's tab bar, or right under the history in the sheet. The table lays itself out
-// on every scroll, so both are placed again only for a new width or new content.
+// The head at the table's width; at the foot, the history, with room for Twitter's tab bar when it
+// shows over the page. The table lays itself out on every scroll, so both are placed again only
+// for a new width or new content.
 - (void)layoutShowcase {
     if (!_showcaseHeader) {
         return;
@@ -1051,7 +1053,6 @@ static NSString* PFBReportReadLine(void) {
         return;
     }
     _footerPlaced = YES;
-    CGFloat inner = MAX(0, width - 40.0);
     // The foot starts where the rows' section ends, which the grouped table keeps below the last row;
     // the history goes 14 pt under that row, as the notes under the Filters lists do.
     NSInteger sections = table.numberOfSections;
@@ -1065,13 +1066,10 @@ static NSString* PFBReportReadLine(void) {
     CGFloat historyHeight =
         _historyLabel.text.length ? ceil([_historyLabel sizeThatFits:CGSizeMake(noteWidth, CGFLOAT_MAX)].height) : 0;
     _historyLabel.frame = CGRectMake(kPFBShowcaseRowLeading, historyY, noteWidth, historyHeight);
-    CGFloat capsuleHeight = [_clearAllButton sizeThatFits:CGSizeMake(inner, CGFLOAT_MAX)].height;
-    CGFloat height = historyY + historyHeight + 28.0 + capsuleHeight + 16.0;
+    CGFloat height = historyY + historyHeight + 16.0;
     if (!self.inSheet) {
-        CGFloat limit = PFBShowcaseBottomLimit(table) - table.bounds.origin.y - table.adjustedContentInset.top;
-        height = MAX(height, limit - footerTop);
+        height += CGRectGetMaxY(table.bounds) - table.safeAreaInsets.bottom - PFBShowcaseBottomLimit(table);
     }
-    _clearAllButton.frame = CGRectMake(20.0, height - 16.0 - capsuleHeight, inner, capsuleHeight);
     _showcaseFooter.frame = CGRectMake(0, 0, width, height);
     table.tableFooterView = _showcaseFooter;
 }
@@ -1193,11 +1191,12 @@ static NSString* PFBReportReadLine(void) {
 }
 
 // The new look's rows carry a symbol in a gray circle: the verdict's in its color, the copy's in the
-// text color. Working and Not tested take Twitter's glyphs, Working in Twitter's green.
+// text color, Clear all's in Twitter's red with its title. All but Broken and the copy take
+// Twitter's glyphs.
 - (UITableViewCell*)tableView:(UITableView*)tableView cellForRowAtIndexPath:(NSIndexPath*)indexPath {
     PFBReportRow* row = [self rowAt:indexPath];
-    if (!self.nativeLook) {
-        return PFBReportCell(tableView, indexPath, row, NO);
+    if (!self.nativeLook || row.kind == PFBReportRowHeader) {
+        return PFBReportCell(tableView, indexPath, row, self.nativeLook);
     }
     PFBShowcaseRowCell* cell = [tableView dequeueReusableCellWithIdentifier:@"ShowcaseRow" forIndexPath:indexPath];
     BOOL list = row.kind == PFBReportRowList;
@@ -1214,10 +1213,14 @@ static NSString* PFBReportReadLine(void) {
         cell.twitterGlyphName = row.verdict == PFBCompatVerdictOK          ? @"checkmark_circle"
                                 : row.verdict == PFBCompatVerdictNotTested ? @"clock_dashed"
                                                                            : nil;
+    } else if (row.kind == PFBReportRowClearAll) {
+        cell.symbolColor = PFBSettingsAlertColor();
+        cell.titleColor = PFBSettingsAlertColor();
+        cell.twitterGlyphName = @"trashcan_stroke";
     }
     cell.selectionStyle = row.enabled ? UITableViewCellSelectionStyleDefault : UITableViewCellSelectionStyleNone;
-    // Copy report acts on a tap, so VoiceOver hears a button.
-    if (row.kind == PFBReportRowCopy) {
+    // Copy report and Clear all act on a tap, so VoiceOver hears a button.
+    if (!list) {
         cell.accessibilityTraits = UIAccessibilityTraitButton;
     }
     return cell;

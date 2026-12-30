@@ -2456,6 +2456,7 @@ static const PFBCompatName kNames[] = {
     {PFBCompatOptionCount, "Debug/PFBCompatibilityReportViewController.m", "skip_forward"},
     {PFBCompatOptionCount, "Debug/PFBCompatibilityReportViewController.m", "checkmark_circle"},
     {PFBCompatOptionCount, "Debug/PFBCompatibilityReportViewController.m", "clock_dashed"},
+    {PFBCompatOptionCount, "Debug/PFBCompatibilityReportViewController.m", "trashcan_stroke"},
     {PFBCompat_new_twitter_settings, "Features/Appearance/ThemeColor/PFBColorSwatchControl.m", "checkmark"},
     {PFBCompat_new_twitter_settings, "Features/Timelines/PFBMutedWordsViewController.m", "checkmark"},
     {PFBCompat_muted_words, "Features/Timelines/Timeline.x", "fullText|tweetText|text|displayText|bodyText"},

@@ -38,8 +38,6 @@ typedef NS_ENUM(NSInteger, PFBShowcaseButtonStyle) {
     PFBShowcaseButtonStyleGlass,
     // An outlined capsule, as Twitter's Restore to default.
     PFBShowcaseButtonStyleOutline,
-    // The outlined capsule of an action that erases, in red.
-    PFBShowcaseButtonStyleDestructive,
     // Twitter's filled primary capsule, as a chosen chip.
     PFBShowcaseButtonStyleFilled,
 };
@@ -78,6 +76,8 @@ static const CGFloat kPFBShowcaseRowLeading = 24.0;
                   accessory:(PFBShowcaseAccessory)accessory;
 // The symbol's color; nil for the text color.
 @property (nonatomic, strong, nullable) UIColor* symbolColor;
+// The title's color; nil for the text color.
+@property (nonatomic, strong, nullable) UIColor* titleColor;
 // A Twitter glyph drawn in the circle in place of the symbol, which stays as the fallback.
 @property (nonatomic, copy, nullable) NSString* twitterGlyphName;
 // A switch or a button standing after the text. VoiceOver reads the row as that control alone,
