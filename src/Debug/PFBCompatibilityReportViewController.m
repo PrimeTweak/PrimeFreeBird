@@ -59,7 +59,7 @@ typedef NS_ENUM(NSInteger, PFBReportRowKind) {
 @implementation PFBReportRow
 @end
 
-// A group's name in a list of the new look, over the rows it holds.
+// A group's name in the new look, over the rows it holds, styled as the Menu and Tabs pages' names.
 @interface PFBReportGroupCell : UITableViewCell
 @property (nonatomic, strong) UILabel* label;
 @end
@@ -88,8 +88,8 @@ typedef NS_ENUM(NSInteger, PFBReportRowKind) {
 
 - (void)applyTheme {
     self.backgroundColor = [PFBPalette currentBackgroundColor];
-    self.label.font = PFBSettingsTitleFont();
-    self.label.textColor = PFBSettingsSubtitleColor();
+    self.label.font = PFBScaledFont([TwitterChirpFont(TwitterFontStyleSemibold) fontWithSize:15]);
+    self.label.textColor = PFBSettingsTextColor();
 }
 
 - (void)traitCollectionDidChange:(UITraitCollection*)previousTraitCollection {
