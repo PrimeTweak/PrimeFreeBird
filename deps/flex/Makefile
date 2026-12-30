@@ -5,7 +5,7 @@ ARCHS := arm64
 # parses this file, so the first build finds its sources; the clone is not tracked.
 FLEX_ROOT := fleXD
 FLEX_REPO := https://github.com/TimOliver/fleXD
-FLEX_TAG := 6.2.0
+FLEX_TAG := 6.3.1
 FLEX_FETCHED := $(shell if [ ! -d "$(FLEX_ROOT)/Classes" ]; then \
 	rm -rf "$(FLEX_ROOT)"; \
 	git clone --quiet --depth 1 --branch "$(FLEX_TAG)" "$(FLEX_REPO)" "$(FLEX_ROOT)" >&2; fi; \
