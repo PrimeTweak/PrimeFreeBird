@@ -695,7 +695,7 @@
 "COMPAT_STATE_ON" = "On";
 "COMPAT_STATE_OFF" = "Off";
 "COMPAT_STATE_ALWAYS_ON" = "Always on";
-"TOUR_TITLE" = "Check every option";
+"TOUR_TITLE" = "Checking options";
 "TOUR_ALL_SCREENS" = "All screens";
 "TOUR_REMAINING_SCREENS" = "Remaining screens";
 "TOUR_NOTHING_LEFT" = "Nothing left";

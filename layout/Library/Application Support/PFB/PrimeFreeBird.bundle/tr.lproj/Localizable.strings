@@ -695,7 +695,7 @@
 "COMPAT_STATE_ON" = "Açık";
 "COMPAT_STATE_OFF" = "Kapalı";
 "COMPAT_STATE_ALWAYS_ON" = "Her zaman açık";
-"TOUR_TITLE" = "Her seçeneği denetle";
+"TOUR_TITLE" = "Seçenekler denetleniyor";
 "TOUR_ALL_SCREENS" = "Tüm ekranlar";
 "TOUR_REMAINING_SCREENS" = "Kalan ekranlar";
 "TOUR_NOTHING_LEFT" = "Hiçbir şey kalmadı";

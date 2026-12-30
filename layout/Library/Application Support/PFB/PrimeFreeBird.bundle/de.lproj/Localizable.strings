@@ -695,7 +695,7 @@
 "COMPAT_STATE_ON" = "An";
 "COMPAT_STATE_OFF" = "Aus";
 "COMPAT_STATE_ALWAYS_ON" = "Immer an";
-"TOUR_TITLE" = "Jede Option prüfen";
+"TOUR_TITLE" = "Optionen werden geprüft";
 "TOUR_ALL_SCREENS" = "Alle Bildschirme";
 "TOUR_REMAINING_SCREENS" = "Restliche Bildschirme";
 "TOUR_NOTHING_LEFT" = "Nichts mehr übrig";

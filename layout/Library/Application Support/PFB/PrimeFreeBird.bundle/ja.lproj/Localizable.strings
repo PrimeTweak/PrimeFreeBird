@@ -695,7 +695,7 @@
 "COMPAT_STATE_ON" = "オン";
 "COMPAT_STATE_OFF" = "オフ";
 "COMPAT_STATE_ALWAYS_ON" = "常にオン";
-"TOUR_TITLE" = "すべてのオプションを確認";
+"TOUR_TITLE" = "オプションを確認中";
 "TOUR_ALL_SCREENS" = "すべての画面";
 "TOUR_REMAINING_SCREENS" = "残りの画面";
 "TOUR_NOTHING_LEFT" = "残りなし";

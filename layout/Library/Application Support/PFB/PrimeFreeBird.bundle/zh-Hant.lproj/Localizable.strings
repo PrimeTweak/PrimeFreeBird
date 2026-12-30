@@ -695,7 +695,7 @@
 "COMPAT_STATE_ON" = "開啟";
 "COMPAT_STATE_OFF" = "關閉";
 "COMPAT_STATE_ALWAYS_ON" = "永遠開啟";
-"TOUR_TITLE" = "檢查每個選項";
+"TOUR_TITLE" = "正在檢查選項";
 "TOUR_ALL_SCREENS" = "所有畫面";
 "TOUR_REMAINING_SCREENS" = "剩餘畫面";
 "TOUR_NOTHING_LEFT" = "沒有剩餘";

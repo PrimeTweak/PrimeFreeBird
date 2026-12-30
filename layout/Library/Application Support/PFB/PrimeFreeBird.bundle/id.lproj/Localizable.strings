@@ -695,7 +695,7 @@
 "COMPAT_STATE_ON" = "Aktif";
 "COMPAT_STATE_OFF" = "Mati";
 "COMPAT_STATE_ALWAYS_ON" = "Selalu aktif";
-"TOUR_TITLE" = "Periksa setiap opsi";
+"TOUR_TITLE" = "Memeriksa opsi";
 "TOUR_ALL_SCREENS" = "Semua layar";
 "TOUR_REMAINING_SCREENS" = "Layar tersisa";
 "TOUR_NOTHING_LEFT" = "Tidak ada yang tersisa";

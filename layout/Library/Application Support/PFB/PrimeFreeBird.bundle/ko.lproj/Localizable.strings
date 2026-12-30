@@ -695,7 +695,7 @@
 "COMPAT_STATE_ON" = "켬";
 "COMPAT_STATE_OFF" = "끔";
 "COMPAT_STATE_ALWAYS_ON" = "항상 켬";
-"TOUR_TITLE" = "모든 옵션 확인";
+"TOUR_TITLE" = "옵션 확인 중";
 "TOUR_ALL_SCREENS" = "모든 화면";
 "TOUR_REMAINING_SCREENS" = "남은 화면";
 "TOUR_NOTHING_LEFT" = "남은 항목 없음";

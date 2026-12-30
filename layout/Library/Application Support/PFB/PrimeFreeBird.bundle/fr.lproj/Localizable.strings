@@ -691,7 +691,7 @@
 "COMPAT_STATE_ON" = "Activée";
 "COMPAT_STATE_OFF" = "Désactivée";
 "COMPAT_STATE_ALWAYS_ON" = "Toujours activée";
-"TOUR_TITLE" = "Vérifier chaque option";
+"TOUR_TITLE" = "Vérification des options";
 "TOUR_ALL_SCREENS" = "Tous les écrans";
 "TOUR_REMAINING_SCREENS" = "Écrans restants";
 "TOUR_NOTHING_LEFT" = "Plus rien à vérifier";

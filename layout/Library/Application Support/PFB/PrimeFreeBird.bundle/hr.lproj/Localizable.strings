@@ -695,7 +695,7 @@
 "COMPAT_STATE_ON" = "Uključeno";
 "COMPAT_STATE_OFF" = "Isključeno";
 "COMPAT_STATE_ALWAYS_ON" = "Uvijek uključeno";
-"TOUR_TITLE" = "Provjeri svaku opciju";
+"TOUR_TITLE" = "Provjera opcija";
 "TOUR_ALL_SCREENS" = "Svi zasloni";
 "TOUR_REMAINING_SCREENS" = "Preostali zasloni";
 "TOUR_NOTHING_LEFT" = "Ništa nije preostalo";

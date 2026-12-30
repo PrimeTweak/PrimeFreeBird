@@ -695,7 +695,7 @@
 "COMPAT_STATE_ON" = "مفعّل";
 "COMPAT_STATE_OFF" = "معطّل";
 "COMPAT_STATE_ALWAYS_ON" = "مفعّل دائمًا";
-"TOUR_TITLE" = "التحقق من كل خيار";
+"TOUR_TITLE" = "جارٍ التحقق من الخيارات";
 "TOUR_ALL_SCREENS" = "كل الشاشات";
 "TOUR_REMAINING_SCREENS" = "الشاشات المتبقية";
 "TOUR_NOTHING_LEFT" = "لم يتبقَّ شيء";

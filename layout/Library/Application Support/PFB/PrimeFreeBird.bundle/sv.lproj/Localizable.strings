@@ -695,7 +695,7 @@
 "COMPAT_STATE_ON" = "På";
 "COMPAT_STATE_OFF" = "Av";
 "COMPAT_STATE_ALWAYS_ON" = "Alltid på";
-"TOUR_TITLE" = "Kontrollera alla alternativ";
+"TOUR_TITLE" = "Kontrollerar alternativ";
 "TOUR_ALL_SCREENS" = "Alla skärmar";
 "TOUR_REMAINING_SCREENS" = "Återstående skärmar";
 "TOUR_NOTHING_LEFT" = "Inget kvar";

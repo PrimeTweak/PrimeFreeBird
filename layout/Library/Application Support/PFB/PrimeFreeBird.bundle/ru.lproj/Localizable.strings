@@ -695,7 +695,7 @@
 "COMPAT_STATE_ON" = "Вкл.";
 "COMPAT_STATE_OFF" = "Выкл.";
 "COMPAT_STATE_ALWAYS_ON" = "Всегда вкл.";
-"TOUR_TITLE" = "Проверить все параметры";
+"TOUR_TITLE" = "Проверка параметров";
 "TOUR_ALL_SCREENS" = "Все экраны";
 "TOUR_REMAINING_SCREENS" = "Оставшиеся экраны";
 "TOUR_NOTHING_LEFT" = "Ничего не осталось";

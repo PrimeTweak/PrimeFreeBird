@@ -695,7 +695,7 @@
 "COMPAT_STATE_ON" = "开启";
 "COMPAT_STATE_OFF" = "关闭";
 "COMPAT_STATE_ALWAYS_ON" = "始终开启";
-"TOUR_TITLE" = "检查每个选项";
+"TOUR_TITLE" = "正在检查选项";
 "TOUR_ALL_SCREENS" = "所有界面";
 "TOUR_REMAINING_SCREENS" = "剩余界面";
 "TOUR_NOTHING_LEFT" = "没有剩余";
